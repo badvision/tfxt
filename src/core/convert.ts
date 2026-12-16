@@ -1337,7 +1337,17 @@ function solveDhgrScanlineViterbi(
   preserveBlackStrokes: boolean,
 ): void {
   const K_COLOR = 16;
-  const MAX_K = K_COLOR + (hiBitGating ? 1 : 0) + (preserveBlackStrokes ? 1 : 0);
+  // Fine-edge stroke candidates (same set as the m5/m6 slotCands table):
+  // single/double dark-bit bytes and their complements. Without them the
+  // best-2-per-bot3 prune cannot express a 1-px dark edge — darkening pixel
+  // x0+dx needs b's bits dx..dx+3 low AND a low straddle from the previous
+  // unit — so every 1-px line inside one 4-px phase group collapsed to the
+  // same 4-px-wide bright compromise (the 140x192 nibble-shortcut symptom).
+  const STROKE_BYTES: number[] = [];
+  for (let b = 0; b < 7; b++) STROKE_BYTES.push(1 << b, 0x7f ^ (1 << b));
+  for (let b = 0; b < 6; b++) STROKE_BYTES.push(3 << b, 0x7f ^ (3 << b));
+  const MAX_K =
+    K_COLOR + STROKE_BYTES.length + (hiBitGating ? 1 : 0) + (preserveBlackStrokes ? 1 : 0);
   const candsB = new Uint8Array(80 * MAX_K);
   const candsBW = new Uint8Array(80 * MAX_K);
   const candsCenter = new Float64Array(80 * MAX_K);
@@ -1372,7 +1382,7 @@ function solveDhgrScanlineViterbi(
         const db = targetLab[i + 2] - palLabFlat[pOff + 2];
         const cw = targetLab[i + 1] * targetLab[i + 1] + targetLab[i + 2] * targetLab[i + 2] < 0.0009 ? 16 : 1;
         let d = Math.sqrt(dl * dl + (da * da + db * db) * cw);
-        if (preserveBlackStrokes && targetLab[i] < 0.65 && palLabFlat[pOff] > 0.85) d *= 6;
+        if (preserveBlackStrokes && rowBlack[x] === 1 && palLabFlat[pOff] > 0.5) d *= 6;
         e += d;
       }
       if (e < best1E[nextBot3]) {
@@ -1399,7 +1409,7 @@ function solveDhgrScanlineViterbi(
         const db = targetLab[i + 2] - palLabFlat[pOff + 2];
         const cw = targetLab[i + 1] * targetLab[i + 1] + targetLab[i + 2] * targetLab[i + 2] < 0.0009 ? 16 : 1;
         let d = Math.sqrt(dl * dl + (da * da + db * db) * cw);
-        if (preserveBlackStrokes && targetLab[i] < 0.65 && palLabFlat[pOff] > 0.85) d *= 6;
+        if (preserveBlackStrokes && rowBlack[x] === 1 && palLabFlat[pOff] > 0.5) d *= 6;
         candsCenter[baseK + k] = d;
         k++;
       }
@@ -1425,7 +1435,7 @@ function solveDhgrScanlineViterbi(
         const db = targetLab[i + 2] - palLabFlat[pOff + 2];
         const cw = targetLab[i + 1] * targetLab[i + 1] + targetLab[i + 2] * targetLab[i + 2] < 0.0009 ? 16 : 1;
         let d = Math.sqrt(dl * dl + (da * da + db * db) * cw);
-        if (targetLab[i] < 0.65 && palLabFlat[pOff] > 0.85) d *= 6;
+        if (rowBlack[x] === 1 && palLabFlat[pOff] > 0.5) d *= 6;
         candsCenter[baseK + k] = d;
         k++;
       }
@@ -1451,6 +1461,21 @@ function solveDhgrScanlineViterbi(
       candsCenter[baseK + k] = bwErr;
       k++;
     }
+    for (const sb of STROKE_BYTES) {
+      candsB[baseK + k] = sb;
+      candsBW[baseK + k] = 0;
+      const x = x0 + 3;
+      const pOff = (((x & 3) << 7) | sb) * 3;
+      const i = x * 3;
+      const dl = targetLab[i] - palLabFlat[pOff];
+      const da = targetLab[i + 1] - palLabFlat[pOff + 1];
+      const db = targetLab[i + 2] - palLabFlat[pOff + 2];
+      const cw = targetLab[i + 1] * targetLab[i + 1] + targetLab[i + 2] * targetLab[i + 2] < 0.0009 ? 16 : 1;
+      let d = Math.sqrt(dl * dl + (da * da + db * db) * cw);
+      if (preserveBlackStrokes && targetLab[i] < 0.65 && palLabFlat[pOff] > 0.5) d *= 6;
+      candsCenter[baseK + k] = d;
+      k++;
+    }
     candsLen[u] = k;
   }
 
@@ -1474,7 +1499,7 @@ function solveDhgrScanlineViterbi(
         const db = targetLab[i + 2] - palLabFlat[pOff + 2];
         const cw = targetLab[i + 1] * targetLab[i + 1] + targetLab[i + 2] * targetLab[i + 2] < 0.0009 ? 16 : 1;
         let d = Math.sqrt(dl * dl + (da * da + db * db) * cw);
-        if (preserveBlackStrokes && targetLab[i] < 0.65 && palLabFlat[pOff] > 0.85) d *= 6;
+        if (preserveBlackStrokes && rowBlack[dx] === 1 && palLabFlat[pOff] > 0.5) d *= 6;
         e += d;
       }
       dpCost[c] = e;
@@ -1513,7 +1538,7 @@ function solveDhgrScanlineViterbi(
             const db = targetLab[i + 2] - palLabFlat[pOff + 2];
             const cw = targetLab[i + 1] * targetLab[i + 1] + targetLab[i + 2] * targetLab[i + 2] < 0.0009 ? 16 : 1;
             let d = Math.sqrt(dl * dl + (da * da + db * db) * cw);
-            if (preserveBlackStrokes && targetLab[i] < 0.65 && palLabFlat[pOff] > 0.85) d *= 6;
+            if (preserveBlackStrokes && rowBlack[x] === 1 && palLabFlat[pOff] > 0.5) d *= 6;
             bErr += d;
           }
         }
@@ -1531,7 +1556,7 @@ function solveDhgrScanlineViterbi(
             const db = targetLab[i + 2] - palLabFlat[pOff + 2];
             const cw = targetLab[i + 1] * targetLab[i + 1] + targetLab[i + 2] * targetLab[i + 2] < 0.0009 ? 16 : 1;
             let d = Math.sqrt(dl * dl + (da * da + db * db) * cw);
-            if (preserveBlackStrokes && targetLab[i] < 0.65 && palLabFlat[pOff] > 0.85) d *= 6;
+            if (preserveBlackStrokes && rowBlack[x] === 1 && palLabFlat[pOff] > 0.5) d *= 6;
             bErr += d;
           }
         }
@@ -1564,7 +1589,7 @@ function solveDhgrScanlineViterbi(
         const db = targetLab[i + 2] - palLabFlat[pOff + 2];
         const cw = targetLab[i + 1] * targetLab[i + 1] + targetLab[i + 2] * targetLab[i + 2] < 0.0009 ? 16 : 1;
         let d = Math.sqrt(dl * dl + (da * da + db * db) * cw);
-        if (preserveBlackStrokes && targetLab[i] < 0.65 && palLabFlat[pOff] > 0.85) d *= 6;
+        if (preserveBlackStrokes && rowBlack[x] === 1 && palLabFlat[pOff] > 0.5) d *= 6;
         cost += d;
       }
     }
@@ -2302,7 +2327,7 @@ export function convertImage(src: Framebuffer, options: ConvertOptions = {}): Me
       }
       solveDhgrScanlineViterbi(
         mem.aux, mem.main, ra, targetLab, palLabFlat, hiBitGating,
-        labOf(palette.blackARGB), labOf(palette.whiteARGB), rowBlack, !diffuse && !bayer,
+        labOf(palette.blackARGB), labOf(palette.whiteARGB), rowBlack, true,
       );
       if (diffuse && rowExactGate[by] === 0) {
         depositLine(y);

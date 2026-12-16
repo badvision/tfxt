@@ -46,14 +46,14 @@ import { PATTERNS } from './patterns.ts';
 const MODES = [0, 1, 2, 3, 4, 5, 6, 7];
 /** Visible dropdown labels per numeric mode (option values unchanged). */
 const MODE_LABELS: Record<number, string> = {
-  0: '40-col text',
-  1: '80-col text',
-  2: 'GR (lo-res)',
-  3: 'DGR (double lo-res)',
-  4: 'HGR',
-  5: 'DHGR',
-  6: 'DHGR+BW',
-  7: 'chunky (mode 7)',
+  0: '0: 40-col text',
+  1: '1: 80-col text',
+  2: '2: GR (lo-res)',
+  3: '3: DGR (double lo-res)',
+  4: '4: HGR',
+  5: '5: DHGR',
+  6: '6: DHGR+BW',
+  7: '7: chunky (mode 7)',
 };
 /** Dropdown-only entries: 'auto' derives from soft switches; x1/x2/y/z mount
  *  the hybrid right panel (hybridui.ts) and keep the base convert mode. */

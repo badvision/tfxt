@@ -157,18 +157,11 @@ function opts(algo: ConvertAlgorithm): WorkerJob['opts'] {
 export function initPreview(canvas: HTMLCanvasElement, errlineEl: HTMLElement): void {
   resultCanvas = canvas;
   errline = errlineEl;
+  // Initial kick: convert + render the current mode once at load. The first
+  // runPreview() call always passes the knobs-signature guard (knobsSig starts
+  // empty), so this is the only conversion that happens without a user edit.
+  dirty = true;
   runPreview();
-}
-
-/** Live-convert gating: autoOptimize on, or a hybrid mode is active. */
-function liveConvertEnabled(): boolean {
-  return (
-    state.autoOptimize ||
-    state.mode === 'x1' ||
-    state.mode === 'x2' ||
-    state.mode === 'y' ||
-    state.mode === 'z'
-  );
 }
 
 /** Bumped on every source edit; the auto-optimize loop uses it to skip
@@ -177,11 +170,12 @@ export function sourceVersionOf(): number {
   return sourceVersion;
 }
 
-/** Call on every source edit (stroke stamp, fill, clear, import). */
+/** Call on every source edit (stroke stamp, fill, clear, import, undo/redo).
+ *  ALWAYS schedules the debounced conversion — autoOptimize is a separate
+ *  concern (it additionally runs the X/Y/Z optimize loop). */
 export function sourceEdited(): void {
   dirty = true;
   sourceVersion++;
-  if (!liveConvertEnabled()) return;
   const d = ++debEpoch;
   setTimeout(() => {
     if (d === debEpoch) runPreview();

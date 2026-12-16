@@ -2208,3 +2208,82 @@ describe('constant-chip blur selection (t39)', () => {
     }, 300000);
   }
 });
+// ---- mode 5 true 560x192 fidelity (fine edges, exact fills) -----------------
+// The DHGR conversion must target the true 560x192 pixel grid: a 1-px line
+// survives as a fine edge at its own column, and lines one pixel apart
+// deposit different memory. The 140x192 nibble-shortcut regression collapsed
+// every 1-px line inside one 4-px phase group to the same 4-px-wide bright
+// block; these windows pin the per-pixel behaviour.
+describe('mode 5 true 560x192 fidelity', () => {
+  function lineSource(lx: number): Framebuffer {
+    const data = new Uint8Array(BUFFER_WIDTH * BUFFER_HEIGHT * 4);
+    for (let y = 0; y < BUFFER_HEIGHT; y++) {
+      for (let x = 0; x < BUFFER_WIDTH; x++) {
+        const o = (y * BUFFER_WIDTH + x) * 4;
+        const v = x === lx ? 0 : 255;
+        data[o] = v;
+        data[o + 1] = v;
+        data[o + 2] = v;
+        data[o + 3] = 255;
+      }
+    }
+    return { width: BUFFER_WIDTH, height: BUFFER_HEIGHT, data };
+  }
+  function solidFill(r: number, g: number, b: number): Framebuffer {
+    const data = new Uint8Array(BUFFER_WIDTH * BUFFER_HEIGHT * 4);
+    for (let i = 0; i < data.length; i += 4) {
+      data[i] = r;
+      data[i + 1] = g;
+      data[i + 2] = b;
+      data[i + 3] = 255;
+    }
+    return { width: BUFFER_WIDTH, height: BUFFER_HEIGHT, data };
+  }
+  const lum = (fb: Framebuffer, x: number, y: number): number => {
+    const o = (y * BUFFER_WIDTH + x) * 4;
+    return 0.2126 * fb.data[o] + 0.7152 * fb.data[o + 1] + 0.0722 * fb.data[o + 2];
+  };
+
+  it('1px vertical line survives as a fine edge at its own column', () => {
+    const mem = convertImage(lineSource(280), { mode: 5 });
+    const fb = renderFrame(memoryFromImage(mem), { mode: 5 });
+    // the line column renders dark; distant background stays white. The
+    // regressed 140x192 behaviour rendered the whole 4-px group as one
+    // bright block (lum ~172), so the threshold separates edge from block.
+    expect(lum(fb, 280, 200)).toBeLessThan(150);
+    expect(lum(fb, 100, 200)).toBeGreaterThan(240);
+    // fine edge: the dark run around the line stays narrow
+    let dark = 0;
+    for (let x = 276; x < 285; x++) if (lum(fb, x, 200) < 150) dark++;
+    expect(dark).toBeGreaterThanOrEqual(1);
+    expect(dark).toBeLessThanOrEqual(4);
+  });
+
+  it('dithered 1px line survives too (error measured at 560x192)', () => {
+    for (const algorithm of ['floydsteinberg', 'atkinson', 'bayer4', 'bayer8'] as const) {
+      const mem = convertImage(lineSource(280), { mode: 5, algorithm });
+      const fb = renderFrame(memoryFromImage(mem), { mode: 5 });
+      expect(lum(fb, 280, 200), algorithm).toBeLessThan(150);
+    }
+  });
+
+  it('lines one pixel apart deposit different memory (per-pixel grid)', () => {
+    const a = convertImage(lineSource(280), { mode: 5 });
+    const b = convertImage(lineSource(281), { mode: 5 });
+    const c = convertImage(lineSource(283), { mode: 5 });
+    // DHGR stores unit u=40 in aux; compare both banks.
+    expect(sameBytes(a.aux, b.aux)).toBe(false);
+    expect(sameBytes(a.aux, c.aux)).toBe(false);
+    expect(sameBytes(a.main, b.main) && sameBytes(a.aux, b.aux)).toBe(false);
+  });
+
+  it('solid fill renders the exact interior color across the row', () => {
+    const mem = convertImage(solidFill(255, 0, 0), { mode: 5 });
+    const fb = renderFrame(memoryFromImage(mem), { mode: 5 });
+    const y = 200;
+    for (let x = 4; x <= 556; x++) {
+      const o = (y * BUFFER_WIDTH + x) * 4;
+      expect([fb.data[o], fb.data[o + 1], fb.data[o + 2]], `x=${x}`).toEqual([255, 86, 0]);
+    }
+  });
+});

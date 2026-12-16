@@ -556,6 +556,9 @@ export function buildHybridPanel(): HTMLElement {
     syncHybridPanel();
     scheduleAutoOptimize();
   });
+  // Initial kick: when auto-optimize is on at load, run the optimize pass for
+  // the active temporal mode now (no-op for static modes via runAutoOptimize).
+  if (state.autoOptimize) scheduleAutoOptimize();
   syncHybridPanel();
   return panel;
 }
