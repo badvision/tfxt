@@ -1,0 +1,2223 @@
+{
+  "generatedBy": "tools/capture/run.mjs",
+  "jaceRepo": "/Users/brobert/Documents/code/personal/jace",
+  "jaceBuild": {
+    "repo": "/Users/brobert/Documents/code/personal/jace",
+    "head": "4b93628a5a43a72afaed9bc261f94f375e78ee2f",
+    "statusShort": "M .gitignore\n M CLAUDE.md\n M README.md\n M docs/jace/_mcp_boot_notes.md\n M docs/jace/advanced-assembly.md\n M docs/jace/applesoft.md\n M docs/jace/changelog.md\n M docs/jace/commands.md\n M docs/jace/setup-and-disks.md\n M examples/build-examples-disk.sh\n M examples/cat-on-rug-lores/cat-lores.bas\n M examples/dhgr-pinwheel/README.md\n M examples/dhgr-pinwheel/dhgr-pinwheel-test.sh\n M examples/jace-examples.po\n M src/main/java/jace/applesoft/ApplesoftProgram.java\n M src/main/java/jace/applesoft/Command.java\n M src/main/java/jace/cheat/Cheats.java\n M src/main/java/jace/config/Configuration.java\n M src/main/java/jace/core/Card.java\n M src/main/java/jace/hardware/CardMegaFlash.java\n M src/main/java/jace/terminal/MainMode.java\n M src/test/java/jace/applesoft/ApplesoftTest.java\n M src/test/java/jace/hardware/CardMegaFlashTest.java\n?? docs/jace/inputlink.md\n?? examples/mouse-draw/\n?? examples/pelican-bicycle/\n?? examples/sunset/\n?? src/main/java/jace/cheat/InputUsage.java\n?? src/main/java/jace/hardware/InputLink.java\n?? src/main/java/jace/ui/InputUsageUI.java\n?? src/test/java/jace/cheat/\n?? src/test/java/jace/hardware/InputLinkTest.java",
+    "clean": false,
+    "servedBy": "fresh JVM per capture: mvn exec:java loads jace target/classes in-process; Jace terminal mode has no IPC/attach path (the log line \"Connected to existing emulator instance\" is an in-JVM startup-order artifact — JaceLauncher creates the Emulator singleton before HeadlessTerminal.initializeEmulator runs). See docs/REFSHOTS.md.",
+    "strayJaceProcesses": {
+      "killed": [],
+      "leftAlone": []
+    }
+  },
+  "notes": [
+    "All shots: Apple //e, NTSC, 560x384 PNG (560x192 logical pixels, 2x vertical).",
+    "Pokes use Jace wozmon syntax <addr>:<value>. With 80STORE on, Jace routes writes to $400-$7FF (and $2000-$3FFF when HIRES on) via PAGE2 (on=aux, off=main), ignoring RAMWRT for those ranges; see docs/REFSHOTS.md.",
+    "Mode 7 does not exist in Jace (no Video7 implementation); skipped.",
+    "Every capture log must show a fresh boot served by its own JVM: freshBootChecks.launcherStarted/toolkitInitialized/resetPerformed/screenshotSaved all true, else the capture fails. connectedLinePresent is expected and harmless (in-JVM artifact)."
+  ],
+  "captures": [
+    {
+      "id": "engm2cyan",
+      "mode": 2,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm2cyan.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0400"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m2cyan-main.bin",
+          "loadAddress": "0400",
+          "bank": "main",
+          "sizeBytes": 1024
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C056:00",
+          "switch": "HIRES",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C056:00",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m2cyan-main.bin 400",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm2cyan.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm2cyan.log"
+    },
+    {
+      "id": "engm2green",
+      "mode": 2,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm2green.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0400"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m2green-main.bin",
+          "loadAddress": "0400",
+          "bank": "main",
+          "sizeBytes": 1024
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C056:00",
+          "switch": "HIRES",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C056:00",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m2green-main.bin 400",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm2green.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm2green.log"
+    },
+    {
+      "id": "engm3convgreen",
+      "mode": 3,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm3convgreen.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0400",
+        "0400"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm3convgreen-aux.bin",
+          "loadAddress": "0400",
+          "sizeBytes": 1024
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm3convgreen-main.bin",
+          "loadAddress": "0400",
+          "sizeBytes": 1024
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C056:00",
+          "switch": "HIRES",
+          "state": "off"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C00D:00",
+        "C05E:00",
+        "C056:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm3convgreen-aux.bin 400",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm3convgreen-main.bin 400",
+        "memaux 400 43f",
+        "memmain 400 43f",
+        "saveauxbin /Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode3-saveaux.bin 400 100",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm3convgreen.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm3convgreen.log"
+    },
+    {
+      "id": "engm4cyan",
+      "mode": 4,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm4cyan.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4cyan-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4cyan-main.bin 2000",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm4cyan.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm4cyan.log"
+    },
+    {
+      "id": "engm4green",
+      "mode": 4,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm4green.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4green-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4green-main.bin 2000",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm4green.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm4green.log"
+    },
+    {
+      "id": "engm4magenta",
+      "mode": 4,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm4magenta.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4magenta-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4magenta-main.bin 2000",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm4magenta.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm4magenta.log"
+    },
+    {
+      "id": "engm4yellow",
+      "mode": 4,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm4yellow.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4yellow-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4yellow-main.bin 2000",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm4yellow.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm4yellow.log"
+    },
+    {
+      "id": "engm5blueconv",
+      "mode": 5,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm5blueconv.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000",
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5blueconv-aux.bin",
+          "loadAddress": "2000",
+          "sizeBytes": 8192
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5blueconv-main.bin",
+          "loadAddress": "2000",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "C05E:00",
+        "C00D:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5blueconv-aux.bin 2000",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5blueconv-main.bin 2000",
+        "memaux 2000 2007",
+        "memmain 2000 2007",
+        "memaux 2228 222f",
+        "memmain 2228 222f",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm5blueconv.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm5blueconv.log"
+    },
+    {
+      "id": "engm5magenta",
+      "mode": 5,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm5magenta.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000",
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5magenta-aux.bin",
+          "loadAddress": "2000",
+          "bank": "aux",
+          "sizeBytes": 8192
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5magenta-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "C05E:00",
+        "C00D:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5magenta-aux.bin 2000",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5magenta-main.bin 2000",
+        "memaux 2000 2007",
+        "memmain 2000 2007",
+        "memaux 2228 222f",
+        "memmain 2228 222f",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm5magenta.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 3
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm5magenta.log"
+    },
+    {
+      "id": "engm5red",
+      "mode": 5,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm5red.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000",
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5red-aux.bin",
+          "loadAddress": "2000",
+          "bank": "aux",
+          "sizeBytes": 8192
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5red-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "C05E:00",
+        "C00D:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5red-aux.bin 2000",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5red-main.bin 2000",
+        "memaux 2000 2007",
+        "memmain 2000 2007",
+        "memaux 2228 222f",
+        "memmain 2228 222f",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm5red.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm5red.log"
+    },
+    {
+      "id": "engm5yellow",
+      "mode": 5,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm5yellow.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000",
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5yellow-aux.bin",
+          "loadAddress": "2000",
+          "bank": "aux",
+          "sizeBytes": 8192
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5yellow-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "C05E:00",
+        "C00D:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5yellow-aux.bin 2000",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5yellow-main.bin 2000",
+        "memaux 2000 2007",
+        "memmain 2000 2007",
+        "memaux 2228 222f",
+        "memmain 2228 222f",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm5yellow.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm5yellow.log"
+    },
+    {
+      "id": "engm6magenta",
+      "mode": 6,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm6magenta.png",
+      "monitor": "NTSC (VideoNTSC default renderer, rgbMode=COLOR)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000",
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6magenta-aux.bin",
+          "loadAddress": "2000",
+          "bank": "aux",
+          "sizeBytes": 8192
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6magenta-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "C05E:00",
+        "C00D:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6magenta-aux.bin 2000",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6magenta-main.bin 2000",
+        "memaux 20a8 20af",
+        "memmain 20a8 20af",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm6magenta.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm6magenta.log"
+    },
+    {
+      "id": "engm6red",
+      "mode": 6,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm6red.png",
+      "monitor": "NTSC (VideoNTSC default renderer, rgbMode=COLOR)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0",
+        "0"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6red-aux.bin",
+          "loadAddress": "0",
+          "sizeBytes": 8192
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6red-main.bin",
+          "loadAddress": "0",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "C05E:00",
+        "C00D:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6red-aux.bin 2000",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6red-main.bin 2000",
+        "memaux 20a8 20af",
+        "memmain 20a8 20af",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/engm6red.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/engm6red.log"
+    },
+    {
+      "id": "mode0",
+      "mode": 0,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode0.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0400"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode0-text-page1.bin",
+          "loadAddress": "0400",
+          "bank": "main",
+          "sizeBytes": 1024
+        }
+      ],
+      "softSwitchSequence": [],
+      "jaceCommandLog": [
+        "reset",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode0-text-page1.bin 400",
+        "showtext",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode0.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode0.log"
+    },
+    {
+      "id": "mode1",
+      "mode": 1,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode1.png",
+      "monitor": "NTSC (VideoNTSC default renderer), 80-column text, page-1 main+aux pair",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0400",
+        "0400"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode1-text80-aux.bin",
+          "loadAddress": "0400",
+          "bank": "aux",
+          "sizeBytes": 1024
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode1-text80-main.bin",
+          "loadAddress": "0400",
+          "bank": "main",
+          "sizeBytes": 1024
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C00D:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode1-text80-aux.bin 400",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode1-text80-main.bin 400",
+        "memaux 400 407",
+        "memmain 400 407",
+        "C050:00",
+        "C051:00",
+        "showtext",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode1.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode1.log"
+    },
+    {
+      "id": "mode2",
+      "mode": 2,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode2.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0400"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode2-lores-page1.bin",
+          "loadAddress": "0400",
+          "bank": "main",
+          "sizeBytes": 1024
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C056:00",
+          "switch": "HIRES",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C056:00",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode2-lores-page1.bin 400",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode2.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 2
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode2.log"
+    },
+    {
+      "id": "mode3",
+      "mode": 3,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode3.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0400",
+        "0400"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode3-dlores-aux.bin",
+          "loadAddress": "0400",
+          "bank": "aux",
+          "sizeBytes": 1024
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode3-dlores-main.bin",
+          "loadAddress": "0400",
+          "bank": "main",
+          "sizeBytes": 1024
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C056:00",
+          "switch": "HIRES",
+          "state": "off"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C00D:00",
+        "C05E:00",
+        "C056:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode3-dlores-aux.bin 400",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode3-dlores-main.bin 400",
+        "memaux 400 43f",
+        "memmain 400 43f",
+        "saveauxbin /Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode3-saveaux.bin 400 100",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode3.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode3.log"
+    },
+    {
+      "id": "mode4",
+      "mode": 4,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode4.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode4-hires-page1.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode4-hires-page1.bin 2000",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode4.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode4.log"
+    },
+    {
+      "id": "mode5",
+      "mode": 5,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode5.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000",
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode5-dhgr-aux.bin",
+          "loadAddress": "2000",
+          "bank": "aux",
+          "sizeBytes": 8192
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode5-dhgr-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "C05E:00",
+        "C00D:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode5-dhgr-aux.bin 2000",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode5-dhgr-main.bin 2000",
+        "memaux 2000 2007",
+        "memmain 2000 2007",
+        "memaux 2228 222f",
+        "memmain 2228 222f",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode5.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 2
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode5.log"
+    },
+    {
+      "id": "mode6-mix",
+      "mode": 6,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode6-mix.png",
+      "monitor": "NTSC (VideoNTSC, rgbMode=MIX via 80COL/DHIRES toggle dance)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000",
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-aux.bin",
+          "loadAddress": "2000",
+          "bank": "aux",
+          "sizeBytes": 8192
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C00C:00",
+          "switch": "80COL",
+          "state": "off"
+        },
+        {
+          "command": "C05F:00",
+          "switch": "DHIRES",
+          "state": "off"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C05F:00",
+          "switch": "DHIRES",
+          "state": "off"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C00C:00",
+        "C05F:00",
+        "C00D:00",
+        "C05E:00",
+        "C05F:00",
+        "C05E:00",
+        "C057:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-aux.bin 2000",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-main.bin 2000",
+        "memaux 20a8 20af",
+        "memmain 20a8 20af",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode6-mix.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode6-mix.log"
+    },
+    {
+      "id": "mode6-ntsc",
+      "mode": 6,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode6-ntsc.png",
+      "monitor": "NTSC (VideoNTSC default renderer, rgbMode=COLOR)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "2000",
+        "2000"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-aux.bin",
+          "loadAddress": "2000",
+          "bank": "aux",
+          "sizeBytes": 8192
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-main.bin",
+          "loadAddress": "2000",
+          "bank": "main",
+          "sizeBytes": 8192
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C057:00",
+          "switch": "HIRES",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C057:00",
+        "C05E:00",
+        "C00D:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-aux.bin 2000",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-main.bin 2000",
+        "memaux 20a8 20af",
+        "memmain 20a8 20af",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/mode6-ntsc.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode6-ntsc.log"
+    },
+    {
+      "id": "solidm2-green",
+      "mode": 2,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/solidm2-green.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0400"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm2-green.bin",
+          "loadAddress": "0400",
+          "bank": "main",
+          "sizeBytes": 1024
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C056:00",
+          "switch": "HIRES",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C056:00",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm2-green.bin 400",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/solidm2-green.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 2
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/solidm2-green.log"
+    },
+    {
+      "id": "solidm2-red",
+      "mode": 2,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/solidm2-red.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0400"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm2-red.bin",
+          "loadAddress": "0400",
+          "bank": "main",
+          "sizeBytes": 1024
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C056:00",
+          "switch": "HIRES",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C056:00",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm2-red.bin 400",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/solidm2-red.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/solidm2-red.log"
+    },
+    {
+      "id": "solidm3-green",
+      "mode": 3,
+      "file": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/solidm3-green.png",
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "jaceArgs": [],
+      "loadAddress": [
+        "0400",
+        "0400"
+      ],
+      "memoryWrites": [
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm3-green.bin",
+          "loadAddress": "0400",
+          "bank": "aux",
+          "sizeBytes": 1024
+        },
+        {
+          "blobFile": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm3-green.bin",
+          "loadAddress": "0400",
+          "bank": "main",
+          "sizeBytes": 1024
+        }
+      ],
+      "softSwitchSequence": [
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        },
+        {
+          "command": "C052:00",
+          "switch": "MIXED",
+          "state": "off"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C00D:00",
+          "switch": "80COL",
+          "state": "on"
+        },
+        {
+          "command": "C05E:00",
+          "switch": "DHIRES",
+          "state": "on"
+        },
+        {
+          "command": "C056:00",
+          "switch": "HIRES",
+          "state": "off"
+        },
+        {
+          "command": "C001:00",
+          "switch": "80STORE",
+          "state": "on"
+        },
+        {
+          "command": "C055:00",
+          "switch": "PAGE2",
+          "state": "on"
+        },
+        {
+          "command": "C054:00",
+          "switch": "PAGE2",
+          "state": "off"
+        },
+        {
+          "command": "C050:00",
+          "switch": "TEXT",
+          "state": "off"
+        }
+      ],
+      "jaceCommandLog": [
+        "reset",
+        "C050:00",
+        "C052:00",
+        "C054:00",
+        "C00D:00",
+        "C05E:00",
+        "C056:00",
+        "C001:00",
+        "C055:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm3-green.bin 400",
+        "C054:00",
+        "swstate",
+        "runvbl",
+        "loadbin /Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm3-green.bin 400",
+        "memaux 400 43f",
+        "memmain 400 43f",
+        "C051:00",
+        "C050:00",
+        "runvbl",
+        "screenshot /Users/brobert/Documents/code/personal/tfxt/tools/refshots/solidm3-green.png --vbl",
+        "swstate"
+      ],
+      "jaceInvocation": "cd /Users/brobert/Documents/code/personal/jace && timeout 180 mvn -q exec:java -Dexec.mainClass=jace.JaceLauncher -Dexec.args=\"--terminal\"",
+      "exitCode": 0,
+      "screenshotSaved": true,
+      "freshBoot": true,
+      "freshBootChecks": {
+        "launcherStarted": true,
+        "toolkitInitialized": true,
+        "resetPerformed": true,
+        "screenshotSaved": true,
+        "connectedLinePresent": true,
+        "memoryStateVerified": true,
+        "verifyAttempts": 1
+      },
+      "log": "/Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/solidm3-green.log"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "engm2cyan",
+    "base": "mode2",
+    "file": "engm2cyan.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m2cyan-main.bin",
+        "loadAddress": "0400"
+      }
+    ]
+  },
+  {
+    "id": "engm2green",
+    "base": "mode2",
+    "file": "engm2green.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m2green-main.bin",
+        "loadAddress": "0400"
+      }
+    ]
+  },
+  {
+    "id": "engm4cyan",
+    "base": "mode4",
+    "file": "engm4cyan.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4cyan-main.bin",
+        "loadAddress": "2000"
+      }
+    ]
+  },
+  {
+    "id": "engm4green",
+    "base": "mode4",
+    "file": "engm4green.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4green-main.bin",
+        "loadAddress": "2000"
+      }
+    ]
+  },
+  {
+    "id": "engm4magenta",
+    "base": "mode4",
+    "file": "engm4magenta.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4magenta-main.bin",
+        "loadAddress": "2000"
+      }
+    ]
+  },
+  {
+    "id": "engm4yellow",
+    "base": "mode4",
+    "file": "engm4yellow.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4yellow-main.bin",
+        "loadAddress": "2000"
+      }
+    ]
+  },
+  {
+    "id": "engm5magenta",
+    "base": "mode5",
+    "file": "engm5magenta.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5magenta-aux.bin",
+        "loadAddress": "2000"
+      },
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5magenta-main.bin",
+        "loadAddress": "2000"
+      }
+    ]
+  },
+  {
+    "id": "engm5red",
+    "base": "mode5",
+    "file": "engm5red.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5red-aux.bin",
+        "loadAddress": "2000"
+      },
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5red-main.bin",
+        "loadAddress": "2000"
+      }
+    ]
+  },
+  {
+    "id": "engm5yellow",
+    "base": "mode5",
+    "file": "engm5yellow.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5yellow-aux.bin",
+        "loadAddress": "2000"
+      },
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5yellow-main.bin",
+        "loadAddress": "2000"
+      }
+    ]
+  },
+  {
+    "id": "engm6magenta",
+    "base": "mode6-ntsc",
+    "file": "engm6magenta.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6magenta-aux.bin",
+        "loadAddress": "2000"
+      },
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6magenta-main.bin",
+        "loadAddress": "2000"
+      }
+    ]
+  },
+  {
+    "id": "engm6red",
+    "base": "mode6-ntsc",
+    "file": "engm6red.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6red-aux.bin",
+        "loadAddress": "2000"
+      },
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6red-main.bin",
+        "loadAddress": "2000"
+      }
+    ]
+  },
+  {
+    "id": "engm3convgreen",
+    "base": "mode3",
+    "file": "engm3convgreen.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm3convgreen-aux.bin",
+        "loadAddress": "0400"
+      },
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm3convgreen-main.bin",
+        "loadAddress": "0400"
+      }
+    ]
+  },
+  {
+    "id": "engm5blueconv",
+    "base": "mode5",
+    "file": "engm5blueconv.png",
+    "blobs": [
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5blueconv-aux.bin",
+        "loadAddress": "2000"
+      },
+      {
+        "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5blueconv-main.bin",
+        "loadAddress": "2000"
+      }
+    ]
+  }
+]

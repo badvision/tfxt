@@ -1,0 +1,4306 @@
+{
+  "format": "tfxt-roundtrip-report-v1",
+  "algorithm": "nearest",
+  "modes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "tolerances": {
+    "deBad": 0.1,
+    "maxMeanDE": 0.05,
+    "maxBlobPx": 64
+  },
+  "notes": [
+    "dE = OKLab Euclidean distance between source pixel and Apple // render.",
+    "badPct = % of pixels with dE > deBad; maxBlob = largest 4-connected bad-pixel blob.",
+    "Text modes exclude column 559 (renderer never writes it).",
+    "idempotence.diff = differing bytes (main+aux, 128 KiB) between the first conversion and a re-conversion of its own render; lossless only guaranteed for mode 7.",
+    "apple2 patterns (captured by tools/test-patterns/capture-apple2-dhgr.mjs): apple2.firstConvert = bytes differing between the // captured banks and convert(// render) over $2000-$3FFF; apple2.idempotence = same vs the re-converted memory. DHGR modes only; reported, not pass/fail."
+  ],
+  "elapsedMs": 270234,
+  "summary": {
+    "patterns": 33,
+    "combos": 264,
+    "passed": 14
+  },
+  "byCategory": {
+    "lineart": {
+      "combos": 40,
+      "passed": 0
+    },
+    "checker": {
+      "combos": 56,
+      "passed": 0
+    },
+    "gradient": {
+      "combos": 56,
+      "passed": 0
+    },
+    "photo": {
+      "combos": 24,
+      "passed": 0
+    },
+    "edge": {
+      "combos": 64,
+      "passed": 13
+    },
+    "apple2": {
+      "combos": 24,
+      "passed": 1
+    }
+  },
+  "byMode": {
+    "0": {
+      "combos": 33,
+      "passed": 2
+    },
+    "1": {
+      "combos": 33,
+      "passed": 2
+    },
+    "2": {
+      "combos": 33,
+      "passed": 1
+    },
+    "3": {
+      "combos": 33,
+      "passed": 2
+    },
+    "4": {
+      "combos": 33,
+      "passed": 1
+    },
+    "5": {
+      "combos": 33,
+      "passed": 1
+    },
+    "6": {
+      "combos": 33,
+      "passed": 1
+    },
+    "7": {
+      "combos": 33,
+      "passed": 4
+    }
+  },
+  "results": [
+    {
+      "pattern": "line-diagonals-fan",
+      "category": "lineart",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3223,
+            "max": 1,
+            "badPct": 32.23,
+            "maxBlob": 264
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 554
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2993,
+            "max": 1,
+            "badPct": 29.93,
+            "maxBlob": 188
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 590
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3425,
+            "max": 1,
+            "badPct": 40.61,
+            "maxBlob": 2452
+          },
+          "idempotence": {
+            "diff": 24,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 344
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3556,
+            "max": 1,
+            "badPct": 45.94,
+            "maxBlob": 2481
+          },
+          "idempotence": {
+            "diff": 1190,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 487
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2588,
+            "max": 1,
+            "badPct": 38.59,
+            "maxBlob": 447
+          },
+          "idempotence": {
+            "diff": 5615,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4551
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2797,
+            "max": 1,
+            "badPct": 40.01,
+            "maxBlob": 464
+          },
+          "idempotence": {
+            "diff": 4867,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 877
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2797,
+            "max": 1,
+            "badPct": 40.01,
+            "maxBlob": 464
+          },
+          "idempotence": {
+            "diff": 4867,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 684
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3276,
+            "max": 1,
+            "badPct": 56.95,
+            "maxBlob": 100003
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 259
+        }
+      }
+    },
+    {
+      "pattern": "line-diagonals-1px",
+      "category": "lineart",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2284,
+            "max": 0.9185,
+            "badPct": 24.87,
+            "maxBlob": 65
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 321
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2243,
+            "max": 0.9185,
+            "badPct": 24.87,
+            "maxBlob": 65
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 384
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3014,
+            "max": 0.9185,
+            "badPct": 44.67,
+            "maxBlob": 5311
+          },
+          "idempotence": {
+            "diff": 7,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 316
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.313,
+            "max": 0.9185,
+            "badPct": 46.75,
+            "maxBlob": 1032
+          },
+          "idempotence": {
+            "diff": 1020,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 461
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2533,
+            "max": 1,
+            "badPct": 34.54,
+            "maxBlob": 150
+          },
+          "idempotence": {
+            "diff": 3708,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4588
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2504,
+            "max": 0.9185,
+            "badPct": 32.4,
+            "maxBlob": 91
+          },
+          "idempotence": {
+            "diff": 2522,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 661
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2504,
+            "max": 0.9185,
+            "badPct": 32.4,
+            "maxBlob": 91
+          },
+          "idempotence": {
+            "diff": 2522,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 595
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2208,
+            "max": 0.9185,
+            "badPct": 27.16,
+            "maxBlob": 106
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 64
+        }
+      }
+    },
+    {
+      "pattern": "line-orthogonal-grid",
+      "category": "lineart",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0897,
+            "max": 1,
+            "badPct": 8.97,
+            "maxBlob": 19284
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 313
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0825,
+            "max": 1,
+            "badPct": 8.25,
+            "maxBlob": 4432
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 404
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1203,
+            "max": 1,
+            "badPct": 16.32,
+            "maxBlob": 35104
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 268
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1468,
+            "max": 1,
+            "badPct": 21.18,
+            "maxBlob": 45536
+          },
+          "idempotence": {
+            "diff": 462,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 454
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0905,
+            "max": 1,
+            "badPct": 9.3,
+            "maxBlob": 20000
+          },
+          "idempotence": {
+            "diff": 192,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4596
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.091,
+            "max": 1,
+            "badPct": 9.47,
+            "maxBlob": 20368
+          },
+          "idempotence": {
+            "diff": 192,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 676
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.091,
+            "max": 1,
+            "badPct": 9.47,
+            "maxBlob": 20368
+          },
+          "idempotence": {
+            "diff": 192,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 667
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0896,
+            "max": 1,
+            "badPct": 8.96,
+            "maxBlob": 19264
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 69
+        }
+      }
+    },
+    {
+      "pattern": "line-shapes",
+      "category": "lineart",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0563,
+            "max": 1,
+            "badPct": 6.69,
+            "maxBlob": 9588
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 330
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0531,
+            "max": 1,
+            "badPct": 6.74,
+            "maxBlob": 9548
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 375
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0709,
+            "max": 1,
+            "badPct": 9.92,
+            "maxBlob": 20817
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 316
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0813,
+            "max": 1,
+            "badPct": 12.16,
+            "maxBlob": 22892
+          },
+          "idempotence": {
+            "diff": 317,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 513
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0413,
+            "max": 1,
+            "badPct": 7.54,
+            "maxBlob": 11947
+          },
+          "idempotence": {
+            "diff": 908,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4616
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0473,
+            "max": 1,
+            "badPct": 8.44,
+            "maxBlob": 15556
+          },
+          "idempotence": {
+            "diff": 1044,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 665
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0473,
+            "max": 1,
+            "badPct": 8.44,
+            "maxBlob": 15556
+          },
+          "idempotence": {
+            "diff": 1044,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 692
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0342,
+            "max": 1,
+            "badPct": 4.67,
+            "maxBlob": 1108
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 59
+        }
+      }
+    },
+    {
+      "pattern": "line-art-scene",
+      "category": "lineart",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0827,
+            "max": 1,
+            "badPct": 13.71,
+            "maxBlob": 10697
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 314
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0823,
+            "max": 1,
+            "badPct": 13.66,
+            "maxBlob": 10646
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 390
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0415,
+            "max": 1,
+            "badPct": 10.4,
+            "maxBlob": 12132
+          },
+          "idempotence": {
+            "diff": 4,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 356
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0403,
+            "max": 1,
+            "badPct": 10.47,
+            "maxBlob": 19094
+          },
+          "idempotence": {
+            "diff": 111,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 492
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.038,
+            "max": 1,
+            "badPct": 13.57,
+            "maxBlob": 11500
+          },
+          "idempotence": {
+            "diff": 585,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4594
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0334,
+            "max": 1,
+            "badPct": 9.37,
+            "maxBlob": 13054
+          },
+          "idempotence": {
+            "diff": 630,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1028
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0334,
+            "max": 1,
+            "badPct": 9.37,
+            "maxBlob": 13054
+          },
+          "idempotence": {
+            "diff": 630,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 939
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0262,
+            "max": 1,
+            "badPct": 5.55,
+            "maxBlob": 2296
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 107
+        }
+      }
+    },
+    {
+      "pattern": "checker-4px-bw",
+      "category": "checker",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4343,
+            "max": 1,
+            "badPct": 43.43,
+            "maxBlob": 30
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 529
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4117,
+            "max": 1,
+            "badPct": 41.17,
+            "maxBlob": 64
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 599
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5086,
+            "max": 1,
+            "badPct": 79.38,
+            "maxBlob": 7104
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 278
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.511,
+            "max": 1,
+            "badPct": 77.68,
+            "maxBlob": 6912
+          },
+          "idempotence": {
+            "diff": 792,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 464
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.6128,
+            "max": 1,
+            "badPct": 86.96,
+            "maxBlob": 186816
+          },
+          "idempotence": {
+            "diff": 7680,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4550
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.6311,
+            "max": 1,
+            "badPct": 81.52,
+            "maxBlob": 8832
+          },
+          "idempotence": {
+            "diff": 11328,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 654
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.6311,
+            "max": 1,
+            "badPct": 81.52,
+            "maxBlob": 8832
+          },
+          "idempotence": {
+            "diff": 11328,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 659
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2429,
+            "max": 1,
+            "badPct": 32.14,
+            "maxBlob": 1344
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 88
+        }
+      }
+    },
+    {
+      "pattern": "checker-8px-bw",
+      "category": "checker",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4254,
+            "max": 1,
+            "badPct": 42.54,
+            "maxBlob": 202
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 486
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3938,
+            "max": 1,
+            "badPct": 39.38,
+            "maxBlob": 154
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 609
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4591,
+            "max": 1,
+            "badPct": 60.71,
+            "maxBlob": 6912
+          },
+          "idempotence": {
+            "diff": 24,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 266
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3875,
+            "max": 1,
+            "badPct": 63.13,
+            "maxBlob": 3840
+          },
+          "idempotence": {
+            "diff": 1920,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 477
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3094,
+            "max": 1,
+            "badPct": 48.75,
+            "maxBlob": 2112
+          },
+          "idempotence": {
+            "diff": 7584,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4792
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3793,
+            "max": 1,
+            "badPct": 60,
+            "maxBlob": 5568
+          },
+          "idempotence": {
+            "diff": 11328,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 644
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3793,
+            "max": 1,
+            "badPct": 60,
+            "maxBlob": 5568
+          },
+          "idempotence": {
+            "diff": 11328,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 660
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1214,
+            "max": 1,
+            "badPct": 16.07,
+            "maxBlob": 960
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 82
+        }
+      }
+    },
+    {
+      "pattern": "checker-16px-bw",
+      "category": "checker",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2106,
+            "max": 1,
+            "badPct": 21.06,
+            "maxBlob": 1152
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 365
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1061,
+            "max": 1,
+            "badPct": 10.61,
+            "maxBlob": 600
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 386
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2402,
+            "max": 1,
+            "badPct": 35,
+            "maxBlob": 4032
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 270
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1987,
+            "max": 1,
+            "badPct": 32.78,
+            "maxBlob": 2720
+          },
+          "idempotence": {
+            "diff": 936,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 492
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1513,
+            "max": 1,
+            "badPct": 24.2,
+            "maxBlob": 1536
+          },
+          "idempotence": {
+            "diff": 6528,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4765
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1827,
+            "max": 1,
+            "badPct": 31.27,
+            "maxBlob": 2688
+          },
+          "idempotence": {
+            "diff": 5625,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 671
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1827,
+            "max": 1,
+            "badPct": 31.27,
+            "maxBlob": 2688
+          },
+          "idempotence": {
+            "diff": 5625,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 652
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0607,
+            "max": 1,
+            "badPct": 8.04,
+            "maxBlob": 960
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 84
+        }
+      }
+    },
+    {
+      "pattern": "checker-32px-bw",
+      "category": "checker",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1044,
+            "max": 1,
+            "badPct": 10.44,
+            "maxBlob": 1152
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 319
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0549,
+            "max": 1,
+            "badPct": 5.49,
+            "maxBlob": 600
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 400
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1248,
+            "max": 1,
+            "badPct": 18.98,
+            "maxBlob": 4032
+          },
+          "idempotence": {
+            "diff": 22,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 292
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1199,
+            "max": 1,
+            "badPct": 20.19,
+            "maxBlob": 2688
+          },
+          "idempotence": {
+            "diff": 628,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 483
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0793,
+            "max": 1,
+            "badPct": 12.5,
+            "maxBlob": 1536
+          },
+          "idempotence": {
+            "diff": 3264,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4648
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.079,
+            "max": 1,
+            "badPct": 13.77,
+            "maxBlob": 2520
+          },
+          "idempotence": {
+            "diff": 2603,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 760
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.079,
+            "max": 1,
+            "badPct": 13.77,
+            "maxBlob": 2520
+          },
+          "idempotence": {
+            "diff": 2603,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 732
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0286,
+            "max": 1,
+            "badPct": 3.84,
+            "maxBlob": 960
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 86
+        }
+      }
+    },
+    {
+      "pattern": "checker-lowcontrast-warm",
+      "category": "checker",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2583,
+            "max": 0.2736,
+            "badPct": 100,
+            "maxBlob": 214656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 318
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2583,
+            "max": 0.2736,
+            "badPct": 100,
+            "maxBlob": 214656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 378
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1276,
+            "max": 0.3413,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 350
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1271,
+            "max": 0.2392,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 24,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 507
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1849,
+            "max": 0.3413,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 1920,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4671
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2575,
+            "max": 0.7928,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 11520,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 670
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2575,
+            "max": 0.7928,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 11520,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 682
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0942,
+            "max": 0.1107,
+            "badPct": 50,
+            "maxBlob": 64
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 95
+        }
+      }
+    },
+    {
+      "pattern": "checker-lowcontrast-cool",
+      "category": "checker",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.528,
+            "max": 0.66,
+            "badPct": 100,
+            "maxBlob": 214848
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 501
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5258,
+            "max": 0.66,
+            "badPct": 100,
+            "maxBlob": 214848
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 597
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1232,
+            "max": 0.66,
+            "badPct": 50.45,
+            "maxBlob": 3648
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 318
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1318,
+            "max": 0.3001,
+            "badPct": 61.34,
+            "maxBlob": 9984
+          },
+          "idempotence": {
+            "diff": 480,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 486
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1238,
+            "max": 0.66,
+            "badPct": 50.18,
+            "maxBlob": 1920
+          },
+          "idempotence": {
+            "diff": 96,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4598
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.123,
+            "max": 0.66,
+            "badPct": 50.18,
+            "maxBlob": 1920
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 748
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.123,
+            "max": 0.66,
+            "badPct": 50.18,
+            "maxBlob": 1920
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 780
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1062,
+            "max": 0.1462,
+            "badPct": 50,
+            "maxBlob": 64
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 101
+        }
+      }
+    },
+    {
+      "pattern": "checker-red-vs-blue",
+      "category": "checker",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.6286,
+            "max": 0.6834,
+            "badPct": 100,
+            "maxBlob": 214848
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 319
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.6286,
+            "max": 0.6834,
+            "badPct": 100,
+            "maxBlob": 214848
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 383
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2557,
+            "max": 0.6834,
+            "badPct": 53.57,
+            "maxBlob": 5376
+          },
+          "idempotence": {
+            "diff": 240,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 277
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2122,
+            "max": 0.6834,
+            "badPct": 52.5,
+            "maxBlob": 6336
+          },
+          "idempotence": {
+            "diff": 1320,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 519
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2514,
+            "max": 0.6834,
+            "badPct": 61.88,
+            "maxBlob": 4224
+          },
+          "idempotence": {
+            "diff": 7680,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4620
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.276,
+            "max": 0.6834,
+            "badPct": 70.32,
+            "maxBlob": 13776
+          },
+          "idempotence": {
+            "diff": 9317,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 695
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.276,
+            "max": 0.6834,
+            "badPct": 70.32,
+            "maxBlob": 13776
+          },
+          "idempotence": {
+            "diff": 9317,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 682
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1227,
+            "max": 0.531,
+            "badPct": 57.14,
+            "maxBlob": 7296
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 85
+        }
+      }
+    },
+    {
+      "pattern": "grad-horizontal-gray",
+      "category": "gradient",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.279,
+            "max": 0.5965,
+            "badPct": 85.51,
+            "maxBlob": 183552
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 315
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.279,
+            "max": 0.5965,
+            "badPct": 85.51,
+            "maxBlob": 183552
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 401
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1094,
+            "max": 0.5612,
+            "badPct": 55.89,
+            "maxBlob": 59904
+          },
+          "idempotence": {
+            "diff": 72,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 350
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1092,
+            "max": 0.389,
+            "badPct": 56.07,
+            "maxBlob": 59904
+          },
+          "idempotence": {
+            "diff": 144,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 505
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2022,
+            "max": 0.5897,
+            "badPct": 85.36,
+            "maxBlob": 112512
+          },
+          "idempotence": {
+            "diff": 2688,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4595
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1353,
+            "max": 0.5432,
+            "badPct": 64.06,
+            "maxBlob": 59904
+          },
+          "idempotence": {
+            "diff": 2016,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1411
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1353,
+            "max": 0.5432,
+            "badPct": 64.06,
+            "maxBlob": 59904
+          },
+          "idempotence": {
+            "diff": 3264,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1447
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0885,
+            "max": 0.2008,
+            "badPct": 38.39,
+            "maxBlob": 81024
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 92
+        }
+      }
+    },
+    {
+      "pattern": "grad-vertical-gray",
+      "category": "gradient",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.279,
+            "max": 0.5965,
+            "badPct": 85.16,
+            "maxBlob": 182793
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 315
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.279,
+            "max": 0.5965,
+            "badPct": 85.16,
+            "maxBlob": 182793
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 385
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1078,
+            "max": 0.8047,
+            "badPct": 54.58,
+            "maxBlob": 59360
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 393
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1071,
+            "max": 0.389,
+            "badPct": 54.59,
+            "maxBlob": 59360
+          },
+          "idempotence": {
+            "diff": 424,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 505
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2192,
+            "max": 0.839,
+            "badPct": 84.64,
+            "maxBlob": 182017
+          },
+          "idempotence": {
+            "diff": 2813,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4683
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1162,
+            "max": 0.4389,
+            "badPct": 55.88,
+            "maxBlob": 60801
+          },
+          "idempotence": {
+            "diff": 1200,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1383
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1162,
+            "max": 0.4389,
+            "badPct": 55.88,
+            "maxBlob": 60801
+          },
+          "idempotence": {
+            "diff": 1920,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1334
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0885,
+            "max": 0.2025,
+            "badPct": 38.28,
+            "maxBlob": 80640
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 94
+        }
+      }
+    },
+    {
+      "pattern": "grad-diagonal-gray",
+      "category": "gradient",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3579,
+            "max": 0.6167,
+            "badPct": 96.5,
+            "maxBlob": 207296
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 313
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3571,
+            "max": 0.6133,
+            "badPct": 96.5,
+            "maxBlob": 207296
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 382
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0966,
+            "max": 0.8545,
+            "badPct": 46.58,
+            "maxBlob": 56251
+          },
+          "idempotence": {
+            "diff": 67,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 488
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1001,
+            "max": 0.8545,
+            "badPct": 47.64,
+            "maxBlob": 55860
+          },
+          "idempotence": {
+            "diff": 418,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 610
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2275,
+            "max": 0.6247,
+            "badPct": 95.9,
+            "maxBlob": 206226
+          },
+          "idempotence": {
+            "diff": 2904,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4622
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1293,
+            "max": 0.4633,
+            "badPct": 64.59,
+            "maxBlob": 81750
+          },
+          "idempotence": {
+            "diff": 1108,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1375
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1293,
+            "max": 0.4633,
+            "badPct": 64.59,
+            "maxBlob": 81750
+          },
+          "idempotence": {
+            "diff": 1300,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1358
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0774,
+            "max": 0.2046,
+            "badPct": 31.62,
+            "maxBlob": 65468
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 214
+        }
+      }
+    },
+    {
+      "pattern": "grad-radial",
+      "category": "gradient",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3636,
+            "max": 0.6401,
+            "badPct": 97.05,
+            "maxBlob": 208331
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 331
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3629,
+            "max": 0.6301,
+            "badPct": 97.05,
+            "maxBlob": 208331
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 376
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1008,
+            "max": 0.4285,
+            "badPct": 49.84,
+            "maxBlob": 46692
+          },
+          "idempotence": {
+            "diff": 15,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 309
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1026,
+            "max": 0.3946,
+            "badPct": 50.89,
+            "maxBlob": 47425
+          },
+          "idempotence": {
+            "diff": 351,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 489
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2365,
+            "max": 0.6247,
+            "badPct": 96.2,
+            "maxBlob": 206864
+          },
+          "idempotence": {
+            "diff": 3406,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4665
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1259,
+            "max": 0.8015,
+            "badPct": 59.42,
+            "maxBlob": 49331
+          },
+          "idempotence": {
+            "diff": 2244,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1964
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1259,
+            "max": 0.8015,
+            "badPct": 59.42,
+            "maxBlob": 49331
+          },
+          "idempotence": {
+            "diff": 2408,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1948
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0871,
+            "max": 0.2046,
+            "badPct": 39.85,
+            "maxBlob": 41908
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 98
+        }
+      }
+    },
+    {
+      "pattern": "grad-hue-wheel",
+      "category": "gradient",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.47,
+            "max": 0.7722,
+            "badPct": 100,
+            "maxBlob": 215027
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 312
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.466,
+            "max": 0.7722,
+            "badPct": 100,
+            "maxBlob": 215027
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 378
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0859,
+            "max": 0.3081,
+            "badPct": 44.29,
+            "maxBlob": 45312
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 302
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0849,
+            "max": 0.3078,
+            "badPct": 43.93,
+            "maxBlob": 45312
+          },
+          "idempotence": {
+            "diff": 24,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 492
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1584,
+            "max": 0.4411,
+            "badPct": 75.18,
+            "maxBlob": 50304
+          },
+          "idempotence": {
+            "diff": 960,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4719
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1908,
+            "max": 0.8597,
+            "badPct": 65.36,
+            "maxBlob": 48768
+          },
+          "idempotence": {
+            "diff": 7296,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 728
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1908,
+            "max": 0.8597,
+            "badPct": 65.36,
+            "maxBlob": 48768
+          },
+          "idempotence": {
+            "diff": 7296,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 714
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0726,
+            "max": 0.2117,
+            "badPct": 31.43,
+            "maxBlob": 16128
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 97
+        }
+      }
+    },
+    {
+      "pattern": "grad-red-to-blue",
+      "category": "gradient",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5178,
+            "max": 0.6788,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 325
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5178,
+            "max": 0.6788,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 384
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0987,
+            "max": 0.5499,
+            "badPct": 43.04,
+            "maxBlob": 70656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 319
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0989,
+            "max": 0.5499,
+            "badPct": 43.21,
+            "maxBlob": 70656
+          },
+          "idempotence": {
+            "diff": 48,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 551
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2373,
+            "max": 0.5499,
+            "badPct": 91.43,
+            "maxBlob": 96384
+          },
+          "idempotence": {
+            "diff": 1344,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4817
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1533,
+            "max": 0.6788,
+            "badPct": 50.71,
+            "maxBlob": 70656
+          },
+          "idempotence": {
+            "diff": 4800,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1456
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1533,
+            "max": 0.6788,
+            "badPct": 50.71,
+            "maxBlob": 70656
+          },
+          "idempotence": {
+            "diff": 4800,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1391
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1038,
+            "max": 0.2387,
+            "badPct": 45.71,
+            "maxBlob": 97536
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 82
+        }
+      }
+    },
+    {
+      "pattern": "grad-green-to-magenta",
+      "category": "gradient",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.508,
+            "max": 0.7722,
+            "badPct": 100,
+            "maxBlob": 214656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 314
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5061,
+            "max": 0.7722,
+            "badPct": 100,
+            "maxBlob": 214656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 373
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0813,
+            "max": 0.7722,
+            "badPct": 30,
+            "maxBlob": 32640
+          },
+          "idempotence": {
+            "diff": 72,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 323
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0783,
+            "max": 0.2785,
+            "badPct": 29.29,
+            "maxBlob": 32640
+          },
+          "idempotence": {
+            "diff": 96,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 515
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1361,
+            "max": 0.7722,
+            "badPct": 52.68,
+            "maxBlob": 100992
+          },
+          "idempotence": {
+            "diff": 576,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4672
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1685,
+            "max": 0.6143,
+            "badPct": 50,
+            "maxBlob": 38016
+          },
+          "idempotence": {
+            "diff": 7488,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1369
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1685,
+            "max": 0.6143,
+            "badPct": 50,
+            "maxBlob": 38016
+          },
+          "idempotence": {
+            "diff": 7680,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 1374
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0951,
+            "max": 0.1846,
+            "badPct": 48.57,
+            "maxBlob": 55680
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 92
+        }
+      }
+    },
+    {
+      "pattern": "photo-smooth-noise",
+      "category": "photo",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.439,
+            "max": 0.816,
+            "badPct": 100,
+            "maxBlob": 214656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 316
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4367,
+            "max": 0.8101,
+            "badPct": 100,
+            "maxBlob": 214656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 381
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0945,
+            "max": 0.6837,
+            "badPct": 41.93,
+            "maxBlob": 25699
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 314
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.093,
+            "max": 0.3223,
+            "badPct": 41.21,
+            "maxBlob": 24628
+          },
+          "idempotence": {
+            "diff": 121,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 514
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1408,
+            "max": 0.7023,
+            "badPct": 64.07,
+            "maxBlob": 58319
+          },
+          "idempotence": {
+            "diff": 636,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4654
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1749,
+            "max": 0.8639,
+            "badPct": 62.06,
+            "maxBlob": 82349
+          },
+          "idempotence": {
+            "diff": 6913,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 750
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1749,
+            "max": 0.8639,
+            "badPct": 62.06,
+            "maxBlob": 82349
+          },
+          "idempotence": {
+            "diff": 6913,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 776
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1149,
+            "max": 0.2391,
+            "badPct": 64.46,
+            "maxBlob": 69911
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 102
+        }
+      }
+    },
+    {
+      "pattern": "photo-highfreq",
+      "category": "photo",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3603,
+            "max": 0.8792,
+            "badPct": 75,
+            "maxBlob": 161132
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 374
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3536,
+            "max": 0.8872,
+            "badPct": 75,
+            "maxBlob": 161132
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 432
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0843,
+            "max": 0.51,
+            "badPct": 40.9,
+            "maxBlob": 4814
+          },
+          "idempotence": {
+            "diff": 34,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 334
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0906,
+            "max": 0.5377,
+            "badPct": 43.22,
+            "maxBlob": 13351
+          },
+          "idempotence": {
+            "diff": 1185,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 516
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1636,
+            "max": 0.831,
+            "badPct": 74.87,
+            "maxBlob": 160997
+          },
+          "idempotence": {
+            "diff": 908,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4668
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0835,
+            "max": 0.4155,
+            "badPct": 40.63,
+            "maxBlob": 4666
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 794
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0835,
+            "max": 0.4155,
+            "badPct": 40.63,
+            "maxBlob": 4666
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 776
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0783,
+            "max": 0.3528,
+            "badPct": 37.02,
+            "maxBlob": 814
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 96
+        }
+      }
+    },
+    {
+      "pattern": "photo-mixed",
+      "category": "photo",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3204,
+            "max": 0.8767,
+            "badPct": 87.52,
+            "maxBlob": 188027
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 335
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3169,
+            "max": 0.8849,
+            "badPct": 87.52,
+            "maxBlob": 188027
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 402
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0866,
+            "max": 0.4802,
+            "badPct": 37.2,
+            "maxBlob": 26406
+          },
+          "idempotence": {
+            "diff": 19,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 311
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0981,
+            "max": 0.5432,
+            "badPct": 39.71,
+            "maxBlob": 26248
+          },
+          "idempotence": {
+            "diff": 734,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 487
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1533,
+            "max": 0.7831,
+            "badPct": 70.59,
+            "maxBlob": 109722
+          },
+          "idempotence": {
+            "diff": 1183,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4784
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1328,
+            "max": 0.839,
+            "badPct": 56.68,
+            "maxBlob": 82705
+          },
+          "idempotence": {
+            "diff": 4715,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 827
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1328,
+            "max": 0.839,
+            "badPct": 56.68,
+            "maxBlob": 82705
+          },
+          "idempotence": {
+            "diff": 4715,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 793
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0976,
+            "max": 0.3528,
+            "badPct": 53.42,
+            "maxBlob": 75434
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 102
+        }
+      }
+    },
+    {
+      "pattern": "solid-white",
+      "category": "edge",
+      "modes": {
+        "0": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 8
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 336
+        },
+        "1": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 8
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 381
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.002,
+            "max": 0.5612,
+            "badPct": 0.54,
+            "maxBlob": 1152
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 354
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0015,
+            "max": 0.389,
+            "badPct": 0.54,
+            "maxBlob": 768
+          },
+          "idempotence": {
+            "diff": 24,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 503
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0024,
+            "max": 0.5612,
+            "badPct": 0.71,
+            "maxBlob": 1152
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4678
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0015,
+            "max": 0.389,
+            "badPct": 0.54,
+            "maxBlob": 768
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 819
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0015,
+            "max": 0.389,
+            "badPct": 0.54,
+            "maxBlob": 768
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 784
+        },
+        "7": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 111
+        }
+      }
+    },
+    {
+      "pattern": "solid-black",
+      "category": "edge",
+      "modes": {
+        "0": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 317
+        },
+        "1": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 370
+        },
+        "2": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 305
+        },
+        "3": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 513
+        },
+        "4": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4733
+        },
+        "5": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 674
+        },
+        "6": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 677
+        },
+        "7": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 55
+        }
+      }
+    },
+    {
+      "pattern": "solid-red",
+      "category": "edge",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.6788,
+            "max": 0.6788,
+            "badPct": 100,
+            "maxBlob": 214656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 335
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.6788,
+            "max": 0.6788,
+            "badPct": 100,
+            "maxBlob": 214656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 380
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0769,
+            "max": 0.3078,
+            "badPct": 0.54,
+            "maxBlob": 1152
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 331
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.076,
+            "max": 0.3078,
+            "badPct": 0.18,
+            "maxBlob": 384
+          },
+          "idempotence": {
+            "diff": 24,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 521
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0773,
+            "max": 0.3078,
+            "badPct": 0.71,
+            "maxBlob": 1152
+          },
+          "idempotence": {
+            "diff": 3840,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4838
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1879,
+            "max": 0.6788,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 768,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 753
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1879,
+            "max": 0.6788,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 768,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 760
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1,
+            "max": 0.1,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 85
+        }
+      }
+    },
+    {
+      "pattern": "solid-green",
+      "category": "edge",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3237,
+            "max": 0.3237,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 334
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.3237,
+            "max": 0.3237,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 382
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1152,
+            "max": 0.4785,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 359
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1152,
+            "max": 0.4785,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 526
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1401,
+            "max": 0.4785,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4939
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1152,
+            "max": 0.4785,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 794
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1152,
+            "max": 0.4785,
+            "badPct": 100,
+            "maxBlob": 215040
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 778
+        },
+        "7": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 96
+        }
+      }
+    },
+    {
+      "pattern": "solid-blue",
+      "category": "edge",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5499,
+            "max": 0.5499,
+            "badPct": 100,
+            "maxBlob": 214656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 316
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5499,
+            "max": 0.5499,
+            "badPct": 100,
+            "maxBlob": 214656
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 371
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0393,
+            "max": 0.5499,
+            "badPct": 0.36,
+            "maxBlob": 768
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 333
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0393,
+            "max": 0.5499,
+            "badPct": 0.36,
+            "maxBlob": 768
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 548
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.302,
+            "max": 0.5499,
+            "badPct": 99.82,
+            "maxBlob": 213888
+          },
+          "idempotence": {
+            "diff": 192,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4694
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0393,
+            "max": 0.5499,
+            "badPct": 0.36,
+            "maxBlob": 768
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 770
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0393,
+            "max": 0.5499,
+            "badPct": 0.36,
+            "maxBlob": 768
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 782
+        },
+        "7": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 83
+        }
+      }
+    },
+    {
+      "pattern": "edge-1px-stripes",
+      "category": "edge",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4999,
+            "max": 1,
+            "badPct": 49.99,
+            "maxBlob": 736
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 491
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4107,
+            "max": 1,
+            "badPct": 41.07,
+            "maxBlob": 527
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 575
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4995,
+            "max": 1,
+            "badPct": 74.91,
+            "maxBlob": 107888
+          },
+          "idempotence": {
+            "diff": 480,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 296
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5097,
+            "max": 1,
+            "badPct": 66.07,
+            "maxBlob": 88880
+          },
+          "idempotence": {
+            "diff": 708,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 469
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.495,
+            "max": 1,
+            "badPct": 67.77,
+            "maxBlob": 92528
+          },
+          "idempotence": {
+            "diff": 3840,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4597
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5068,
+            "max": 1,
+            "badPct": 58.93,
+            "maxBlob": 73520
+          },
+          "idempotence": {
+            "diff": 1920,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 649
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5068,
+            "max": 1,
+            "badPct": 58.93,
+            "maxBlob": 73520
+          },
+          "idempotence": {
+            "diff": 1920,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 651
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4643,
+            "max": 1,
+            "badPct": 46.43,
+            "maxBlob": 46640
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 65
+        }
+      }
+    },
+    {
+      "pattern": "edge-1px-checker",
+      "category": "edge",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5,
+            "max": 1,
+            "badPct": 50,
+            "maxBlob": 3
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 495
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5,
+            "max": 1,
+            "badPct": 50,
+            "maxBlob": 11
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 586
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5,
+            "max": 1,
+            "badPct": 50,
+            "maxBlob": 1
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 275
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5091,
+            "max": 1,
+            "badPct": 78.48,
+            "maxBlob": 3456
+          },
+          "idempotence": {
+            "diff": 960,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 491
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5,
+            "max": 1,
+            "badPct": 50,
+            "maxBlob": 1
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4703
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5094,
+            "max": 1,
+            "badPct": 61.34,
+            "maxBlob": 2304
+          },
+          "idempotence": {
+            "diff": 7872,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 619
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5094,
+            "max": 1,
+            "badPct": 61.34,
+            "maxBlob": 2304
+          },
+          "idempotence": {
+            "diff": 7872,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 636
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5,
+            "max": 1,
+            "badPct": 50,
+            "maxBlob": 1
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 62
+        }
+      }
+    },
+    {
+      "pattern": "edge-large-regions",
+      "category": "edge",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2671,
+            "max": 1,
+            "badPct": 50.09,
+            "maxBlob": 107616
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 322
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.2617,
+            "max": 1,
+            "badPct": 50.09,
+            "maxBlob": 107616
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 390
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0449,
+            "max": 0.7698,
+            "badPct": 17.59,
+            "maxBlob": 36864
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 355
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0436,
+            "max": 0.7228,
+            "badPct": 18.01,
+            "maxBlob": 37536
+          },
+          "idempotence": {
+            "diff": 46,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 536
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0915,
+            "max": 1,
+            "badPct": 33.93,
+            "maxBlob": 37440
+          },
+          "idempotence": {
+            "diff": 960,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4843
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0636,
+            "max": 0.7228,
+            "badPct": 33.66,
+            "maxBlob": 37440
+          },
+          "idempotence": {
+            "diff": 864,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 977
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0636,
+            "max": 0.7228,
+            "badPct": 33.66,
+            "maxBlob": 37440
+          },
+          "idempotence": {
+            "diff": 864,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 963
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0184,
+            "max": 0.5198,
+            "badPct": 17.05,
+            "maxBlob": 35904
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 95
+        }
+      }
+    },
+    {
+      "pattern": "apple2-colorwheel",
+      "category": "apple2",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5223,
+            "max": 0.872,
+            "badPct": 98.93,
+            "maxBlob": 203904
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 322
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5266,
+            "max": 0.872,
+            "badPct": 98.93,
+            "maxBlob": 203904
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 378
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0218,
+            "max": 0.5317,
+            "badPct": 8.21,
+            "maxBlob": 3840
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 300
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0243,
+            "max": 0.5317,
+            "badPct": 9.11,
+            "maxBlob": 4608
+          },
+          "idempotence": {
+            "diff": 144,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 496
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1469,
+            "max": 0.7108,
+            "badPct": 61.43,
+            "maxBlob": 11904
+          },
+          "idempotence": {
+            "diff": 1920,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4615
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1566,
+            "max": 0.7111,
+            "badPct": 50.36,
+            "maxBlob": 12288
+          },
+          "idempotence": {
+            "diff": 6912,
+            "total": 131072
+          },
+          "apple2": {
+            "firstConvert": {
+              "diff": 9728,
+              "total": 16384
+            },
+            "idempotence": {
+              "diff": 11264,
+              "total": 16384
+            }
+          },
+          "ms": 801
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1566,
+            "max": 0.7111,
+            "badPct": 50.36,
+            "maxBlob": 12288
+          },
+          "idempotence": {
+            "diff": 6912,
+            "total": 131072
+          },
+          "apple2": {
+            "firstConvert": {
+              "diff": 9728,
+              "total": 16384
+            },
+            "idempotence": {
+              "diff": 11264,
+              "total": 16384
+            }
+          },
+          "ms": 785
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0829,
+            "max": 0.5841,
+            "badPct": 19.64,
+            "maxBlob": 11520
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 92
+        }
+      }
+    },
+    {
+      "pattern": "apple2-pinwheel",
+      "category": "apple2",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.5014,
+            "max": 1,
+            "badPct": 98.44,
+            "maxBlob": 211678
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 340
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4994,
+            "max": 1,
+            "badPct": 98.45,
+            "maxBlob": 211706
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 384
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.057,
+            "max": 0.801,
+            "badPct": 19.82,
+            "maxBlob": 6386
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 310
+        },
+        "3": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0531,
+            "max": 0.801,
+            "badPct": 18.57,
+            "maxBlob": 5972
+          },
+          "idempotence": {
+            "diff": 156,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 492
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1543,
+            "max": 0.7111,
+            "badPct": 62,
+            "maxBlob": 82866
+          },
+          "idempotence": {
+            "diff": 1487,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4752
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1574,
+            "max": 1,
+            "badPct": 49.86,
+            "maxBlob": 82914
+          },
+          "idempotence": {
+            "diff": 6297,
+            "total": 131072
+          },
+          "apple2": {
+            "firstConvert": {
+              "diff": 9182,
+              "total": 16384
+            },
+            "idempotence": {
+              "diff": 10697,
+              "total": 16384
+            }
+          },
+          "ms": 1213
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1574,
+            "max": 1,
+            "badPct": 49.86,
+            "maxBlob": 82914
+          },
+          "idempotence": {
+            "diff": 6297,
+            "total": 131072
+          },
+          "apple2": {
+            "firstConvert": {
+              "diff": 9182,
+              "total": 16384
+            },
+            "idempotence": {
+              "diff": 10697,
+              "total": 16384
+            }
+          },
+          "ms": 1153
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1113,
+            "max": 0.6045,
+            "badPct": 42.14,
+            "maxBlob": 68740
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 91
+        }
+      }
+    },
+    {
+      "pattern": "apple2-artifact-bands",
+      "category": "apple2",
+      "modes": {
+        "0": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.473,
+            "max": 0.801,
+            "badPct": 99.64,
+            "maxBlob": 171692
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 313
+        },
+        "1": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.4766,
+            "max": 0.801,
+            "badPct": 99.64,
+            "maxBlob": 171692
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 384
+        },
+        "2": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0032,
+            "max": 0.3018,
+            "badPct": 1.25,
+            "maxBlob": 1536
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 331
+        },
+        "3": {
+          "pass": true,
+          "oklab": {
+            "mean": 0,
+            "max": 0,
+            "badPct": 0,
+            "maxBlob": 0
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 542
+        },
+        "4": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.1585,
+            "max": 0.5631,
+            "badPct": 58.04,
+            "maxBlob": 41472
+          },
+          "idempotence": {
+            "diff": 1536,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 4761
+        },
+        "5": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0793,
+            "max": 0.7934,
+            "badPct": 26.43,
+            "maxBlob": 33792
+          },
+          "idempotence": {
+            "diff": 3456,
+            "total": 131072
+          },
+          "apple2": {
+            "firstConvert": {
+              "diff": 4608,
+              "total": 16384
+            },
+            "idempotence": {
+              "diff": 6144,
+              "total": 16384
+            }
+          },
+          "ms": 1006
+        },
+        "6": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0793,
+            "max": 0.7934,
+            "badPct": 26.43,
+            "maxBlob": 33792
+          },
+          "idempotence": {
+            "diff": 3456,
+            "total": 131072
+          },
+          "apple2": {
+            "firstConvert": {
+              "diff": 4608,
+              "total": 16384
+            },
+            "idempotence": {
+              "diff": 6144,
+              "total": 16384
+            }
+          },
+          "ms": 995
+        },
+        "7": {
+          "pass": false,
+          "oklab": {
+            "mean": 0.0913,
+            "max": 0.5631,
+            "badPct": 40,
+            "maxBlob": 42624
+          },
+          "idempotence": {
+            "diff": 0,
+            "total": 131072
+          },
+          "apple2": null,
+          "ms": 90
+        }
+      }
+    }
+  ]
+}

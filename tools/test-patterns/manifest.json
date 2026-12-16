@@ -1,0 +1,246 @@
+{
+  "format": "tfxt-test-patterns-v1",
+  "width": 560,
+  "height": 384,
+  "note": "560x384 RGBA PNGs for mode-conversion round-trip validation (tools/round-trip-test.mjs).",
+  "patterns": [
+    {
+      "id": "line-diagonals-fan",
+      "file": "line-diagonals-fan.png",
+      "category": "lineart",
+      "description": "Parallel-line families at 10-80 degrees, both polarities, 2px white strokes on black."
+    },
+    {
+      "id": "line-diagonals-1px",
+      "file": "line-diagonals-1px.png",
+      "category": "lineart",
+      "description": "Hairline diagonals at 26.6/45/63.4 degrees (1:2, 1:1, 2:1 slopes), cyan on black; the pattern that exposed 14px-left diagonal duplicates."
+    },
+    {
+      "id": "line-orthogonal-grid",
+      "file": "line-orthogonal-grid.png",
+      "category": "lineart",
+      "description": "Dense 1px orthogonal grid: vertical every 20px, horizontal every 24px, white on black."
+    },
+    {
+      "id": "line-shapes",
+      "file": "line-shapes.png",
+      "category": "lineart",
+      "description": "Circles, ellipses and rectangles in saturated colors on black; curvature exposes cell-phase bugs."
+    },
+    {
+      "id": "line-art-scene",
+      "file": "line-art-scene.png",
+      "category": "lineart",
+      "description": "Colored line-art scene (house, sun, trees, birds, fence) on white; mixed angles plus flat fills."
+    },
+    {
+      "id": "checker-4px-bw",
+      "file": "checker-4px-bw.png",
+      "category": "checker",
+      "description": "4px black/white checkerboard (finest representable cell in most modes)."
+    },
+    {
+      "id": "checker-8px-bw",
+      "file": "checker-8px-bw.png",
+      "category": "checker",
+      "description": "8px black/white checkerboard."
+    },
+    {
+      "id": "checker-16px-bw",
+      "file": "checker-16px-bw.png",
+      "category": "checker",
+      "description": "16px black/white checkerboard."
+    },
+    {
+      "id": "checker-32px-bw",
+      "file": "checker-32px-bw.png",
+      "category": "checker",
+      "description": "32px black/white checkerboard (coarse; tests block-edge fidelity)."
+    },
+    {
+      "id": "checker-lowcontrast-warm",
+      "file": "checker-lowcontrast-warm.png",
+      "category": "checker",
+      "description": "Low-contrast warm pair (orange vs lighter amber); stresses dithering of near-identical colors."
+    },
+    {
+      "id": "checker-lowcontrast-cool",
+      "file": "checker-lowcontrast-cool.png",
+      "category": "checker",
+      "description": "Low-contrast cool pair (blue vs lighter blue); same stress as the warm pair."
+    },
+    {
+      "id": "checker-red-vs-blue",
+      "file": "checker-red-vs-blue.png",
+      "category": "checker",
+      "description": "High-saturation near-equal-luma pair (red vs blue); maximal chroma conflict per 2px unit."
+    },
+    {
+      "id": "grad-horizontal-gray",
+      "file": "grad-horizontal-gray.png",
+      "category": "gradient",
+      "description": "Horizontal 0-255 grayscale ramp."
+    },
+    {
+      "id": "grad-vertical-gray",
+      "file": "grad-vertical-gray.png",
+      "category": "gradient",
+      "description": "Vertical 0-255 grayscale ramp."
+    },
+    {
+      "id": "grad-diagonal-gray",
+      "file": "grad-diagonal-gray.png",
+      "category": "gradient",
+      "description": "Diagonal 0-255 grayscale ramp."
+    },
+    {
+      "id": "grad-radial",
+      "file": "grad-radial.png",
+      "category": "gradient",
+      "description": "Radial ramp, white center to black corners."
+    },
+    {
+      "id": "grad-hue-wheel",
+      "file": "grad-hue-wheel.png",
+      "category": "gradient",
+      "description": "Full hue rotation across x at full saturation; sweeps the entire chroma space in one frame."
+    },
+    {
+      "id": "grad-red-to-blue",
+      "file": "grad-red-to-blue.png",
+      "category": "gradient",
+      "description": "Red to blue linear ramp; palette-stress pair (passes through purple, off-palette midpoints)."
+    },
+    {
+      "id": "grad-green-to-magenta",
+      "file": "grad-green-to-magenta.png",
+      "category": "gradient",
+      "description": "Green to magenta linear ramp; the other palette-stress diagonal."
+    },
+    {
+      "id": "photo-smooth-noise",
+      "file": "photo-smooth-noise.png",
+      "category": "photo",
+      "description": "Hue gradient modulated by two octaves of value noise; smooth photo-like luminance."
+    },
+    {
+      "id": "photo-highfreq",
+      "file": "photo-highfreq.png",
+      "category": "photo",
+      "description": "Fine 4px-lattice texture with per-channel speckle; gravel-like high-frequency detail."
+    },
+    {
+      "id": "photo-mixed",
+      "file": "photo-mixed.png",
+      "category": "photo",
+      "description": "Left half smooth gradient, right half high-frequency texture; tests mixed-content search."
+    },
+    {
+      "id": "solid-white",
+      "file": "solid-white.png",
+      "category": "edge",
+      "description": "Solid white; uniform-fill and frame-edge (x=558/559) behavior."
+    },
+    {
+      "id": "solid-black",
+      "file": "solid-black.png",
+      "category": "edge",
+      "description": "Solid black."
+    },
+    {
+      "id": "solid-red",
+      "file": "solid-red.png",
+      "category": "edge",
+      "description": "Solid red."
+    },
+    {
+      "id": "solid-green",
+      "file": "solid-green.png",
+      "category": "edge",
+      "description": "Solid green."
+    },
+    {
+      "id": "solid-blue",
+      "file": "solid-blue.png",
+      "category": "edge",
+      "description": "Solid blue."
+    },
+    {
+      "id": "edge-1px-stripes",
+      "file": "edge-1px-stripes.png",
+      "category": "edge",
+      "description": "1px vertical stripes (top half) and 1px horizontal stripes (bottom half); finer than any mode unit."
+    },
+    {
+      "id": "edge-1px-checker",
+      "file": "edge-1px-checker.png",
+      "category": "edge",
+      "description": "1px black/white checkerboard; the highest spatial frequency that exists."
+    },
+    {
+      "id": "edge-large-regions",
+      "file": "edge-large-regions.png",
+      "category": "edge",
+      "description": "Five huge flat blocks (black/white/red/green/blue); low-frequency fill fidelity."
+    },
+    {
+      "id": "apple2-colorwheel",
+      "file": "apple2-colorwheel.png",
+      "category": "apple2",
+      "description": "Apple // DHGR color bars, generated by the jace dhgr-color-wheel 6502 program running on the emulator; memory dumped from main+aux banks after the run.",
+      "memory": {
+        "aux": "apple2-colorwheel-aux.bin",
+        "main": "apple2-colorwheel-main.bin",
+        "note": "DHGR page-1 banks ($2000-$3FFF, 8192 bytes each) as displayed by the Apple //; see round-trip-test apple2 checks.",
+        "source": "jace example program, assembled with acme and run on the emulator",
+        "asm": "examples/dhgr-color-wheel/dhgr-color-wheel.asm",
+        "asmSha256": "7142021b53665b7e",
+        "binSha256": "f94a01bf5b1b8d27",
+        "patched": "done: rts -> jmp done (defined idle exit)",
+        "jaceHead": "4b93628a5a43a72afaed9bc261f94f375e78ee2f",
+        "captureLogSha": "8adc6422acdd6d4b"
+      }
+    },
+    {
+      "id": "apple2-pinwheel",
+      "file": "apple2-pinwheel.png",
+      "category": "apple2",
+      "description": "Apple // DHGR pinwheel over a sunset gradient, generated by the jace dhgr-pinwheel (PINWHEELPG) 6502 program running on the emulator; memory dumped from main+aux banks after the run.",
+      "memory": {
+        "aux": "apple2-pinwheel-aux.bin",
+        "main": "apple2-pinwheel-main.bin",
+        "note": "DHGR page-1 banks ($2000-$3FFF, 8192 bytes each) as displayed by the Apple //; see round-trip-test apple2 checks.",
+        "source": "jace example program, assembled with acme and run on the emulator",
+        "asm": "examples/dhgr-pinwheel/dhgr-pinwheel.asm",
+        "asmSha256": "139658d511c5d783",
+        "binSha256": "353b7d4792e02eaa",
+        "jaceHead": "4b93628a5a43a72afaed9bc261f94f375e78ee2f",
+        "captureLogSha": "5e4d2d04e1f80107"
+      }
+    },
+    {
+      "id": "apple2-artifact-bands",
+      "file": "apple2-artifact-bands.png",
+      "category": "apple2",
+      "description": "Constructed DHGR page: 5 vertical regions of constant-nibble 28-bit words (canonical solid-color encoding), memory nibbles 1/4/6/9/13 render as blue/olive/green/magenta/pink under VideoNTSC (plus a ~16px red sliver at the right edge from word-19 tail handling); loadbin-verified in both banks.",
+      "memory": {
+        "aux": "apple2-artifact-bands-aux.bin",
+        "main": "apple2-artifact-bands-main.bin",
+        "note": "DHGR page-1 banks ($2000-$3FFF, 8192 bytes each) as displayed by the Apple //; see round-trip-test apple2 checks.",
+        "source": "constructed constant-nibble DHGR words, loadbin-verified in both banks",
+        "nibbles": [
+          1,
+          4,
+          6,
+          9,
+          13
+        ],
+        "auxSha256": "e3ab8116b60248cd",
+        "mainSha256": "8bfd258be77249a6",
+        "jaceHead": "4b93628a5a43a72afaed9bc261f94f375e78ee2f",
+        "captureLogSha": "601037ef9f0c4ce1"
+      }
+    }
+  ]
+}

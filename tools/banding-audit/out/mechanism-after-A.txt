@@ -1,0 +1,24 @@
+== 1. fine-grained W=2 (m5): memDiff per e ==
+  e=16: memDiff=576
+  e=17: memDiff=576
+  e=18: memDiff=576
+  e=19: memDiff=576
+  e=20: memDiff=0
+  e=21: memDiff=0
+  e=22: memDiff=0
+  e=23: memDiff=0
+  e=24: memDiff=0
+  e=25: memDiff=576
+  e=26: memDiff=576
+  e=27: memDiff=576
+
+== 2a. polarity inversion W=4, bright block on DARK bg (m5) ==
+  (only BLIND phases listed)
+
+== 2b. polarity inversion W=4, bright block on DARK bg (m2) ==
+  e=9: BLIND
+  e=10: BLIND
+
+== 3. wide block spanning blind zone: render truncation ==
+  m5 W=8 e=20: expected dark run ~8px; rendered runs per word: 11, 11, 11
+  m2 W=8 e=19: expected dark run ~8px; rendered runs per word: 0, 0, 0

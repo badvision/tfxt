@@ -1,0 +1,327 @@
+:root {
+  color-scheme: dark;
+  --bg: #16181d;
+  --panel: #1f232b;
+  --line: #2e3440;
+  --text: #d8dee9;
+  --dim: #8b93a3;
+  --accent: #5e81ac;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+
+
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--dim);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+button,
+select,
+input[type='text'] {
+  background: #12141a;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+
+
+
+
+
+.err {
+  color: #ebcb8b;
+  font-size: 11px;
+  min-height: 1em;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(8, 18px);
+  gap: 3px;
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid #000;
+  cursor: pointer;
+}
+
+.swatch.selected {
+  outline: 2px solid #fff;
+}
+
+.canvas-wrap {
+  overflow: auto;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  max-height: 80vh;
+}
+
+canvas.screen {
+  display: block;
+  image-rendering: pixelated;
+  cursor: crosshair;
+}
+
+.status {
+  color: var(--dim);
+  padding: 4px 2px;
+  white-space: pre-wrap;
+}
+
+
+
+
+
+.frame-list {
+  max-height: 30vh;
+  overflow: auto;
+}
+
+.frame-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+input[type='range'] {
+  flex: 1;
+}
+
+
+.row {
+  margin-bottom: 4px;
+}
+
+
+
+
+.errchip {
+  font-size: 11px;
+  font-family: monospace;
+}
+
+
+
+.panel details summary {
+  cursor: pointer;
+  color: var(--dim);
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.panel .hint {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: var(--dim);
+}
+
+/* ---- workflow (RGB source -> mode render) -------------------------------- */
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 12px;
+  padding: 12px;
+  align-items: start;
+}
+
+.wf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+  background: var(--panel);
+}
+
+.wf-card h2 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.toolbar,
+.selects,
+.rgb-color {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.adj-row input[type='range'] {
+  width: 88px;
+}
+
+.adj-row .adj-val {
+  min-width: 34px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.wf-card .canvas-wrap {
+  max-height: none;
+}
+
+/* Source canvas wrapper: stacking context for the hybrid overlay canvas
+   (canvas.ts), which is absolutely positioned to cover the source canvas. */
+.canvas-wrap.src-wrap {
+  position: relative;
+}
+
+canvas.overlay {
+  image-rendering: pixelated;
+}
+
+.workflow-grid canvas.screen {
+  width: 100%;
+  height: auto;
+}
+
+.errline {
+  color: var(--dim);
+  min-height: 1em;
+  white-space: pre-wrap;
+}
+
+.errline.bad {
+  color: #bf616a;
+}
+
+.pattern-menu {
+  position: relative;
+}
+
+.pattern-menu > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 2px 8px;
+  border: 1px solid var(--edge, #444);
+  border-radius: 4px;
+}
+
+.pattern-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pattern-menu[open] > summary {
+  background: #2a2a2a;
+}
+
+.pattern-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 4px;
+}
+
+/* hybrid right panel (hybridui.ts) */
+.hyb-panel h3 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.hyb-strip {
+  width: 24px;
+  height: 192px;
+  border: 1px solid #333;
+  cursor: crosshair;
+  touch-action: none;
+}
+.hyb-overlay {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 384;
+  border: 1px solid #333;
+  background: #111;
+  touch-action: none;
+}
+.hyb-box {
+  position: absolute;
+  border: 2px solid #fff;
+  cursor: move;
+}
+.hyb-box.selected {
+  outline: 1px dashed #fff;
+}
+.playrow {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}

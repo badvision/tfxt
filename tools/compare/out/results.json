@@ -1,0 +1,2814 @@
+{
+  "meta": {
+    "generated": "2026-12-15T05:53:21.497Z",
+    "command": "node tools/compare/run.mjs",
+    "node": "v22.12.0",
+    "tsx": "4.23.15",
+    "pngjs": "7.0.0",
+    "engineFingerprintSha256_12": "d2ba8615a8dd",
+    "realGlyphs": true,
+    "realPalettes": true
+  },
+  "captures": [
+    {
+      "id": "engm2cyan",
+      "mode": 2,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 2,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 12,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m2cyan-main.bin",
+            "addr": 1024,
+            "bank": "main",
+            "sizeBytes": 1024
+          }
+        ],
+        "finalSwitchesOn": "(none)"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "lo-res mem row 0",
+          "rows": "0-15",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 1",
+          "rows": "16-31",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 2",
+          "rows": "32-47",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 3",
+          "rows": "48-63",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 4",
+          "rows": "64-79",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 5",
+          "rows": "80-95",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 6",
+          "rows": "96-111",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 7",
+          "rows": "112-127",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 8",
+          "rows": "128-143",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 9",
+          "rows": "144-159",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 10",
+          "rows": "160-175",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 11",
+          "rows": "176-191",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 12",
+          "rows": "192-207",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 13",
+          "rows": "208-223",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 14",
+          "rows": "224-239",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 15",
+          "rows": "240-255",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 16",
+          "rows": "256-271",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 17",
+          "rows": "272-287",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 18",
+          "rows": "288-303",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 19",
+          "rows": "304-319",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 20",
+          "rows": "320-335",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 21",
+          "rows": "336-351",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 22",
+          "rows": "352-367",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 23",
+          "rows": "368-383",
+          "diff": 0,
+          "total": 8960
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm2green",
+      "mode": 2,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 2,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 12,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m2green-main.bin",
+            "addr": 1024,
+            "bank": "main",
+            "sizeBytes": 1024
+          }
+        ],
+        "finalSwitchesOn": "(none)"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "lo-res mem row 0",
+          "rows": "0-15",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 1",
+          "rows": "16-31",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 2",
+          "rows": "32-47",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 3",
+          "rows": "48-63",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 4",
+          "rows": "64-79",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 5",
+          "rows": "80-95",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 6",
+          "rows": "96-111",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 7",
+          "rows": "112-127",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 8",
+          "rows": "128-143",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 9",
+          "rows": "144-159",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 10",
+          "rows": "160-175",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 11",
+          "rows": "176-191",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 12",
+          "rows": "192-207",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 13",
+          "rows": "208-223",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 14",
+          "rows": "224-239",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 15",
+          "rows": "240-255",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 16",
+          "rows": "256-271",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 17",
+          "rows": "272-287",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 18",
+          "rows": "288-303",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 19",
+          "rows": "304-319",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 20",
+          "rows": "320-335",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 21",
+          "rows": "336-351",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 22",
+          "rows": "352-367",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 23",
+          "rows": "368-383",
+          "diff": 0,
+          "total": 8960
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm3convgreen",
+      "mode": 3,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 3,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [
+          "loadbin @0x400 bank",
+          "loadbin @0x400 bank"
+        ],
+        "warnings": [
+          "unrecognized command: memaux 400 43f",
+          "unrecognized command: memmain 400 43f",
+          "unrecognized command: saveauxbin /Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode3-saveaux.bin 400 100",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm3convgreen-aux.bin",
+            "addr": 1024,
+            "bank": "aux",
+            "sizeBytes": 1024
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm3convgreen-main.bin",
+            "addr": 1024,
+            "bank": "main",
+            "sizeBytes": 1024
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "dlo-res mem row 0",
+          "rows": "0-15",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 1",
+          "rows": "16-31",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 2",
+          "rows": "32-47",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 3",
+          "rows": "48-63",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 4",
+          "rows": "64-79",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 5",
+          "rows": "80-95",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 6",
+          "rows": "96-111",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 7",
+          "rows": "112-127",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 8",
+          "rows": "128-143",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 9",
+          "rows": "144-159",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 10",
+          "rows": "160-175",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 11",
+          "rows": "176-191",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 12",
+          "rows": "192-207",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 13",
+          "rows": "208-223",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 14",
+          "rows": "224-239",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 15",
+          "rows": "240-255",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 16",
+          "rows": "256-271",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 17",
+          "rows": "272-287",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 18",
+          "rows": "288-303",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 19",
+          "rows": "304-319",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 20",
+          "rows": "320-335",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 21",
+          "rows": "336-351",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 22",
+          "rows": "352-367",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 23",
+          "rows": "368-383",
+          "diff": 0,
+          "total": 8960
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm4cyan",
+      "mode": 4,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 4,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 12,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4cyan-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "hires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "band0: six color bars",
+          "rows": "0-11",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band1: $28/$2B artifact pair",
+          "rows": "12-23",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band2: $55/$D5 hi-bit quirk",
+          "rows": "24-35",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band3: $7F/$FF/$00 columns",
+          "rows": "36-47",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "black below",
+          "rows": "48-383",
+          "diff": 0,
+          "total": 188160
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm4green",
+      "mode": 4,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 4,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 12,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4green-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "hires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "band0: six color bars",
+          "rows": "0-11",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band1: $28/$2B artifact pair",
+          "rows": "12-23",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band2: $55/$D5 hi-bit quirk",
+          "rows": "24-35",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band3: $7F/$FF/$00 columns",
+          "rows": "36-47",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "black below",
+          "rows": "48-383",
+          "diff": 0,
+          "total": 188160
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm4magenta",
+      "mode": 4,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 4,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 12,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4magenta-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "hires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "band0: six color bars",
+          "rows": "0-11",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band1: $28/$2B artifact pair",
+          "rows": "12-23",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band2: $55/$D5 hi-bit quirk",
+          "rows": "24-35",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band3: $7F/$FF/$00 columns",
+          "rows": "36-47",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "black below",
+          "rows": "48-383",
+          "diff": 0,
+          "total": 188160
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm4yellow",
+      "mode": 4,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 4,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 12,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m4yellow-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "hires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "band0: six color bars",
+          "rows": "0-11",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band1: $28/$2B artifact pair",
+          "rows": "12-23",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band2: $55/$D5 hi-bit quirk",
+          "rows": "24-35",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band3: $7F/$FF/$00 columns",
+          "rows": "36-47",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "black below",
+          "rows": "48-383",
+          "diff": 0,
+          "total": 188160
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm5blueconv",
+      "mode": 5,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 5,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [
+          "loadbin @0x2000 bank",
+          "loadbin @0x2000 bank"
+        ],
+        "warnings": [
+          "unrecognized command: memaux 2000 2007",
+          "unrecognized command: memmain 2000 2007",
+          "unrecognized command: memaux 2228 222f",
+          "unrecognized command: memmain 2228 222f",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5blueconv-aux.bin",
+            "addr": 8192,
+            "bank": "aux",
+            "sizeBytes": 8192
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5blueconv-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, hires, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "solid bands (rows 0-47)",
+          "rows": "0-95",
+          "diff": 0,
+          "total": 53760
+        },
+        {
+          "label": "non-aligned runs (rows 48-95)",
+          "rows": "96-191",
+          "diff": 0,
+          "total": 53760
+        },
+        {
+          "label": "bank-split aux=1/main=2 (rows 96-119)",
+          "rows": "192-239",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "black (rows 120-191)",
+          "rows": "240-383",
+          "diff": 0,
+          "total": 80640
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm5magenta",
+      "mode": 5,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 5,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [],
+        "warnings": [
+          "unrecognized command: memaux 2000 2007",
+          "unrecognized command: memmain 2000 2007",
+          "unrecognized command: memaux 2228 222f",
+          "unrecognized command: memmain 2228 222f",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5magenta-aux.bin",
+            "addr": 8192,
+            "bank": "aux",
+            "sizeBytes": 8192
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5magenta-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, hires, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "solid bands (rows 0-47)",
+          "rows": "0-95",
+          "diff": 0,
+          "total": 53760
+        },
+        {
+          "label": "non-aligned runs (rows 48-95)",
+          "rows": "96-191",
+          "diff": 0,
+          "total": 53760
+        },
+        {
+          "label": "bank-split aux=1/main=2 (rows 96-119)",
+          "rows": "192-239",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "black (rows 120-191)",
+          "rows": "240-383",
+          "diff": 0,
+          "total": 80640
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm5red",
+      "mode": 5,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 5,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [],
+        "warnings": [
+          "unrecognized command: memaux 2000 2007",
+          "unrecognized command: memmain 2000 2007",
+          "unrecognized command: memaux 2228 222f",
+          "unrecognized command: memmain 2228 222f",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5red-aux.bin",
+            "addr": 8192,
+            "bank": "aux",
+            "sizeBytes": 8192
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m5red-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, hires, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "solid bands (rows 0-47)",
+          "rows": "0-95",
+          "diff": 0,
+          "total": 53760
+        },
+        {
+          "label": "non-aligned runs (rows 48-95)",
+          "rows": "96-191",
+          "diff": 0,
+          "total": 53760
+        },
+        {
+          "label": "bank-split aux=1/main=2 (rows 96-119)",
+          "rows": "192-239",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "black (rows 120-191)",
+          "rows": "240-383",
+          "diff": 0,
+          "total": 80640
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm5yellow",
+      "mode": 5,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 5,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [],
+        "warnings": [
+          "unrecognized command: memaux 2000 2007",
+          "unrecognized command: memmain 2000 2007",
+          "unrecognized command: memaux 2228 222f",
+          "unrecognized command: memmain 2228 222f",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5yellow-aux.bin",
+            "addr": 8192,
+            "bank": "aux",
+            "sizeBytes": 8192
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/engm5yellow-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, hires, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "solid bands (rows 0-47)",
+          "rows": "0-95",
+          "diff": 0,
+          "total": 53760
+        },
+        {
+          "label": "non-aligned runs (rows 48-95)",
+          "rows": "96-191",
+          "diff": 0,
+          "total": 53760
+        },
+        {
+          "label": "bank-split aux=1/main=2 (rows 96-119)",
+          "rows": "192-239",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "black (rows 120-191)",
+          "rows": "240-383",
+          "diff": 0,
+          "total": 80640
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm6magenta",
+      "mode": 6,
+      "monitor": "NTSC (VideoNTSC default renderer, rgbMode=COLOR)",
+      "options": {
+        "mode": 6,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [],
+        "warnings": [
+          "unrecognized command: memaux 20a8 20af",
+          "unrecognized command: memmain 20a8 20af",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6magenta-aux.bin",
+            "addr": 8192,
+            "bank": "aux",
+            "sizeBytes": 8192
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6magenta-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, hires, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "half/half $C5/$45 (rows 0-23)",
+          "rows": "0-47",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "byte-alternating hi bit (rows 24-47)",
+          "rows": "48-95",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "group-alternating hi bit (rows 48-71)",
+          "rows": "96-143",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "aux/main bank-split (rows 72-95)",
+          "rows": "144-191",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "black (rows 96-191)",
+          "rows": "192-383",
+          "diff": 0,
+          "total": 107520
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "engm6red",
+      "mode": 6,
+      "monitor": "NTSC (VideoNTSC default renderer, rgbMode=COLOR)",
+      "options": {
+        "mode": 6,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [
+          "loadbin @0x2000 bank",
+          "loadbin @0x2000 bank"
+        ],
+        "warnings": [
+          "loadbin address mismatch: log=2000 manifest=0",
+          "loadbin address mismatch: log=2000 manifest=0",
+          "unrecognized command: memaux 20a8 20af",
+          "unrecognized command: memmain 20a8 20af",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6red-aux.bin",
+            "addr": 8192,
+            "bank": "aux",
+            "sizeBytes": 8192
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/eng-m6red-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, hires, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "half/half $C5/$45 (rows 0-23)",
+          "rows": "0-47",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "byte-alternating hi bit (rows 24-47)",
+          "rows": "48-95",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "group-alternating hi bit (rows 48-71)",
+          "rows": "96-143",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "aux/main bank-split (rows 72-95)",
+          "rows": "144-191",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "black (rows 96-191)",
+          "rows": "192-383",
+          "diff": 0,
+          "total": 107520
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "mode0",
+      "mode": 0,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 0,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 8,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode0-text-page1.bin",
+            "addr": 1024,
+            "bank": "main",
+            "sizeBytes": 1024
+          }
+        ],
+        "finalSwitchesOn": "textOn"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "text line 0",
+          "rows": "0-15",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "text line 1",
+          "rows": "16-31",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "text line 2",
+          "rows": "32-47",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "text line 3",
+          "rows": "48-63",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "text line 4",
+          "rows": "64-79",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "blank text area",
+          "rows": "80-383",
+          "diff": 0,
+          "total": 170240
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "mode1",
+      "mode": 1,
+      "monitor": "NTSC (VideoNTSC default renderer), 80-column text, page-1 main+aux pair",
+      "options": {
+        "mode": 1,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 15,
+        "checksFailed": [],
+        "warnings": [
+          "unrecognized command: memaux 400 407",
+          "unrecognized command: memmain 400 407"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode1-text80-aux.bin",
+            "addr": 1024,
+            "bank": "aux",
+            "sizeBytes": 1024
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode1-text80-main.bin",
+            "addr": 1024,
+            "bank": "main",
+            "sizeBytes": 1024
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, textOn"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "text line 0",
+          "rows": "0-15",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "text line 1",
+          "rows": "16-31",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "text line 2",
+          "rows": "32-47",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "text line 3",
+          "rows": "48-63",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "text line 4",
+          "rows": "64-79",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "blank text area",
+          "rows": "80-383",
+          "diff": 0,
+          "total": 170240
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "mode2",
+      "mode": 2,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 2,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 12,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode2-lores-page1.bin",
+            "addr": 1024,
+            "bank": "main",
+            "sizeBytes": 1024
+          }
+        ],
+        "finalSwitchesOn": "(none)"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "lo-res mem row 0",
+          "rows": "0-15",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 1",
+          "rows": "16-31",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 2",
+          "rows": "32-47",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 3",
+          "rows": "48-63",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 4",
+          "rows": "64-79",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 5",
+          "rows": "80-95",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 6",
+          "rows": "96-111",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 7",
+          "rows": "112-127",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 8",
+          "rows": "128-143",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 9",
+          "rows": "144-159",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 10",
+          "rows": "160-175",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 11",
+          "rows": "176-191",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 12",
+          "rows": "192-207",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 13",
+          "rows": "208-223",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 14",
+          "rows": "224-239",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 15",
+          "rows": "240-255",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 16",
+          "rows": "256-271",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 17",
+          "rows": "272-287",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 18",
+          "rows": "288-303",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 19",
+          "rows": "304-319",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 20",
+          "rows": "320-335",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 21",
+          "rows": "336-351",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 22",
+          "rows": "352-367",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 23",
+          "rows": "368-383",
+          "diff": 0,
+          "total": 8960
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "mode3",
+      "mode": 3,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 3,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [],
+        "warnings": [
+          "unrecognized command: memaux 400 43f",
+          "unrecognized command: memmain 400 43f",
+          "unrecognized command: saveauxbin /Users/brobert/Documents/code/personal/tfxt/tools/refshots/logs/mode3-saveaux.bin 400 100",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode3-dlores-aux.bin",
+            "addr": 1024,
+            "bank": "aux",
+            "sizeBytes": 1024
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode3-dlores-main.bin",
+            "addr": 1024,
+            "bank": "main",
+            "sizeBytes": 1024
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "dlo-res mem row 0",
+          "rows": "0-15",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 1",
+          "rows": "16-31",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 2",
+          "rows": "32-47",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 3",
+          "rows": "48-63",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 4",
+          "rows": "64-79",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 5",
+          "rows": "80-95",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 6",
+          "rows": "96-111",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 7",
+          "rows": "112-127",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 8",
+          "rows": "128-143",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 9",
+          "rows": "144-159",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 10",
+          "rows": "160-175",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 11",
+          "rows": "176-191",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 12",
+          "rows": "192-207",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 13",
+          "rows": "208-223",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 14",
+          "rows": "224-239",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 15",
+          "rows": "240-255",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 16",
+          "rows": "256-271",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 17",
+          "rows": "272-287",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 18",
+          "rows": "288-303",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 19",
+          "rows": "304-319",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 20",
+          "rows": "320-335",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 21",
+          "rows": "336-351",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 22",
+          "rows": "352-367",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 23",
+          "rows": "368-383",
+          "diff": 0,
+          "total": 8960
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "mode4",
+      "mode": 4,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 4,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 12,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode4-hires-page1.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "hires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "band0: six color bars",
+          "rows": "0-11",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band1: $28/$2B artifact pair",
+          "rows": "12-23",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band2: $55/$D5 hi-bit quirk",
+          "rows": "24-35",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "band3: $7F/$FF/$00 columns",
+          "rows": "36-47",
+          "diff": 0,
+          "total": 6720
+        },
+        {
+          "label": "black below",
+          "rows": "48-383",
+          "diff": 0,
+          "total": 188160
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "mode5",
+      "mode": 5,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 5,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [],
+        "warnings": [
+          "unrecognized command: memaux 2000 2007",
+          "unrecognized command: memmain 2000 2007",
+          "unrecognized command: memaux 2228 222f",
+          "unrecognized command: memmain 2228 222f",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode5-dhgr-aux.bin",
+            "addr": 8192,
+            "bank": "aux",
+            "sizeBytes": 8192
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode5-dhgr-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, hires, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "solid bands (rows 0-47)",
+          "rows": "0-95",
+          "diff": 0,
+          "total": 53760
+        },
+        {
+          "label": "non-aligned runs (rows 48-95)",
+          "rows": "96-191",
+          "diff": 0,
+          "total": 53760
+        },
+        {
+          "label": "bank-split aux=1/main=2 (rows 96-119)",
+          "rows": "192-239",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "black (rows 120-191)",
+          "rows": "240-383",
+          "diff": 0,
+          "total": 80640
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "mode6-mix",
+      "mode": 6,
+      "monitor": "NTSC (VideoNTSC, rgbMode=MIX via 80COL/DHIRES toggle dance)",
+      "options": {
+        "mode": 6,
+        "monitor": "rgb"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 24,
+        "checksFailed": [],
+        "warnings": [
+          "unrecognized command: memaux 20a8 20af",
+          "unrecognized command: memmain 20a8 20af",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-aux.bin",
+            "addr": 8192,
+            "bank": "aux",
+            "sizeBytes": 8192
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, hires, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "half/half $C5/$45 (rows 0-23)",
+          "rows": "0-47",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "byte-alternating hi bit (rows 24-47)",
+          "rows": "48-95",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "group-alternating hi bit (rows 48-71)",
+          "rows": "96-143",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "aux/main bank-split (rows 72-95)",
+          "rows": "144-191",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "black (rows 96-191)",
+          "rows": "192-383",
+          "diff": 0,
+          "total": 107520
+        }
+      ],
+      "variants": [
+        {
+          "label": "mode:5 ntsc (no gating)",
+          "options": {
+            "mode": 5,
+            "monitor": "ntsc"
+          },
+          "diffPixels": 53760
+        },
+        {
+          "label": "mode:6 ntsc (gating off)",
+          "options": {
+            "mode": 6,
+            "monitor": "ntsc"
+          },
+          "diffPixels": 53760
+        }
+      ]
+    },
+    {
+      "id": "mode6-ntsc",
+      "mode": 6,
+      "monitor": "NTSC (VideoNTSC default renderer, rgbMode=COLOR)",
+      "options": {
+        "mode": 6,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [],
+        "warnings": [
+          "unrecognized command: memaux 20a8 20af",
+          "unrecognized command: memmain 20a8 20af",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-aux.bin",
+            "addr": 8192,
+            "bank": "aux",
+            "sizeBytes": 8192
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/mode6-dhgr-mixed-main.bin",
+            "addr": 8192,
+            "bank": "main",
+            "sizeBytes": 8192
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, hires, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "half/half $C5/$45 (rows 0-23)",
+          "rows": "0-47",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "byte-alternating hi bit (rows 24-47)",
+          "rows": "48-95",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "group-alternating hi bit (rows 48-71)",
+          "rows": "96-143",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "aux/main bank-split (rows 72-95)",
+          "rows": "144-191",
+          "diff": 0,
+          "total": 26880
+        },
+        {
+          "label": "black (rows 96-191)",
+          "rows": "192-383",
+          "diff": 0,
+          "total": 107520
+        }
+      ],
+      "variants": [
+        {
+          "label": "mode:5 (no gating path)",
+          "options": {
+            "mode": 5,
+            "monitor": "ntsc"
+          },
+          "diffPixels": 0
+        }
+      ]
+    },
+    {
+      "id": "solidm2-green",
+      "mode": 2,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 2,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 12,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm2-green.bin",
+            "addr": 1024,
+            "bank": "main",
+            "sizeBytes": 1024
+          }
+        ],
+        "finalSwitchesOn": "(none)"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "lo-res mem row 0",
+          "rows": "0-15",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 1",
+          "rows": "16-31",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 2",
+          "rows": "32-47",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 3",
+          "rows": "48-63",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 4",
+          "rows": "64-79",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 5",
+          "rows": "80-95",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 6",
+          "rows": "96-111",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 7",
+          "rows": "112-127",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 8",
+          "rows": "128-143",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 9",
+          "rows": "144-159",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 10",
+          "rows": "160-175",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 11",
+          "rows": "176-191",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 12",
+          "rows": "192-207",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 13",
+          "rows": "208-223",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 14",
+          "rows": "224-239",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 15",
+          "rows": "240-255",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 16",
+          "rows": "256-271",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 17",
+          "rows": "272-287",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 18",
+          "rows": "288-303",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 19",
+          "rows": "304-319",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 20",
+          "rows": "320-335",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 21",
+          "rows": "336-351",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 22",
+          "rows": "352-367",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 23",
+          "rows": "368-383",
+          "diff": 0,
+          "total": 8960
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "solidm2-red",
+      "mode": 2,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 2,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 12,
+        "checksFailed": [],
+        "warnings": [],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm2-red.bin",
+            "addr": 1024,
+            "bank": "main",
+            "sizeBytes": 1024
+          }
+        ],
+        "finalSwitchesOn": "(none)"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "lo-res mem row 0",
+          "rows": "0-15",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 1",
+          "rows": "16-31",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 2",
+          "rows": "32-47",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 3",
+          "rows": "48-63",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 4",
+          "rows": "64-79",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 5",
+          "rows": "80-95",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 6",
+          "rows": "96-111",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 7",
+          "rows": "112-127",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 8",
+          "rows": "128-143",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 9",
+          "rows": "144-159",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 10",
+          "rows": "160-175",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 11",
+          "rows": "176-191",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 12",
+          "rows": "192-207",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 13",
+          "rows": "208-223",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 14",
+          "rows": "224-239",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 15",
+          "rows": "240-255",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 16",
+          "rows": "256-271",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 17",
+          "rows": "272-287",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 18",
+          "rows": "288-303",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 19",
+          "rows": "304-319",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 20",
+          "rows": "320-335",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 21",
+          "rows": "336-351",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 22",
+          "rows": "352-367",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "lo-res mem row 23",
+          "rows": "368-383",
+          "diff": 0,
+          "total": 8960
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "solidm3-green",
+      "mode": 3,
+      "monitor": "NTSC (VideoNTSC default renderer)",
+      "options": {
+        "mode": 3,
+        "monitor": "ntsc"
+      },
+      "gapNote": null,
+      "reconstruction": {
+        "checksTotal": 20,
+        "checksFailed": [],
+        "warnings": [
+          "unrecognized command: memaux 400 43f",
+          "unrecognized command: memmain 400 43f",
+          "poke C051:00 out of sync with softSwitchSequence (expected C050:00)"
+        ],
+        "loads": [
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm3-green.bin",
+            "addr": 1024,
+            "bank": "aux",
+            "sizeBytes": 1024
+          },
+          {
+            "file": "/Users/brobert/Documents/code/personal/tfxt/tools/capture/blobs/solidm3-green.bin",
+            "addr": 1024,
+            "bank": "main",
+            "sizeBytes": 1024
+          }
+        ],
+        "finalSwitchesOn": "store80, col80, dhires"
+      },
+      "ref": {
+        "width": 560,
+        "height": 384,
+        "doubledVertically": false
+      },
+      "result": {
+        "identical": true,
+        "diffPixels": 0,
+        "totalPixels": 215040,
+        "pct": 0,
+        "bbox": null,
+        "first20": [],
+        "alphaAnomalies": 0
+      },
+      "bands": [],
+      "bandsAll": [
+        {
+          "label": "dlo-res mem row 0",
+          "rows": "0-15",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 1",
+          "rows": "16-31",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 2",
+          "rows": "32-47",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 3",
+          "rows": "48-63",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 4",
+          "rows": "64-79",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 5",
+          "rows": "80-95",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 6",
+          "rows": "96-111",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 7",
+          "rows": "112-127",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 8",
+          "rows": "128-143",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 9",
+          "rows": "144-159",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 10",
+          "rows": "160-175",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 11",
+          "rows": "176-191",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 12",
+          "rows": "192-207",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 13",
+          "rows": "208-223",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 14",
+          "rows": "224-239",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 15",
+          "rows": "240-255",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 16",
+          "rows": "256-271",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 17",
+          "rows": "272-287",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 18",
+          "rows": "288-303",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 19",
+          "rows": "304-319",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 20",
+          "rows": "320-335",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 21",
+          "rows": "336-351",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 22",
+          "rows": "352-367",
+          "diff": 0,
+          "total": 8960
+        },
+        {
+          "label": "dlo-res mem row 23",
+          "rows": "368-383",
+          "diff": 0,
+          "total": 8960
+        }
+      ],
+      "variants": []
+    }
+  ]
+}

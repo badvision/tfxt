@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-12-14T14:40:24.556Z",
+  "results": [
+    {
+      "id": "probe",
+      "result": "IDENTICAL",
+      "attempts": 1,
+      "diff": 0,
+      "pct": 0,
+      "bbox": null,
+      "byXmod": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first": []
+    },
+    {
+      "id": "rand",
+      "result": "IDENTICAL",
+      "attempts": 1,
+      "diff": 0,
+      "pct": 0,
+      "bbox": null,
+      "byXmod": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first": []
+    },
+    {
+      "id": "conv-nearest",
+      "result": "IDENTICAL",
+      "attempts": 1,
+      "diff": 0,
+      "pct": 0,
+      "bbox": null,
+      "byXmod": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first": []
+    },
+    {
+      "id": "conv-atkinson",
+      "result": "IDENTICAL",
+      "attempts": 1,
+      "diff": 0,
+      "pct": 0,
+      "bbox": null,
+      "byXmod": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first": []
+    }
+  ]
+}
