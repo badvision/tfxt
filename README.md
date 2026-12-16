@@ -10,6 +10,11 @@ way the hardware would — NTSC artifact colors, hybrid beam-racing modes — on
 runs client-side, and the engine is DOM-free TypeScript shared with a node test
 suite.
 
+## TRY IT NOW
+
+**[Try it now](https://badvision.github.io/tfxt/)** — runs entirely in your
+browser, no install.
+
 ## Drawing and live conversion
 
 The app opens in the **workflow** view: a **SOURCE** card (free natural-color
