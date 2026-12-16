@@ -15,6 +15,7 @@ import type {
   Framebuffer,
   MemoryImage,
   MonitorType,
+  Schedule,
   SourceAdjust,
 } from '../core/index.ts';
 
@@ -28,6 +29,8 @@ export interface WorkerJob {
     monitor: MonitorType;
     adjust?: SourceAdjust;
     mousetext?: boolean;
+    /** X1/X2 per-scanline / mid-scanline render schedule (preview.ts). */
+    schedule?: Schedule;
   };
 }
 
@@ -60,6 +63,7 @@ ctx.onmessage = (ev) => {
       mode: opts.mode,
       monitor: opts.monitor,
       charMap: opts.mode <= 1 && opts.mousetext ? 'altcharset' : 'normal',
+      schedule: opts.schedule,
     });
     ctx.postMessage({
       id,

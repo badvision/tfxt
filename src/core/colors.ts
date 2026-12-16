@@ -17,7 +17,7 @@ import {
   textOffset,
   hiresOffset,
 } from './tables.ts';
-import type { ScanlineModeId, GlyphSource, PaletteSource } from './types.ts';
+import type { ScanlineModeId, GlyphSource, PaletteSource, SoftSwitchState } from './types.ts';
 
 /** Per-scanline word/mask state (jace VideoNTSC fields). */
 export interface ScanlineState {
@@ -182,12 +182,19 @@ export const WRITERS: Record<ScanlineModeId, Writer> = {
 };
 
 /** Row address for a mode's writer at native scanline y. */
-export function rowAddressFor(mem: AppleIIMemory, mode: ScanlineModeId, y: number): number {
-  const page2 = mem.videoPage2;
+export function rowAddressFor(
+  mem: AppleIIMemory,
+  mode: ScanlineModeId,
+  y: number,
+  switches: SoftSwitchState = mem.switches,
+  page?: 1 | 2,
+): number {
   if (mode <= 3) {
+    const page2 = page === 2 || (page === undefined && switches.page2 && !switches.store80);
     return textOffset(y >> 3) + (page2 ? 0x0800 : 0x0400);
   }
-  return hiresOffset(y) + (page2 ? 0x4000 : 0x2000);
+  const hiresPage2 = page === 2 || (page === undefined && switches.page2 && !switches.store80);
+  return hiresOffset(y) + (hiresPage2 ? 0x4000 : 0x2000);
 }
 
 export function newScanlineState(): ScanlineState {

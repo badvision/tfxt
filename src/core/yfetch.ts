@@ -31,8 +31,9 @@
  *     hblank still apply at their tick (affecting subsequent lines);
  *   - mode 7 is not supported (its 96-row x 80-byte layout does not map to
  *     the 20-word scanline model);
- *   - 80STORE has no video effect here, mirroring the current renderer
- *     (writers read main/aux directly; row addressing only honors PAGE2);
+ *   - scheduled X1/X2 modes derive 80STORE/AN3/IOUDIS/DHIRES per-line for
+ *     row addressing and bank decode, while live Y switch events are modeled
+ *     in the working soft-switch state;
  *   - X2 segment starts at odd bytes take the first byte's packing
  *     (same documented approximation as renderer.ts).
  */
@@ -48,9 +49,15 @@ import {
   hiresOffset,
   TIMING,
 } from './tables.ts';
-import { deriveMode, graphicsModeFor, textModeFor } from './modes.ts';
+import { deriveMode, graphicsModeFor, switchesForScanlineMode, textModeFor } from './modes.ts';
 import { loadGlyphSource } from './data-loader.ts';
-import { scheduleModeForByte, validateSchedule } from './schedule.ts';
+import {
+  scheduleModeForByte,
+  scheduleSubScreenForByte,
+  schedulePageForScanline,
+  schedulePageForByte,
+  validateSchedule,
+} from './schedule.ts';
 import type {
   CharMapId,
   GlyphSource,
@@ -222,10 +229,20 @@ function loresNibble(data: number, y: number): number {
 }
 
 /** Row address for a mode at native scanline y (mirrors renderer rowAddressFor;
- *  PAGE2-only — 80STORE has no video effect in the current engine). */
-function rowAddress(mem: AppleIIMemory, mode: ScanlineModeId, y: number): number {
-  const page2 = mem.videoPage2;
-  if (mode <= 3) return textOffset(y >> 3) + (page2 ? 0x0800 : 0x0400);
+ *  80STORE/PAGE2 are derived from the explicit scheduled mode so stale
+ *  lo-res/hi-res switch state cannot pin the row to the wrong region). */
+function rowAddress(
+  mem: AppleIIMemory,
+  mode: ScanlineModeId,
+  y: number,
+  page?: 1 | 2,
+): number {
+  const switches = switchesForScanlineMode(mem.switches, mode);
+  if (mode <= 3) {
+    const page2 = page === 2 || (page === undefined && switches.page2 && !switches.store80);
+    return textOffset(y >> 3) + (page2 ? 0x0800 : 0x0400);
+  }
+  const page2 = page === 2 || (page === undefined && switches.page2 && !switches.store80);
   return hiresOffset(y) + (page2 ? 0x4000 : 0x2000);
 }
 
@@ -439,7 +456,20 @@ export function simulateYFetch(
           // Row address recomputed per fetch: PAGE2 flips mid-line take
           // effect on subsequent fetches (jace recomputes the scanner address
           // every tick).
-          const ra = rowAddress(work, mode, y);
+          const subScreen = options.schedule?.kind === 'x1'
+            ? options.schedule.subScreenByScanline?.[y]
+            : options.schedule?.kind === 'x2'
+              ? scheduleSubScreenForByte(options.schedule, tick)
+              : undefined;
+          const explicitPage = options.schedule?.kind === 'x1'
+            ? schedulePageForScanline(options.schedule, y)
+            : options.schedule?.kind === 'x2'
+              ? schedulePageForByte(options.schedule, tick)
+              : undefined;
+          const page = explicitPage ?? (subScreen !== undefined
+            ? (subScreen > 0 ? 2 : 1)
+            : undefined);
+          const ra = rowAddress(work, mode, y, page);
           ctx.charMap = charMap;
           ctx.bankOverride = bankOverride;
           ctx.extraHalfBit = extraHalfBit;

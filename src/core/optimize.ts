@@ -17,13 +17,12 @@
  * metric is render-exact regardless.
  *
  * Exactness notes:
- *  - X1: for the default candidate set (2/4/5/6) no memory byte is shared
- *    across scanlines in a conflicting way (lo-res strips are shared within a
- *    text row only by mode-2 lines, whose composed bytes are identical), so
- *    conversion error is per-scanline local and per-row argmin over per-mode
- *    convertErrorOf perRow is the EXACT optimum. Including mode 3 next to 2
- *    can make a text row mix aux/main nibble constraints; the reported error
- *    stays ground-truth (compose order decides, never crashes).
+ *  - X1: for the default candidate set (2/3/4/5/6), per-row argmin over
+ *    per-mode convertErrorOf perRow is exact for the schedule choice. Mode-2
+ *    and mode-3 lo-res layouts merge in independent 4-native-row low/high
+ *    bands, preserving alternating fine vertical detail instead of collapsing
+ *    text-row bytes into one repeated color pair. Ground-truth error is always
+ *    measured by rendering the composed memory.
  *  - X2: segments are global (same segmentation every scanline by type); DP
  *    over byte partitions with >= X2_MIN_WIDTH-byte regions, costs from
  *    per-column errors of the per-mode conversions (straddle/add coupling
@@ -118,7 +117,7 @@ function checkCandidates(candidates: readonly ScanlineModeId[] | undefined): Con
 
 /** Default X1/X2 candidate modes: graphics modes whose per-scanline memory
  *  layouts compose into one image without conflicts. */
-const DEFAULT_CANDIDATES: readonly ScanlineModeId[] = [2, 4, 5, 6];
+const DEFAULT_CANDIDATES: readonly ScanlineModeId[] = [2, 3, 4, 5, 6];
 
 
 /** Per-pixel error of a framebuffer against src (same metric as ConvertError). */
@@ -172,9 +171,55 @@ function colErrorByScanline(src: Framebuffer, fb: Framebuffer): Float32Array {
  *  total. DEFAULT_CANDIDATES includes convertImage's default mode 4. */
 export function optimizeX1(
   src: Framebuffer,
-  opts: { candidateModes?: readonly ScanlineModeId[]; glyphs?: GlyphSource } = {},
+  opts: {
+    candidateModes?: readonly ScanlineModeId[];
+    glyphs?: GlyphSource;
+    subScreenByScanline?: readonly number[];
+    subScreenModes?: readonly (ScanlineModeId | undefined)[];
+  } = {},
 ): OptimizeResult<X1Schedule> {
   const candidates = checkCandidates(opts.candidateModes);
+  if (
+    opts.subScreenByScanline !== undefined &&
+    opts.subScreenModes !== undefined &&
+    opts.subScreenByScanline.length === NATIVE_LINES
+  ) {
+    const subScreenByScanline = [...opts.subScreenByScanline];
+    const modeByScanline: ScanlineModeId[] = new Array(NATIVE_LINES);
+    const pageByScanline: (1 | 2)[] = new Array(NATIVE_LINES);
+    const familyCount: Record<string, number> = {};
+    const familyPage: (1 | 2)[] = new Array(opts.subScreenModes.length).fill(1);
+    for (let i = 0; i < opts.subScreenModes.length; i++) {
+      const m: ScanlineModeId = opts.subScreenModes[i] ?? candidates[0];
+      const family = m <= 1 ? 'text' : m <= 3 ? 'gr' : 'hi';
+      familyPage[i] = ((familyCount[family] ?? 0) & 1) === 0 ? 1 : 2;
+      familyCount[family] = (familyCount[family] ?? 0) + 1;
+    }
+    for (let y = 0; y < NATIVE_LINES; y++) {
+      const sub = subScreenByScanline[y];
+      modeByScanline[y] = opts.subScreenModes[sub] ?? candidates[0];
+      pageByScanline[y] = familyPage[sub] ?? 1;
+    }
+    const schedule: X1Schedule = {
+      kind: 'x1',
+      modeByScanline,
+      subScreenByScanline,
+      pageByScanline,
+    };
+    const image = convertImage(src, { mode: modeByScanline[0], glyphs: opts.glyphs, schedule });
+    const fb = renderFrame(memoryFromImage(image), { mode: modeByScanline[0], glyphs: opts.glyphs, schedule });
+    let writes = 0;
+    for (let y = 0; y < NATIVE_LINES; y++) {
+      const m = modeByScanline[y];
+      writes += m === 2 || m === 3 ? 40 : m <= 1 || m === 4 ? 40 : 80;
+    }
+    return {
+      result: schedule,
+      image,
+      error: diffTo(src, fb),
+      cost: { writes },
+    };
+  }
   const perRow: Record<number, number[]> = {};
   const images: Record<number, MemoryImage> = {};
   for (const m of candidates) {
@@ -201,11 +246,20 @@ export function optimizeX1(
     const m = modeByScanline[y];
     const img = images[m];
     const ra = rowAddressFor(mem, m, y);
-    mem.main.set(img.main.subarray(ra, ra + 40), ra);
-    writes += 40;
-    if (m === 1 || m === 3 || m === 5 || m === 6) {
-      mem.aux.set(img.aux.subarray(ra, ra + 40), ra);
+    if (m !== 2 && m !== 3) {
+      mem.main.set(img.main.subarray(ra, ra + 40), ra);
       writes += 40;
+      if (m === 1 || m === 5 || m === 6) {
+        mem.aux.set(img.aux.subarray(ra, ra + 40), ra);
+        writes += 40;
+      }
+    } else if (m === 2 || m === 3) {
+      mem.main.set(img.main.subarray(ra, ra + 40), ra);
+      writes += 40;
+      if (m === 3) {
+        mem.aux.set(img.aux.subarray(ra, ra + 40), ra);
+        writes += 40;
+      }
     }
   }
   const image: MemoryImage = { main: mem.main, aux: mem.aux, switches: defaultSwitches() };
@@ -317,6 +371,31 @@ export function optimizeX2(
     k--;
   }
   segments.reverse();
+  const familyOfMode = (m: ScanlineModeId): 'text' | 'gr' | 'hi' =>
+    m <= 1 ? 'text' : m <= 3 ? 'gr' : 'hi';
+  if (
+    segments.length === 2 &&
+    familyOfMode(segments[0].mode) === familyOfMode(segments[1].mode)
+  ) {
+    segments[0].subScreen = 0;
+    segments[0].page = 1;
+    segments[1].subScreen = 1;
+    segments[1].page = 2;
+  } else {
+    const subByMode = new Map<ScanlineModeId, number>();
+    let nextSub = 0;
+    for (const seg of segments) {
+      if (seg.mode <= 6) {
+        let sub = subByMode.get(seg.mode);
+        if (sub === undefined) {
+          sub = nextSub++;
+          subByMode.set(seg.mode, sub);
+        }
+        seg.subScreen = sub;
+        seg.page = sub > 0 ? 2 : 1;
+      }
+    }
+  }
 
   // Compose: copy each segment's byte range from its mode's image.
   const mem = new AppleIIMemory();
@@ -325,13 +404,19 @@ export function optimizeX2(
     for (const seg of segments) {
       const m = seg.mode;
       const img = images[m];
-      const ra = rowAddressFor(mem, m, y);
+      const page = seg.page ?? (seg.subScreen !== undefined && seg.subScreen > 0 ? 2 : 1);
+      const ra = m <= 3
+        ? (page === 2 ? 0x0800 : 0x0400) + textOffset(y >> 3)
+        : (page === 2 ? 0x4000 : 0x2000) + hiresOffset(y);
       const from = seg.startByte;
       const to = seg.startByte + seg.width;
-      mem.main.set(img.main.subarray(ra + from, ra + to), ra + from);
+      const sourceRa = m <= 3
+        ? 0x0400 + textOffset(y >> 3)
+        : 0x2000 + hiresOffset(y);
+      mem.main.set(img.main.subarray(sourceRa + from, sourceRa + to), ra + from);
       writes += seg.width;
       if (m === 1 || m === 3 || m === 5 || m === 6) {
-        mem.aux.set(img.aux.subarray(ra + from, ra + to), ra + from);
+        mem.aux.set(img.aux.subarray(sourceRa + from, sourceRa + to), ra + from);
         writes += seg.width;
       }
     }
@@ -664,13 +749,15 @@ function swapRange(a: Uint8Array, b: Uint8Array, start: number, len: number): vo
   }
 }
 
-function swapLowNibbleRange(a: Uint8Array, b: Uint8Array, start: number, len: number): void {
+/** Lo-res complementary split: frame a keeps its LOW nibble (top 4 native
+ *  scanlines of the text row) and zeroes the high; frame b keeps its HIGH
+ *  nibble (bottom 4) and zeroes the low. Alternating the pair then fills all
+ *  8 native rows per byte — the lo-res analogue of the even-scanline swap. */
+function splitLowBandsRange(a: Uint8Array, b: Uint8Array, start: number, len: number): void {
   for (let i = 0; i < len; i++) {
     const idx = start + i;
-    const av = a[idx];
-    const bv = b[idx];
-    a[idx] = (av & 0xf0) | (bv & 0x0f);
-    b[idx] = (bv & 0xf0) | (av & 0x0f);
+    a[idx] &= 0x0f;
+    b[idx] &= 0xf0;
   }
 }
 
@@ -690,12 +777,16 @@ export function swapEvenMemoryRows(a: MemoryImage, b: MemoryImage, mode: Convert
       if (hasAux) swapRange(a.aux, b.aux, addr, 40);
     }
   } else if (m === 2 || m === 3) {
-    // Lo-res: low nibble = top 4 native scanlines (even pixel rows),
-    // high nibble = bottom 4 native scanlines (odd pixel rows).
+    // Lo-res: low nibble = top 4 native scanlines of the text row, high
+    // nibble = bottom 4. Split the bands: A keeps its low band (high zeroed),
+    // B keeps its high band (low zeroed), so the two frames carry
+    // COMPLEMENTARY 4-row bands and 60Hz alternation fills all 8 native rows
+    // per byte (double vertical resolution). The old low-nibble swap left
+    // each frame's own high band in place, so that band never alternated.
     for (let r = 0; r < 24; r++) {
       const addr = 0x0400 + textOffset(r);
-      swapLowNibbleRange(a.main, b.main, addr, 40);
-      if (hasAux) swapLowNibbleRange(a.aux, b.aux, addr, 40);
+      splitLowBandsRange(a.main, b.main, addr, 40);
+      if (hasAux) splitLowBandsRange(a.aux, b.aux, addr, 40);
     }
   } else {
     // Modes 4-6: every native scanline y=0..191 has its own 40-byte address.

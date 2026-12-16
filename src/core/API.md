@@ -188,14 +188,29 @@ these types exist solely for the product spec's X1/X2/Z features.
 ```ts
 type ScanlineModeId = 0 | 1 | 2 | 3 | 4 | 5 | 6; // mode 7 excluded (geometry)
 
-interface X1Schedule { kind: 'x1'; modeByScanline: readonly ScanlineModeId[]; } // len 192
+interface X1Schedule {
+  kind: 'x1';
+  modeByScanline: readonly ScanlineModeId[]; // len 192
+  subScreenByScanline?: readonly number[]; // optional sub-screen identity, len 192
+  pageByScanline?: readonly (1 | 2)[]; // shared family page pair, len 192
+}
 
-interface X2Segment { startByte: number; width: number; mode: ScanlineModeId; }
+interface X2Segment {
+  startByte: number;
+  width: number;
+  mode: ScanlineModeId;
+  subScreen?: number; // sub-frame identity within a shared family pair
+  page?: 1 | 2; // $0400/$0800 text/GR or $2000/$4000 HGR/DHGR pair
+}
 interface X2Schedule { kind: 'x2'; segments: readonly X2Segment[]; }
 
 type Schedule = X1Schedule | X2Schedule;
 
-function x1Schedule(modeByScanline: readonly ScanlineModeId[]): X1Schedule;
+function x1Schedule(
+  modeByScanline: readonly ScanlineModeId[],
+  charMapByScanline?: readonly CharMapId[],
+  subScreenByScanline?: readonly number[],
+): X1Schedule;
 function x2Schedule(segments: readonly X2Segment[]): X2Schedule;
 function validateSchedule(schedule: Schedule): void; // throws ScheduleError
 class ScheduleError extends Error {}
@@ -586,12 +601,11 @@ X1/X2/Y/Z — see JACE_NOTES §e); every reported `error` is render-exact
 - `optimizeX1(src: Framebuffer, opts?: { candidateModes?: readonly
   ScanlineModeId[]; glyphs?: GlyphSource }): OptimizeResult<X1Schedule>` —
   choice minimizing total nearest-conversion error. For the default candidate
-  set `[2,4,5,6]` no memory byte is shared across scanlines in a conflicting
-  way, so per-row argmin over per-mode `convertErrorOf().perRow` is the
-  EXACT optimum (tested against the separable lower bound). Passing mode 3
-  next to 2 can make one text row mix aux/main nibble constraints; the
-  reported error then reflects the compose order (ground-truth, never
-  crashes). `cost.writes` = bank bytes committed into the composed image.
+  set `[2,3,4,5,6]`, per-row argmin over per-mode `convertErrorOf().perRow`
+  is the schedule choice for the ground-truth composed render. Lo-res mode-2
+  and mode-3 layouts merge in independent 4-native-row low/high bands so
+  alternating fine vertical detail is retained in the main/aux nibbles.
+  `cost.writes` = bank bytes committed into the composed image.
 - `optimizeX2(src, opts?: { candidateModes?; maxSegmentsPerScanline?; glyphs? }):
   OptimizeResult<X2Schedule>` — mid-scanline segmentation (global across
   scanlines by type), regions >= `X2_MIN_WIDTH` bytes, word-aligned

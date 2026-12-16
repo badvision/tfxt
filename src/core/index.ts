@@ -9,11 +9,12 @@
 
 export { AppleIIMemory, defaultSwitches, SOFT_SWITCHES, MEM_SIZE } from './memory.ts';
 export { renderFrame, getPixel } from './renderer.ts';
-export { deriveMode } from './modes.ts';
+export { deriveMode, switchesForScanlineMode } from './modes.ts';
 export {
   convertImage,
   convertErrorOf,
   memoryFromImage,
+  complementFeedbackPair,
   ConvertValidationError,
   hsvHuePerceptual,
 } from './convert.ts';
@@ -25,7 +26,18 @@ export type { SourceAdjust } from './color.ts';
 export { optimizeX1, optimizeX2, optimizeY, optimizeZ, optimizeZTemporal, swapEvenMemoryRows, OptimizeError } from './optimize.ts';
 export type { OptimizeResult, CostStats } from './optimize.ts';
 export type { DerivedMode } from './modes.ts';
-export { x1Schedule, x2Schedule, validateSchedule, scheduleModeForScanline, scheduleModeForByte, ScheduleError, X2_MIN_WIDTH } from './schedule.ts';
+export {
+  x1Schedule,
+  x2Schedule,
+  validateSchedule,
+  scheduleModeForScanline,
+  scheduleModeForByte,
+  scheduleSubScreenForByte,
+  schedulePageForScanline,
+  schedulePageForByte,
+  ScheduleError,
+  X2_MIN_WIDTH,
+} from './schedule.ts';
 export { renderTimeline, Z_PLAYBACK_FPS } from './timeline.ts';
 export { buildDsk, serializeDskPayload, DSK_SIZE, DSK_MAGIC } from './dsk.ts';
 export type { DskExportInput } from './dsk.ts';

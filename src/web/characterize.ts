@@ -8,7 +8,7 @@
  * Run:  npx tsx src/web/characterize.ts
  *
  * Matrix: every gallery pattern x modes 0-7 x {nearest, floydsteinberg}
- * (text modes 0/1 are nearest-only by engine contract).
+ * (text modes 0/1 ignore dithering and use nearest/glyph-matched conversion).
  *
  * GATE (exits non-zero when any gated assertion fails):
  *   - blot check, super-cell patterns (stroke-art, radial, color-blocks)

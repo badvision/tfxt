@@ -11,7 +11,7 @@ import { deriveMode } from '../modes.ts';
 import { AppleIIMemory } from '../memory.ts';
 import { BUFFER_WIDTH, BUFFER_HEIGHT } from '../geometry.ts';
 import type { Framebuffer, MemoryImage } from '../types.ts';
-import { textOffset } from '../tables.ts';
+import { textOffset, hiresOffset } from '../tables.ts';
 import {
   uniformTextSource,
   diffPixels,
@@ -146,6 +146,299 @@ describe('convertImage', () => {
     expect(sameBytes(a.aux, b.aux)).toBe(true);
     expect(a.switches).toEqual(b.switches);
   });
+
+  it('X1 3/3 schedule writes DGR memory and round-trips its native layout', () => {
+    const src = noisyGradient();
+    const schedule = { kind: 'x1' as const, modeByScanline: Array(192).fill(3) as 3[] };
+
+    const img = convertImage(src, { mode: 5, schedule });
+    const scheduled = renderFrame(memoryFromImage(img), { mode: 5, schedule });
+    const standalone = convertImage(src, { mode: 3 });
+    const standaloneFb = renderFrame(memoryFromImage(standalone), { mode: 3, schedule });
+
+    expect(sameBytes(scheduled.data, standaloneFb.data)).toBe(true);
+    for (let y = 0; y < 192; y++) {
+      const ra = 0x0400 + textOffset(y >> 3);
+      expect(img.main[ra]).toBe(standalone.main[ra]);
+      expect(img.aux[ra]).toBe(standalone.aux[ra]);
+    }
+  }, 60000);
+
+  it('X1 4/4 schedule writes HGR memory instead of inheriting DHGR banks', () => {
+    const src = noisyGradient();
+    const schedule = { kind: 'x1' as const, modeByScanline: Array(192).fill(4) as 4[] };
+
+    const img = convertImage(src, { mode: 5, schedule });
+    const scheduled = renderFrame(memoryFromImage(img), { mode: 5, schedule });
+    const standalone = convertImage(src, { mode: 4 });
+    const standaloneFb = renderFrame(memoryFromImage(standalone), { mode: 4, schedule });
+
+    expect(sameBytes(scheduled.data, standaloneFb.data)).toBe(true);
+    expect(img.aux.every((b) => b === 0)).toBe(true);
+    for (let y = 0; y < 192; y++) {
+      const ra = 0x2000 + (textOffset(y >> 3) + ((y & 7) << 10));
+      expect(img.main[ra]).toBe(standalone.main[ra]);
+    }
+  }, 60000);
+
+  it('X2 mixed 3/4 schedule merges DGR and HGR native layouts', () => {
+    const src = noisyGradient();
+    const schedule = {
+      kind: 'x2' as const,
+      segments: [
+        { startByte: 0, width: 20, mode: 3 as const },
+        { startByte: 20, width: 20, mode: 4 as const },
+      ],
+    };
+
+    const img = convertImage(src, { mode: 5, schedule });
+    const fb = renderFrame(memoryFromImage(img), { mode: 5, schedule });
+    expect(fb.width).toBe(BUFFER_WIDTH);
+    expect(fb.height).toBe(BUFFER_HEIGHT);
+  }, 60000);
+
+  it('X2 mixed 2/3 schedule merges DGR and lo-res nibbles', () => {
+    const src = noisyGradient();
+    const schedule = {
+      kind: 'x2' as const,
+      segments: [
+        { startByte: 0, width: 20, mode: 2 as const },
+        { startByte: 20, width: 20, mode: 3 as const },
+      ],
+    };
+
+    const img = convertImage(src, { mode: 5, schedule });
+    const fb = renderFrame(memoryFromImage(img), { mode: 5, schedule });
+    expect(fb.width).toBe(BUFFER_WIDTH);
+    expect(fb.height).toBe(BUFFER_HEIGHT);
+    for (let y = 0; y < 192; y++) {
+      const ra = 0x0400 + textOffset(y >> 3);
+      expect(img.main[ra]).toBeDefined();
+      if (y & 7) continue;
+      expect(img.aux[ra]).toBeDefined();
+    }
+  }, 60000);
+
+  it('modes 2/3 keep red/blue in alternating 4-native-row lo-res bands', () => {
+    const data = new Uint8Array(BUFFER_WIDTH * BUFFER_HEIGHT * 4);
+    for (let y = 0; y < BUFFER_HEIGHT; y++) {
+      const redBand = (Math.floor(y / 8) & 1) === 0;
+      for (let x = 0; x < BUFFER_WIDTH; x++) {
+        const o = (y * BUFFER_WIDTH + x) * 4;
+        data[o] = redBand ? 250 : 32;
+        data[o + 1] = redBand ? 15 : 41;
+        data[o + 2] = redBand ? 0 : 255;
+        data[o + 3] = 255;
+      }
+    }
+    const src: Framebuffer = { width: BUFFER_WIDTH, height: BUFFER_HEIGHT, data };
+
+    const m2 = convertImage(src, { mode: 2, algorithm: 'nearest' });
+    const ra = 0x0400;
+    const m2Byte = m2.main[ra];
+    expect(m2Byte & 0x0f).not.toBe((m2Byte >> 4) & 0x0f);
+
+    const m3 = convertImage(src, { mode: 3, algorithm: 'nearest' });
+    const m3Main = m3.main[ra];
+    const m3Aux = m3.aux[ra];
+    expect((m3Main & 0x0f)).not.toBe((m3Main >> 4) & 0x0f);
+    expect((m3Aux & 0x0f)).not.toBe((m3Aux >> 4) & 0x0f);
+
+    const fb2 = renderFrame(memoryFromImage(m2), { mode: 2 });
+    const fb3 = renderFrame(memoryFromImage(m3), { mode: 3 });
+    expect(fb2.height).toBe(BUFFER_HEIGHT);
+    expect(fb3.height).toBe(BUFFER_HEIGHT);
+  }, 60000);
+
+  it('X1 2/3 schedule merges alternating lo-res low/high bands', () => {
+    const data = new Uint8Array(BUFFER_WIDTH * BUFFER_HEIGHT * 4);
+    for (let y = 0; y < BUFFER_HEIGHT; y++) {
+      const redBand = (Math.floor(y / 8) & 1) === 0;
+      for (let x = 0; x < BUFFER_WIDTH; x++) {
+        const o = (y * BUFFER_WIDTH + x) * 4;
+        data[o] = redBand ? 250 : 32;
+        data[o + 1] = redBand ? 15 : 41;
+        data[o + 2] = redBand ? 0 : 255;
+        data[o + 3] = 255;
+      }
+    }
+    const src: Framebuffer = { width: BUFFER_WIDTH, height: BUFFER_HEIGHT, data };
+    const scheduleModes: (2 | 3)[] = [];
+    for (let y = 0; y < 192; y++) scheduleModes.push((y & 7) < 4 ? 2 : 3);
+    const schedule = { kind: 'x1' as const, modeByScanline: scheduleModes };
+
+    const img = convertImage(src, { mode: 5, algorithm: 'nearest', schedule });
+    const fb = renderFrame(memoryFromImage(img), { mode: 5, schedule });
+    const ra = 0x0400;
+    expect((img.main[ra] & 0x0f)).not.toBe((img.main[ra] >> 4) & 0x0f);
+    expect(fb.width).toBe(BUFFER_WIDTH);
+    expect(fb.height).toBe(BUFFER_HEIGHT);
+  }, 60000);
+
+  it('X1/X2 lo-res subpages keep distinct $0400/$0800 main-page ranges', () => {
+    const data = new Uint8Array(BUFFER_WIDTH * BUFFER_HEIGHT * 4);
+    for (let y = 0; y < BUFFER_HEIGHT; y++) {
+      for (let x = 0; x < BUFFER_WIDTH; x++) {
+        const o = (y * BUFFER_WIDTH + x) * 4;
+        data[o] = x < BUFFER_WIDTH / 2 ? 250 : 20;
+        data[o + 1] = 25;
+        data[o + 2] = x < BUFFER_WIDTH / 2 ? 20 : 250;
+        data[o + 3] = 255;
+      }
+    }
+    const src: Framebuffer = { width: BUFFER_WIDTH, height: BUFFER_HEIGHT, data };
+
+    const x1Schedule = {
+      kind: 'x1' as const,
+      modeByScanline: Array<2>(192).fill(2),
+      subScreenByScanline: Array.from({ length: 192 }, (_, y) => y & 1),
+    };
+    const x1 = convertImage(src, { mode: 2, algorithm: 'nearest', schedule: x1Schedule });
+    let p1 = false;
+    let p2 = false;
+    for (let r = 0; r < 24; r++) {
+      const ra1 = 0x0400 + textOffset(r);
+      const ra2 = 0x0800 + textOffset(r);
+      for (let x = 0; x < 40; x++) {
+        p1 ||= x1.main[ra1 + x] !== 0;
+        p2 ||= x1.main[ra2 + x] !== 0;
+      }
+    }
+    expect(p1).toBe(true);
+    expect(p2).toBe(true);
+    expect(x1.aux.every((b) => b === 0)).toBe(true);
+
+    const x2Schedule = {
+      kind: 'x2' as const,
+      segments: [
+        { startByte: 0, width: 20, mode: 2 as const, subScreen: 0 },
+        { startByte: 20, width: 20, mode: 2 as const, subScreen: 1 },
+      ],
+    };
+    const x2 = convertImage(src, { mode: 2, algorithm: 'nearest', schedule: x2Schedule });
+    p1 = false;
+    p2 = false;
+    for (let r = 0; r < 24; r++) {
+      const ra1 = 0x0400 + textOffset(r);
+      const ra2 = 0x0800 + textOffset(r);
+      for (let x = 0; x < 40; x++) {
+        p1 ||= x2.main[ra1 + x] !== 0;
+        p2 ||= x2.main[ra2 + x] !== 0;
+      }
+    }
+    expect(p1).toBe(true);
+    expect(p2).toBe(true);
+    expect(x2.aux.every((b) => b === 0)).toBe(true);
+  }, 60000);
+
+  it('six subframes share text, lo-res, and HGR/DHGR family page pairs', () => {
+    const data = new Uint8Array(BUFFER_WIDTH * BUFFER_HEIGHT * 4);
+    for (let y = 0; y < BUFFER_HEIGHT; y++) {
+      for (let x = 0; x < BUFFER_WIDTH; x++) {
+        const o = (y * BUFFER_WIDTH + x) * 4;
+        data[o] = Math.round(255 * x / (BUFFER_WIDTH - 1));
+        data[o + 1] = Math.round(255 * y / (BUFFER_HEIGHT - 1));
+        data[o + 2] = 255 - data[o];
+        data[o + 3] = 255;
+      }
+    }
+    const src: Framebuffer = { width: BUFFER_WIDTH, height: BUFFER_HEIGHT, data };
+
+    const schedule = {
+      kind: 'x1' as const,
+      modeByScanline: Array.from({ length: 192 }, (_, y) => [0, 1, 2, 3, 4, 5][y % 6] as 0 | 1 | 2 | 3 | 4 | 5),
+      subScreenByScanline: Array.from({ length: 192 }, (_, y) => y % 6),
+      pageByScanline: Array.from({ length: 192 }, (_, y) => ([1, 2, 1, 2, 1, 2][y % 6] as 1 | 2)),
+    };
+    const img = convertImage(src, { mode: 5, algorithm: 'nearest', schedule });
+
+    let textPage1 = false;
+    let textPage2 = false;
+    let grPage1 = false;
+    let grPage2 = false;
+    let hiPage1 = false;
+    let hiPage2 = false;
+    for (let r = 0; r < 24; r++) {
+      const ra1 = 0x0400 + textOffset(r);
+      const ra2 = 0x0800 + textOffset(r);
+      for (let x = 0; x < 40; x++) {
+        textPage1 ||= img.main[ra1 + x] !== 0;
+        textPage2 ||= img.main[ra2 + x] !== 0;
+        grPage1 ||= img.main[ra1 + x] !== 0;
+        grPage2 ||= img.main[ra2 + x] !== 0;
+      }
+    }
+    for (let y = 0; y < 192; y++) {
+      const ra1 = 0x2000 + hiresOffset(y);
+      const ra2 = 0x4000 + hiresOffset(y);
+      for (let x = 0; x < 40; x++) {
+        hiPage1 ||= img.main[ra1 + x] !== 0;
+        hiPage2 ||= img.main[ra2 + x] !== 0;
+      }
+    }
+    expect(textPage1 && textPage2).toBe(true);
+    expect(grPage1 && grPage2).toBe(true);
+    expect(hiPage1 && hiPage2).toBe(true);
+
+    const x2Schedule = {
+      kind: 'x2' as const,
+      segments: [
+        { startByte: 0, width: 20, mode: 4 as const, subScreen: 0, page: 1 as const },
+        { startByte: 20, width: 20, mode: 5 as const, subScreen: 1, page: 2 as const },
+      ],
+    };
+    const x2 = convertImage(src, { mode: 5, algorithm: 'nearest', schedule: x2Schedule });
+    let hgrPage1 = false;
+    let hgrPage2 = false;
+    for (let y = 0; y < 192; y++) {
+      const ra1 = 0x2000 + hiresOffset(y);
+      const ra2 = 0x4000 + hiresOffset(y);
+      for (let x = 0; x < 40; x++) {
+        hgrPage1 ||= x2.main[ra1 + x] !== 0;
+        hgrPage2 ||= x2.main[ra2 + x] !== 0;
+      }
+    }
+    expect(hgrPage1 && hgrPage2).toBe(true);
+
+    const fb = renderFrame(memoryFromImage(img), { mode: 5, schedule });
+    expect(fb.width).toBe(560);
+    expect(fb.height).toBe(384);
+  }, 60000);
+
+  it('mixed text/GR rows assign text and graphics to the text-row/lo-res bank pair', () => {
+    const data = new Uint8Array(BUFFER_WIDTH * BUFFER_HEIGHT * 4);
+    for (let y = 0; y < BUFFER_HEIGHT; y++) {
+      for (let x = 0; x < BUFFER_WIDTH; x++) {
+        const o = (y * BUFFER_WIDTH + x) * 4;
+        data[o] = y < 192 ? 255 : 20;
+        data[o + 1] = y < 192 ? 20 : 255;
+        data[o + 2] = 40;
+        data[o + 3] = 255;
+      }
+    }
+    const src: Framebuffer = { width: BUFFER_WIDTH, height: BUFFER_HEIGHT, data };
+    const schedule = {
+      kind: 'x1' as const,
+      modeByScanline: [
+        ...Array<0>(96).fill(0),
+        ...Array<2>(96).fill(2),
+      ],
+      subScreenByScanline: [
+        ...Array<number>(96).fill(0),
+        ...Array<number>(96).fill(1),
+      ],
+      pageByScanline: [
+        ...Array<1>(96).fill(1),
+        ...Array<2>(96).fill(2),
+      ],
+    };
+    const img = convertImage(src, { mode: 2, algorithm: 'nearest', schedule });
+    const fb = renderFrame(memoryFromImage(img), { mode: 2, schedule });
+    expect(fb.width).toBe(560);
+    expect(fb.height).toBe(384);
+    expect(img.main.subarray(0x0400, 0x0800).some((b) => b !== 0)).toBe(true);
+    expect(img.main.subarray(0x0800, 0x0c00).some((b) => b !== 0)).toBe(true);
+  }, 60000);
 
   it('mode 7 round-trip is lossless (exact flat-palette colors)', () => {
     const mem = new AppleIIMemory();
@@ -284,14 +577,40 @@ describe('text modes (0/1)', () => {
     ).toHaveLength(0);
   });
 
-  it('rejects non-nearest algorithms on text modes with a typed error', () => {
-    expect(() => convertImage(uniformTextSource(0), { mode: 0, algorithm: 'atkinson' })).toThrow(
-      ConvertValidationError,
+  it('ignores every dither algorithm for text modes 0/1', () => {
+    const src = uniformTextSource(0);
+    const nearest = convertImage(src, { mode: 0, algorithm: 'nearest' });
+    for (const algorithm of ['floydsteinberg', 'atkinson', 'bayer4', 'bayer8'] as const) {
+      expect(convertImage(src, { mode: 0, algorithm })).toEqual(nearest);
+    }
+    const src1 = uniformTextSource(1);
+    const nearest1 = convertImage(src1, { mode: 1, algorithm: 'nearest' });
+    for (const algorithm of ['floydsteinberg', 'atkinson', 'bayer4', 'bayer8'] as const) {
+      expect(convertImage(src1, { mode: 1, algorithm })).toEqual(nearest1);
+    }
+  }, 60000);
+
+  it('mixed X text/graphics schedule dithers only graphics sub-screens', () => {
+    const src = noisyGradient();
+    const schedule = {
+      kind: 'x1' as const,
+      modeByScanline: [
+        ...Array<0>(96).fill(0),
+        ...Array<4>(96).fill(4),
+      ],
+    };
+    const fs = convertImage(src, { mode: 4, algorithm: 'floydsteinberg', schedule });
+    const nearest = convertImage(src, { mode: 4, algorithm: 'nearest', schedule });
+
+    const ra = textOffset(0) + 0x0400;
+    expect(fs.main.subarray(ra, ra + 40)).toEqual(nearest.main.subarray(ra, ra + 40));
+    expect(fs.aux.subarray(ra, ra + 40)).toEqual(nearest.aux.subarray(ra, ra + 40));
+
+    const graphicsRa = 0x2000 + hiresOffset(191);
+    expect(fs.main.subarray(graphicsRa, graphicsRa + 40)).not.toEqual(
+      nearest.main.subarray(graphicsRa, graphicsRa + 40),
     );
-    expect(() => convertImage(uniformTextSource(1), { mode: 1, algorithm: 'bayer4' })).toThrow(
-      /text modes 0\/1/,
-    );
-  });
+  }, 60000);
 
   it('fgOut receives opaque per-cell foreground colors', () => {
     const fgOut = new Int32Array(40 * 24);

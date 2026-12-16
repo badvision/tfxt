@@ -9,15 +9,15 @@
  *  - Mode Y: region boxes (add / select / move / resize / delete) over a
  *    560x384 overlay,
  *  - Mode Z: the 2-4 frame carousel list + play,
- *  - the auto-optimize checkbox: debounced re-convert/re-optimize after any
- *    draw, import or slider change (state.autoOptimize).
+ *  - independent scanline optimization and freeze controls (state.autoOptimize
+ *    and state.freezeScanlines).
  *
  * The conversion itself stays in preview.ts; this module only feeds it.
  */
 
-import { state, notify, onChange, hybridKind, HYBRID_X_SCANLINES } from './state.ts';
+import { state, notify, onChange, hybridKind, HYBRID_X_SCANLINES, interleaveSubscreenBands } from './state.ts';
 import type { HybridKind, SubMode } from './state.ts';
-import type { ModeId, MemoryImage } from '../core/index.ts';
+import type { ModeId, MemoryImage, ScanlineModeId } from '../core/index.ts';
 import {
   optimizeX1,
   optimizeX2,
@@ -30,7 +30,7 @@ import {
 } from '../core/index.ts';
 import { invalidateTimelineCache } from './render.ts';
 import { sourceVersionOf } from './preview.ts';
-import { setYBoxTool, yBoxToolActive } from './canvas.ts';
+import { setYBoxTool, yBoxToolActive, setXPaintTool, xPaintToolActive, setXPainter } from './canvas.ts';
 import type { OptimizeJob, OptimizeWorkerResult } from './optimize.worker.ts';
 import { el, row } from './dom.ts';
 
@@ -40,6 +40,7 @@ const AUTO_DEBOUNCE_MS = 250;
 let panel: HTMLElement | null = null;
 let titleEl: HTMLElement;
 let autoBox: HTMLInputElement;
+let freezeScanlinesBox: HTMLInputElement;
 let barsBox: HTMLInputElement;
 let subListEl: HTMLElement;
 let xSection: HTMLElement;
@@ -289,9 +290,23 @@ let optEpoch = 0;
  *  source nor the knobs changed (stops the notify -> optimize -> notify loop). */
 let lastAutoSig = '';
 
+/** X1/X2 auto-optimize candidates: the defined sub-screens' modes (deduped,
+ *  convertible 0-6 only), so each scanline is assigned the sub-screen whose
+ *  mode best matches that scanline's pixels. */
+function xSubCandidateModes(): number[] {
+  const seen = new Set<number>();
+  for (const sm of state.submodes) if (sm.mode <= 6) seen.add(sm.mode);
+  return [...seen];
+}
+
 function optimizeOpts(kind: OptimizeJob['kind']): OptimizeJob['opts'] {
   return {
-    candidateModes: state.optCandidates as OptimizeJob['opts']['candidateModes'],
+    candidateModes: (kind === 'x1' || kind === 'x2' ? xSubCandidateModes() : state.optCandidates) as
+      OptimizeJob['opts']['candidateModes'],
+    ...(kind === 'x1' ? {
+      subScreenByScanline: [...state.hybridX],
+      subScreenModes: state.submodes.map((sm) => sm.mode <= 6 ? sm.mode as ScanlineModeId : undefined),
+    } : {}),
     maxSegmentsPerScanline: state.optMaxSegments,
     baseMode: state.optYBaseMode,
     maxEvents: state.optYMaxEvents,
@@ -322,6 +337,8 @@ function postOptimize(kind: OptimizeJob['kind'], force = false): void {
   if (!force && sig === lastAutoSig) return;
   lastAutoSig = sig;
   const job: OptimizeJob = { id: ++optEpoch, kind, src: state.rgb.data, opts: optimizeOpts(kind) };
+  // Every sub-screen on mode 7 leaves no convertible candidate for X1/X2.
+  if ((kind === 'x1' || kind === 'x2') && (job.opts.candidateModes?.length ?? 0) === 0) return;
   if (typeof Worker === 'undefined') {
     commitOptimize(syncOptimize(job));
     return;
@@ -334,7 +351,11 @@ function syncOptimize(job: OptimizeJob): OptimizeWorkerResult {
   const fb = { width: 560 as const, height: 384 as const, data: job.src };
   try {
     if (job.kind === 'x1') {
-      const r = optimizeX1(fb, { candidateModes: job.opts.candidateModes });
+      const r = optimizeX1(fb, {
+        candidateModes: job.opts.candidateModes,
+        subScreenByScanline: job.opts.subScreenByScanline,
+        subScreenModes: job.opts.subScreenModes,
+      });
       return { id: job.id, kind: job.kind, ok: true, schedule: r.result, error: r.error, cost: r.cost, ms: 0 };
     }
     if (job.kind === 'x2') {
@@ -386,6 +407,10 @@ function syncOptimize(job: OptimizeJob): OptimizeWorkerResult {
 
 /** Commit a worker result: always REPLACES the representation state. */
 function commitOptimize(res: OptimizeWorkerResult): void {
+  if ((res.kind === 'x1' || res.kind === 'x2') && state.freezeScanlines) {
+    showHybridError('');
+    return;
+  }
   if (!res.ok) {
     showHybridError(res.message ?? 'optimize failed');
     return;
@@ -395,6 +420,22 @@ function commitOptimize(res: OptimizeWorkerResult): void {
     if (res.schedule) {
       state.schedule = res.schedule;
       state.scheduleEnabled = true;
+      if (res.kind === 'x1' && res.schedule.kind === 'x1') {
+        if (res.schedule.subScreenByScanline !== undefined) {
+          state.hybridX.splice(
+            0,
+            state.hybridX.length,
+            ...res.schedule.subScreenByScanline.slice(0, HYBRID_X_SCANLINES),
+          );
+        } else {
+          // Keep the X overlay in sync with an auto-optimized schedule: map
+          // each chosen mode back to the first sub-screen bound to it.
+          const modes = res.schedule.modeByScanline;
+          for (let s = 0; s < modes.length && s < state.hybridX.length; s++) {
+            state.hybridX[s] = state.submodes.findIndex((sm) => sm.mode === modes[s]);
+          }
+        }
+      }
     }
   } else if (res.kind === 'y') {
     state.yEvents = [...(res.yEvents ?? [])];
@@ -413,6 +454,8 @@ function commitOptimize(res: OptimizeWorkerResult): void {
 let autoTimer: ReturnType<typeof setTimeout> | null = null;
 function scheduleAutoOptimize(): void {
   if (!state.autoOptimize) return;
+  const kind = state.mode;
+  if ((kind === 'x1' || kind === 'x2') && state.freezeScanlines) return;
   clearTimeout(autoTimer ?? undefined);
   autoTimer = setTimeout(() => {
     autoTimer = null;
@@ -424,12 +467,20 @@ function scheduleAutoOptimize(): void {
 
 export function buildHybridPanel(): HTMLElement {
   titleEl = el('h2', { text: 'HYBRID' });
-  autoBox = el('input', { type: 'checkbox', title: 'Re-convert (and re-optimize) after every draw, import or slider change' });
+  autoBox = el('input', { type: 'checkbox', title: 'Automatically optimize X/Y/Z submode assignments after source edits and knob changes' });
   autoBox.id = 'hyb-auto';
   autoBox.checked = state.autoOptimize;
   autoBox.addEventListener('change', () => {
     state.autoOptimize = autoBox.checked;
     if (autoBox.checked) scheduleAutoOptimize();
+    notify();
+  });
+  freezeScanlinesBox = el('input', { type: 'checkbox', title: 'Preserve the current scanline assignments and schedule; optimization jobs may run but cannot replace them' });
+  freezeScanlinesBox.id = 'hyb-freeze-scanlines';
+  freezeScanlinesBox.checked = state.freezeScanlines;
+  freezeScanlinesBox.addEventListener('change', () => {
+    state.freezeScanlines = freezeScanlinesBox.checked;
+    if (!state.freezeScanlines) scheduleAutoOptimize();
     notify();
   });
   barsBox = el('input', { type: 'checkbox', title: 'Show the X submode bars on the left of the canvas (solid + blended)' });
@@ -442,6 +493,14 @@ export function buildHybridPanel(): HTMLElement {
   errEl = el('div', { class: 'err' });
   subListEl = el('div', { class: 'row' });
   rebuildSubmodes();
+
+  // X-paint: the canvas overlay delegates pointer events here; paint the
+  // picked submode onto the scanline under the cursor.
+  setXPainter((scan) => {
+    setScanlineSub(scan, picked);
+    drawStrip();
+    notify();
+  });
 
   // X
   stripCanvas = el('canvas', { class: 'hyb-strip', title: 'Click or drag to assign sub-screens per scanline' });
@@ -459,12 +518,19 @@ export function buildHybridPanel(): HTMLElement {
     stripDown = false;
   });
   drawStrip();
+  const xPaintBox = el('input', {
+    type: 'checkbox',
+    title: 'Drag on the result canvas to paint the picked sub-screen onto the scanlines under the cursor',
+  });
+  xPaintBox.checked = xPaintToolActive();
+  xPaintBox.addEventListener('change', () => setXPaintTool(xPaintBox.checked));
   xSection = el(
     'div',
     { class: 'hyb-sec' },
     el('h3', { text: 'X — scanlines' }),
     stripCanvas,
     row(
+      el('label', { title: xPaintBox.title }, xPaintBox, ' X paint'),
       el('button', {
         text: 'clear',
         title: 'Drop every scanline assignment',
@@ -479,6 +545,16 @@ export function buildHybridPanel(): HTMLElement {
         title: 'Assign the whole screen to the picked sub-screen',
         onclick: () => {
           state.hybridX.fill(picked);
+          drawStrip();
+          notify();
+        },
+      }),
+      el('button', {
+        text: 'interleave',
+        title: 'Alternate sub-screens on every native scanline: scanline mod n',
+        onclick: () => {
+          interleaveSubscreenBands();
+          if (state.mode === 'x2') state.scheduleEnabled = false;
           drawStrip();
           notify();
         },
@@ -543,7 +619,11 @@ export function buildHybridPanel(): HTMLElement {
     'div',
     { class: 'wf-card hyb-panel' },
     titleEl,
-    row(el('label', { title: autoBox.title }, autoBox, ' auto-optimize'), el('label', { title: barsBox.title }, barsBox, ' overlay bars')),
+    row(
+      el('label', { title: autoBox.title }, autoBox, ' Auto-optimize scanlines'),
+      el('label', { title: freezeScanlinesBox.title }, freezeScanlinesBox, ' Freeze scanlines'),
+      el('label', { title: barsBox.title }, barsBox, ' overlay bars'),
+    ),
     el('h3', { text: 'sub-screens' }),
     subListEl,
     xSection,
@@ -570,6 +650,8 @@ export function syncHybridPanel(): void {
   panel.style.display = kind ? '' : 'none';
   if (!kind) return;
   titleEl.textContent = `HYBRID — mode ${kind.toUpperCase()}`;
+  if (autoBox !== document.activeElement) autoBox.checked = state.autoOptimize;
+  if (freezeScanlinesBox !== document.activeElement) freezeScanlinesBox.checked = state.freezeScanlines;
   xSection.style.display = kind === 'x1' || kind === 'x2' ? '' : 'none';
   ySection.style.display = kind === 'y' ? '' : 'none';
   zSection.style.display = kind === 'z' ? '' : 'none';

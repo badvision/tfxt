@@ -9,7 +9,7 @@ import {
   Z_VARIANTS,
 } from '../optimize.ts';
 import { srgbToOklab } from '../color.ts';
-import { convertImage, convertErrorOf, memoryFromImage } from '../convert.ts';
+import { complementFeedbackPair, convertImage, convertErrorOf, memoryFromImage } from '../convert.ts';
 import { renderFrame } from '../renderer.ts';
 import { renderTimeline } from '../timeline.ts';
 import { hiresOffset, textOffset } from '../tables.ts';
@@ -314,16 +314,31 @@ describe('optimizeZ', () => {
           expect(b1.main.slice(addr, addr + 80)).toEqual((isEven ? a0 : b0).main.slice(addr, addr + 80));
         }
       } else if (mode === 2 || mode === 3) {
+        // Lo-res interleave splits the nibble bands: frame A keeps its low
+        // band (high zeroed), frame B keeps its high band (low zeroed) —
+        // complementary 4-row bands so alternation doubles vertical res.
         for (let r = 0; r < 24; r++) {
           const addr = 0x0400 + textOffset(r);
           for (let c = 0; c < 40; c++) {
-            expect(a1.main[addr + c]).toBe((a0.main[addr + c] & 0xf0) | (b0.main[addr + c] & 0x0f));
-            expect(b1.main[addr + c]).toBe((b0.main[addr + c] & 0xf0) | (a0.main[addr + c] & 0x0f));
+            expect(a1.main[addr + c]).toBe(a0.main[addr + c] & 0x0f);
+            expect(b1.main[addr + c]).toBe(b0.main[addr + c] & 0xf0);
             if (mode === 3) {
-              expect(a1.aux[addr + c]).toBe((a0.aux[addr + c] & 0xf0) | (b0.aux[addr + c] & 0x0f));
-              expect(b1.aux[addr + c]).toBe((b0.aux[addr + c] & 0xf0) | (a0.aux[addr + c] & 0x0f));
+              expect(a1.aux[addr + c]).toBe(a0.aux[addr + c] & 0x0f);
+              expect(b1.aux[addr + c]).toBe(b0.aux[addr + c] & 0xf0);
             }
           }
+        }
+        // Complementary bands at render level: over a detailed source every
+        // native scanline of the interleaved pair must differ between frames
+        // (both the low-nibble top band and the high-nibble bottom band).
+        const [fbA1, fbB1] = renderTimeline(inter.result, { mode });
+        for (let y = 0; y < 192; y++) {
+          let diff = 0;
+          for (let x = 0; x < BUFFER_WIDTH; x++) {
+            const i = (y * 2 * BUFFER_WIDTH + x) * 4;
+            diff += Math.abs(fbA1.data[i] - fbB1.data[i]);
+          }
+          expect(diff / BUFFER_WIDTH, `mode ${mode} row ${y} A vs B luma diff`).toBeGreaterThan(1);
         }
       } else {
         for (let y = 0; y < 192; y++) {
@@ -346,8 +361,118 @@ describe('optimizeZ', () => {
         blend.data[i + 2] = Math.round((fbA1.data[i + 2] + fbB1.data[i + 2]) / 2);
         blend.data[i + 3] = 255;
       }
-      expect(meanOklabDE(src, blend), `mode ${mode} interleaved blend OKLab dE`).toBeLessThan(meanOklabDE(src, fbSingle));
+      // The lo-res interleave is a temporal band split (half of each frame is
+      // blank), so its two-frame mean is not a full image; only the hi-res /
+      // mode-7 swaps keep the blend-beats-single-frame property.
+      if (mode === 4 || mode === 7) {
+        expect(meanOklabDE(src, blend), `mode ${mode} interleaved blend OKLab dE`).toBeLessThan(meanOklabDE(src, fbSingle));
+      }
     }
+  }, 30000);
+});
+
+describe('X1 alternating DGR complement feedback', () => {
+  it('keeps two DGR pages independent and beats identical scanline conversion perceptually', () => {
+    const data = new Uint8Array(BUFFER_WIDTH * BUFFER_HEIGHT * 4);
+    for (let y = 0; y < BUFFER_HEIGHT; y++) {
+      for (let x = 0; x < BUFFER_WIDTH; x++) {
+        const f = (y * BUFFER_WIDTH + x) * 4;
+        const t = x / (BUFFER_WIDTH - 1);
+        data[f] = Math.round(255 * t);
+        data[f + 1] = Math.round(64 * (y / (BUFFER_HEIGHT - 1)));
+        data[f + 2] = Math.round(255 * (1 - t));
+        data[f + 3] = 255;
+      }
+    }
+    const src: Framebuffer = { width: BUFFER_WIDTH, height: BUFFER_HEIGHT, data };
+
+    const subScreenByScanline = Array.from({ length: 192 }, (_, y) => y & 1);
+    const schedule = {
+      kind: 'x1' as const,
+      modeByScanline: Array<3>(192).fill(3),
+      subScreenByScanline,
+    };
+
+    const pair = complementFeedbackPair(src, { mode: 3, algorithm: 'nearest' }, 3, 3);
+    expect(pair.a.main).not.toEqual(pair.b.main);
+    expect(pair.a.aux).not.toEqual(pair.b.aux);
+
+    const merged = convertImage(src, { mode: 5, algorithm: 'nearest', schedule });
+    expect(schedule.modeByScanline).toHaveLength(192);
+    expect(schedule.subScreenByScanline).toHaveLength(192);
+
+    let page1Main = false;
+    let page2Main = false;
+    let page1Aux = false;
+    let page2Aux = false;
+    for (let r = 0; r < 24; r++) {
+      const ra = textOffset(r) + 0x0400;
+      const ra2 = textOffset(r) + 0x0800;
+      for (let x = 0; x < 40; x++) {
+        expect(merged.main[ra + x]).toBe(pair.a.main[ra + x]);
+        expect(merged.main[ra2 + x]).toBe(pair.b.main[ra + x]);
+        expect(merged.aux[ra + x]).toBe(pair.a.aux[ra + x]);
+        expect(merged.aux[ra2 + x]).toBe(pair.b.aux[ra + x]);
+        page1Main ||= merged.main[ra + x] !== 0;
+        page2Main ||= merged.main[ra2 + x] !== 0;
+        page1Aux ||= merged.aux[ra + x] !== 0;
+        page2Aux ||= merged.aux[ra2 + x] !== 0;
+      }
+    }
+    expect(page1Main && page2Main).toBe(true);
+    expect(page1Aux && page2Aux).toBe(true);
+
+    const identical = convertImage(src, { mode: 3, algorithm: 'nearest' });
+    let mainDiff = false;
+    let auxDiff = false;
+    for (let y = 0; y < 192; y++) {
+      const ra1 = 0x0400 + textOffset(y >> 3);
+      const ra2 = 0x0800 + textOffset(y >> 3);
+      for (let x = 0; x < 40; x++) {
+        mainDiff ||= merged.main[ra1 + x] !== identical.main[ra1 + x];
+        mainDiff ||= merged.main[ra2 + x] !== identical.main[ra2 + x];
+        auxDiff ||= merged.aux[ra1 + x] !== identical.aux[ra1 + x];
+        auxDiff ||= merged.aux[ra2 + x] !== identical.aux[ra2 + x];
+      }
+    }
+
+    const fbA = renderFrame(memoryFromImage(pair.a), { mode: 3, monitor: 'ntsc' });
+    const fbB = renderFrame(memoryFromImage(pair.b), { mode: 3, monitor: 'ntsc' });
+    const scheduleFb = renderFrame(memoryFromImage(merged), { mode: 5, monitor: 'ntsc', schedule });
+    for (let x = 0; x < BUFFER_WIDTH; x++) {
+      const fEven = x * 4;
+      const fOdd = (2 * BUFFER_WIDTH + x) * 4;
+      expect(scheduleFb.data[fEven]).toBe(fbA.data[fEven]);
+      expect(scheduleFb.data[fEven + 1]).toBe(fbA.data[fEven + 1]);
+      expect(scheduleFb.data[fEven + 2]).toBe(fbA.data[fEven + 2]);
+      expect(scheduleFb.data[fOdd]).toBe(fbB.data[fOdd]);
+      expect(scheduleFb.data[fOdd + 1]).toBe(fbB.data[fOdd + 1]);
+      expect(scheduleFb.data[fOdd + 2]).toBe(fbB.data[fOdd + 2]);
+    }
+    const blend: Framebuffer = { width: BUFFER_WIDTH, height: BUFFER_HEIGHT, data: new Uint8Array(data.length) };
+    for (let p = 0; p < data.length; p += 4) {
+      blend.data[p] = Math.round((fbA.data[p] + fbB.data[p]) / 2);
+      blend.data[p + 1] = Math.round((fbA.data[p + 1] + fbB.data[p + 1]) / 2);
+      blend.data[p + 2] = Math.round((fbA.data[p + 2] + fbB.data[p + 2]) / 2);
+      blend.data[p + 3] = 255;
+    }
+
+    const fbIdentical = renderFrame(memoryFromImage(identical), { mode: 3, monitor: 'ntsc' });
+
+    const meanOklabDE = (a: Framebuffer, b: Framebuffer): number => {
+      const la = new Float64Array(3);
+      const lb = new Float64Array(3);
+      let sum = 0;
+      for (let p = 0; p < a.data.length; p += 4) {
+        srgbToOklab(a.data[p], a.data[p + 1], a.data[p + 2], la, 0);
+        srgbToOklab(b.data[p], b.data[p + 1], b.data[p + 2], lb, 0);
+        sum += Math.hypot(la[0] - lb[0], la[1] - lb[1], la[2] - lb[2]);
+      }
+      return sum / (BUFFER_WIDTH * BUFFER_HEIGHT);
+    };
+
+    expect(mainDiff || auxDiff).toBe(true);
+    expect(meanOklabDE(src, blend)).toBeLessThan(meanOklabDE(src, fbIdentical));
   }, 30000);
 });
 

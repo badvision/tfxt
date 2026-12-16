@@ -97,6 +97,28 @@ describe('memory / soft-switch dispatch', () => {
     expect(mem.switches.store80).toBe(false);
   });
 
+  it('AN3 aliases DHIRES at $C05E/$C05F', () => {
+    const mem = new AppleIIMemory();
+    mem.write(0xc05e, 0);
+    expect(mem.switches.dhires).toBe(true);
+    expect(mem.switches.an3).toBe(true);
+    mem.write(0xc05f, 0);
+    expect(mem.switches.dhires).toBe(false);
+    expect(mem.switches.an3).toBe(false);
+  });
+
+  it('IOUDIS uses $C07E on and $C07F off while status reads stay distinct', () => {
+    const mem = new AppleIIMemory();
+    mem.write(0xc07e, 0);
+    expect(mem.switches.ioudis).toBe(true);
+    expect(mem.read(0xc07e)).toBe(0x80);
+    mem.write(0xc07f, 0);
+    expect(mem.switches.ioudis).toBe(false);
+    expect(mem.read(0xc07e)).toBe(0x00);
+    mem.write(0xc05e, 0);
+    expect(mem.read(0xc07f)).toBe(0x80);
+  });
+
   it('DHIRES uses inverted pair: $C05E on, $C05F off', () => {
     const mem = new AppleIIMemory();
     mem.write(0xc05e, 0);

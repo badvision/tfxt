@@ -50,6 +50,10 @@ export interface OptimizeJob {
      *  When present (and >= 2) it replaces the single-mode optimizeZTemporal
      *  pair so the carousel alternates the sub-screens. */
     frameModes?: readonly (ModeId | undefined)[];
+    /** Native-scanline sub-screen identity for explicit X1 assignments. */
+    subScreenByScanline?: readonly number[];
+    /** Sub-screen index -> mode mapping for explicit X1 assignments. */
+    subScreenModes?: readonly (ScanlineModeId | undefined)[];
   };
 }
 
@@ -78,7 +82,11 @@ ctx.onmessage = (ev) => {
   try {
     const t0 = performance.now();
     if (kind === 'x1') {
-      const r = optimizeX1(fb, { candidateModes: opts.candidateModes });
+      const r = optimizeX1(fb, {
+        candidateModes: opts.candidateModes,
+        subScreenByScanline: opts.subScreenByScanline,
+        subScreenModes: opts.subScreenModes,
+      });
       ctx.postMessage({ id, kind, ok: true, schedule: r.result, error: r.error, cost: r.cost, ms: performance.now() - t0 });
     } else if (kind === 'x2') {
       const r = optimizeX2(fb, {

@@ -137,13 +137,11 @@ The app opens in the **workflow** layout (topbar buttons switch between
   plus 0xA0..0xFF inverse-video codes, so dense-ink cells are reachable —
   then fg pick; jace-faithful text render is monochrome, so `fgOut` stays
   an editor-layer annotation with no UI yet).
-  Because text modes honor `nearest` ONLY (other algorithms throw
-  `ConvertValidationError`), the algorithm select LOCKS to `nearest` while
-  the target is 0/1: other options are disabled with an explanatory
-  tooltip, and switching the target to a text mode pulls the state's
-  algorithm back to `nearest`. A combo forced via direct state writes
-  (e.g. mode 0 + bayer4) surfaces the engine's error message inline in the
-  error line instead of crashing.
+  Text modes 0/1 ignore dither algorithms and always use nearest/glyph-matched
+  conversion. The algorithm knob remains available so selecting it does not
+  discard a user's graphics preference: plain-text and X schedules containing
+  text sub-screens show an inline warning instead of an error, while graphics
+  sub-screens continue to use the selected algorithm.
 - **Error line** under the result canvas: `convertErrorOf` stats
   (`mean`/`max` per-pixel error, colored by mean: green < 8, yellow < 24,
   red above) plus the conversion time; engine validation failures render

@@ -13,6 +13,8 @@ import type {
   CharMapId,
   RenderOptions,
   Schedule,
+  ScanlineModeId,
+  X2Segment,
   SoftSwitchState,
   SparsePatch,
   TimelineFrameSpec,
@@ -42,6 +44,18 @@ export interface SubMode {
 
 /** Native scanlines in the X schedule model (X1 modeByScanline length). */
 export const HYBRID_X_SCANLINES = 192;
+
+/** Assign sub-screens alternately on every native scanline. */
+export function interleaveSubscreenBands(): void {
+  const n = state.submodes.length;
+  if (n === 0) {
+    state.hybridX.fill(-1);
+    return;
+  }
+  for (let scanline = 0; scanline < HYBRID_X_SCANLINES; scanline++) {
+    state.hybridX[scanline] = scanline % n;
+  }
+}
 
 const SUB_COLORS = ['#ff3b30', '#34c759', '#0a84ff', '#ffcc00'];
 
@@ -110,8 +124,12 @@ export const state = {
   /** Mode Y: regions in 560x384 screen coords; sub = submode index. */
   hybridY: [] as HybridYBox[],
   /** Mode Z reuses timelineFrames (2-4 keyframes). */
-  /** Re-convert (and re-optimize) after every draw/import/slider change. */
-  autoOptimize: false,
+  /** Auto-update X/Y/Z representation assignments after source/knob changes. */
+  autoOptimize: true,
+  /** Freeze scanline/submode assignment state (X/Y/Z optimization may run, but cannot replace it). */
+  freezeScanlines: false,
+  /** Freeze the final preview/result canvas; source edits and sliders do not re-render. */
+  freezeRender: false,
   /** Show the X submode bars on the left of the canvas + transparent blend. */
   overlayBars: true,
   /** Auto-optimize knobs . candidateModes default [2,4,5,6]. */
@@ -215,13 +233,85 @@ export function renderModeOf(mode: ModeChoice = state.mode): ModeId | 'auto' {
   return hybridKind(mode) ? state.convertMode : mode;
 }
 
+/** Render schedule for the X hybrids, or undefined for every other mode.
+ *  X1 defaults unassigned/out-of-range slots to sub-screen A, not the live
+ *  base conversion mode. X2 uses sub-screen A across the full line unless a
+ *  committed explicit X2 optimizer schedule is present. */
+export function xRenderSchedule(): Schedule | undefined {
+  const base = state.convertMode <= 6 ? state.convertMode : 0;
+
+  if (state.mode === 'x1') {
+    const modeByScanline: ScanlineModeId[] = new Array(HYBRID_X_SCANLINES);
+    const subScreenByScanline: number[] = new Array(HYBRID_X_SCANLINES);
+    const pageByScanline: (1 | 2)[] = new Array(HYBRID_X_SCANLINES);
+    const familyPage: number[] = new Array(state.submodes.length).fill(0);
+    const familyCount: Record<string, number> = {};
+    const familyOf = (mode: number): 'text' | 'gr' | 'hi' =>
+      mode <= 1 ? 'text' : mode <= 3 ? 'gr' : 'hi';
+    for (let i = 0; i < state.submodes.length; i++) {
+      const family = familyOf(state.submodes[i].mode);
+      familyPage[i] = ((familyCount[family] ?? 0) & 1) === 0 ? 1 : 2;
+      familyCount[family] = (familyCount[family] ?? 0) + 1;
+    }
+    for (let s = 0; s < HYBRID_X_SCANLINES; s++) {
+      const slot = state.hybridX[s];
+      const sub = slot !== undefined && slot >= 0 && slot < state.submodes.length
+        ? state.submodes[slot]
+        : state.submodes[0];
+      const subIndex = sub !== undefined ? state.submodes.indexOf(sub) : 0;
+      subScreenByScanline[s] = subIndex;
+      modeByScanline[s] = sub !== undefined && sub.mode <= 6
+        ? sub.mode as ScanlineModeId
+        : base as ScanlineModeId;
+      pageByScanline[s] = (familyPage[subIndex] ?? 1) as 1 | 2;
+    }
+    return { kind: 'x1', modeByScanline, subScreenByScanline, pageByScanline };
+  }
+  if (state.mode === 'x2') {
+    if (state.scheduleEnabled && state.schedule?.kind === 'x2') return state.schedule;
+
+    let mode: ScanlineModeId | undefined;
+    for (let s = 0; s < HYBRID_X_SCANLINES; s++) {
+      const slot = state.hybridX[s];
+      const sub = slot !== undefined && slot >= 0 && slot < state.submodes.length
+        ? state.submodes[slot]
+        : state.submodes[0];
+      if (sub !== undefined && sub.mode <= 6) mode = sub.mode as ScanlineModeId;
+    }
+    if (mode === undefined) {
+      const fallback = state.submodes[0];
+      mode = fallback !== undefined && fallback.mode <= 6
+        ? fallback.mode as ScanlineModeId
+        : base as ScanlineModeId;
+    }
+    if (
+      state.submodes.length >= 2 &&
+      state.submodes[0].mode <= 3 &&
+      state.submodes[1].mode <= 3
+    ) {
+      const aMode = state.submodes[0].mode as ScanlineModeId;
+      const bMode = state.submodes[1].mode as ScanlineModeId;
+      return {
+        kind: 'x2',
+        segments: [
+          { startByte: 0, width: 20, mode: aMode, subScreen: 0, page: 1 },
+          { startByte: 20, width: 20, mode: bMode, subScreen: 1, page: 2 },
+        ],
+      };
+    }
+    return { kind: 'x2', segments: [{ startByte: 0, width: 40, mode }] };
+  }
+  return undefined;
+}
+
 export function currentRenderOptions(): RenderOptions {
+  const xSchedule = state.mode === 'x1' || state.mode === 'x2' ? xRenderSchedule() : undefined;
   return {
     mode: renderModeOf(),
     monitor: state.monitor,
     charMap: state.charMap,
     textPalette: state.textPalette,
-    schedule: state.scheduleEnabled ? (state.schedule ?? undefined) : undefined,
+    schedule: xSchedule ?? (state.scheduleEnabled ? (state.schedule ?? undefined) : undefined),
     yEvents: state.yEnabled && state.yEvents.length > 0 ? state.yEvents : undefined,
   };
 }

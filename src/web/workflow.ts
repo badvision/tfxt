@@ -80,6 +80,7 @@ let monitorSel: HTMLSelectElement;
 let algoSel: HTMLSelectElement;
 let mousetextBox: HTMLInputElement;
 let mousetextLabel: HTMLElement;
+let freezeRenderBox: HTMLInputElement;
 
 const ADJ_KEYS = ['brightness', 'contrast', 'saturation', 'hue'] as const;
 type AdjKey = (typeof ADJ_KEYS)[number];
@@ -324,18 +325,9 @@ export function buildWorkflow(): HTMLElement {
     if (v === 'auto' || v === 'x1' || v === 'x2' || v === 'y' || v === 'z') {
       // Hybrid kinds keep the numeric base mode for the conversion.
       state.mode = v;
-      // Z benefits from auto-optimization by default; user can still toggle.
-      if (v === 'z') state.autoOptimize = true;
     } else {
       state.convertMode = Number(v) as typeof state.convertMode;
       state.mode = state.convertMode;
-    }
-    // Text modes are nearest-only: pull the algorithm knob back to 'nearest'
-    // so the locked select and the state agree (a direct state write can
-    // still produce the invalid combo; the preview surfaces that error).
-    if (isTextMode(state.convertMode) && state.convertAlgorithm !== 'nearest') {
-      state.convertAlgorithm = 'nearest';
-      algoSel.value = 'nearest';
     }
     refreshPreview();
     notify();
@@ -370,6 +362,17 @@ export function buildWorkflow(): HTMLElement {
     notify();
   });
   mousetextLabel = el('label', { title: mousetextBox.title }, mousetextBox, ' mousetext');
+  freezeRenderBox = el('input', {
+    type: 'checkbox',
+    title: 'Freeze the final rendered result: source edits, undo/import, sliders, and new conversions leave the preview untouched',
+  });
+  freezeRenderBox.id = 'freeze-render';
+  freezeRenderBox.checked = state.freezeRender;
+  freezeRenderBox.addEventListener('change', () => {
+    state.freezeRender = freezeRenderBox.checked;
+    if (!state.freezeRender) refreshPreview();
+    notify();
+  });
 
   const adjReset = el('button', {
     text: 'reset adj',
@@ -472,7 +475,7 @@ export function buildWorkflow(): HTMLElement {
     'div',
     { class: 'wf-card' },
     el('h2', { text: 'RESULT (mode render)' }),
-    el('div', { class: 'selects' }, el('label', {}, 'mode'), modeSel, el('label', {}, 'monitor'), monitorSel, el('label', {}, 'algo'), algoSel, mousetextLabel, dskBtn),
+    el('div', { class: 'selects' }, el('label', {}, 'mode'), modeSel, el('label', {}, 'monitor'), monitorSel, el('label', {}, 'algo'), algoSel, mousetextLabel, el('label', { title: freezeRenderBox.title }, freezeRenderBox, ' Freeze render'), dskBtn),
     adjRow,
     // Hybrid overlays (X bars + Y boxes) live on the RENDER side: this
     // overlay canvas is stacked exactly over resultCanvas.
@@ -557,14 +560,14 @@ export function syncWorkflow(): void {
   if (monitorSel !== document.activeElement) monitorSel.value = state.convertMonitor;
   const textTarget = isTextMode(state.convertMode);
   for (const opt of Array.from(algoSel.options)) {
-    const lock = textTarget && opt.value !== 'nearest';
-    opt.disabled = lock;
-    opt.title = lock
-      ? 'Text modes 0/1 convert with the two-stage nearest glyph fit only; other algorithms throw ConvertValidationError'
-      : '';
+    opt.disabled = false;
+    opt.title = opt.value === 'nearest'
+      ? 'Nearest/glyph-matched quantization'
+      : 'Dithering algorithm; ignored for text sub-screens and applied to graphics sub-screens';
   }
-  if (algoSel !== document.activeElement) algoSel.value = textTarget ? 'nearest' : state.convertAlgorithm;
+  if (algoSel !== document.activeElement) algoSel.value = state.convertAlgorithm;
   if (mousetextBox !== document.activeElement) mousetextBox.checked = state.convertMousetext;
+  if (freezeRenderBox !== document.activeElement) freezeRenderBox.checked = state.freezeRender;
   const zMode = state.mode === 'z' && state.timelineFrames.length >= 2;
   dskBtn.disabled = state.convertMode === 7 || (zMode ? false : !preview.image);
   mousetextBox.disabled = !textTarget;

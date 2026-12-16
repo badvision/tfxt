@@ -34,7 +34,7 @@ declare const globalThis: any;
  */
 
 import { AppleIIMemory } from './memory.ts';
-import { BUFFER_WIDTH, BUFFER_HEIGHT, mode7PixelX } from './geometry.ts';
+import { BUFFER_WIDTH, BUFFER_HEIGHT, NATIVE_LINES, mode7PixelX } from './geometry.ts';
 import { srgbToOklab, adjustSource, type SourceAdjust } from './color.ts';
 import { blurTiledDistance } from './blur.ts';
 import {
@@ -45,7 +45,14 @@ import {
   mode7NibbleARGB,
 } from './colors.ts';
 import type { RenderContext, ScanlineState } from './colors.ts';
-import { HGR_TO_DHGR, HGR_TO_DHGR_BW, CHAR_MAP1, textOffset } from './tables.ts';
+import { HGR_TO_DHGR, HGR_TO_DHGR_BW, CHAR_MAP1, hiresOffset, textOffset } from './tables.ts';
+import {
+  validateSchedule,
+  scheduleModeForByte,
+  scheduleSubScreenForByte,
+  schedulePageForScanline,
+  schedulePageForByte,
+} from './schedule.ts';
 import { loadGlyphSource, loadPaletteSource } from './data-loader.ts';
 import { renderFrame } from './renderer.ts';
 import type {
@@ -56,6 +63,7 @@ import type {
   SoftSwitchState,
   PaletteSource,
   GlyphSource,
+  Schedule,
 } from './types.ts';
 
 /** CONV_DEBUG tracing flag: true only when the environment actually defines
@@ -126,6 +134,9 @@ export interface ConvertOptions {
   textError?: TextErrorOptions;
   /** Use MouseText (altcharset) glyphs in text modes 0/1 (codes 0x40-0x5F). Default false. */
   mousetext?: boolean;
+  /** Hybrid schedule; conversion writes each scheduled line/segment in that
+   *  submode's native Apple II memory layout instead of only the base mode. */
+  schedule?: Schedule;
 }
 
 /** Exact per-pixel error of a converted image against its RGB source. */
@@ -419,12 +430,15 @@ const atkinson: Diffuse = (cur, next, nn, x, e0, e1, e2) => {
  *  an explicit { mode: 7 }; it is not derivable from soft switches). */
 function switchesForMode(mode: ConvertMode, mousetext = false): SoftSwitchState {
   const base: Partial<SoftSwitchState> = {};
-  if (mode === 0) Object.assign(base, { textOn: true });
-  if (mode === 1) Object.assign(base, { textOn: true, col80: true });
+  if (mode === 0) Object.assign(base, { textOn: true, store80: false, col80: false, dhires: false, an3: false, ioudis: false });
+  if (mode === 1) Object.assign(base, { textOn: true, col80: true, store80: true, dhires: false, an3: false, ioudis: true });
   if (mousetext && (mode === 0 || mode === 1)) Object.assign(base, { altCharset: true });
-  if (mode === 3) Object.assign(base, { col80: true, dhires: true });
-  if (mode === 4) Object.assign(base, { hires: true });
-  if (mode === 5 || mode === 6) Object.assign(base, { col80: true, dhires: true, hires: true });
+  if (mode === 2) Object.assign(base, { store80: false, col80: false, dhires: false, an3: false, ioudis: false, hires: false });
+  if (mode === 3) Object.assign(base, { col80: true, dhires: true, an3: true, ioudis: true, hires: false, store80: false });
+  if (mode === 4) Object.assign(base, { hires: true, dhires: false, an3: false, ioudis: false, col80: false, store80: false });
+  if (mode === 5 || mode === 6) {
+    Object.assign(base, { col80: true, dhires: true, an3: true, ioudis: true, hires: true, store80: false });
+  }
   return { ...defaultSwitchState(), ...base };
 }
 
@@ -1613,6 +1627,52 @@ function solveDhgrScanlineViterbi(
 }
 
 
+/** Complement-feedback pair used by Z and by X1 alternating lo-res subpages.
+ *  Convert A once, render A, feed 2S-render(A) to conversion B.  For lo-res
+ *  modes the resulting main/aux nibbles are kept separate by the X1 merge,
+ *  giving the pair independent temporal representations rather than one
+ *  shared identical mode conversion. */
+export function complementFeedbackPair(
+  src: Framebuffer,
+  options: ConvertOptions,
+  modeA: ConvertMode,
+  modeB: ConvertMode = modeA,
+): { a: MemoryImage; b: MemoryImage } {
+  const targetData = options.adjust ? adjustSource(src.data, options.adjust) : src.data;
+  const targetSrc: Framebuffer = { width: src.width, height: src.height, data: targetData };
+  const a = convertImage(targetSrc, {
+    ...options,
+    mode: modeA,
+    adjust: undefined,
+    schedule: undefined,
+    policyOut: undefined,
+  });
+  const fbA = renderFrame(memoryFromImage(a), {
+    mode: modeA,
+    monitor: options.monitor,
+    palette: options.palette,
+    glyphs: options.glyphs,
+    charMap: a.switches.altCharset ? 'altcharset' : 'normal',
+  });
+  const s2Data = new Uint8Array(targetData.length);
+  for (let p = 0; p < targetData.length; p += 4) {
+    for (let ch = 0; ch < 3; ch++) {
+      const v = 2 * targetData[p + ch] - fbA.data[p + ch];
+      s2Data[p + ch] = v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+    s2Data[p + 3] = 255;
+  }
+  const s2: Framebuffer = { width: src.width, height: src.height, data: s2Data };
+  const b = convertImage(s2, {
+    ...options,
+    mode: modeB,
+    adjust: undefined,
+    schedule: undefined,
+    policyOut: undefined,
+  });
+  return { a, b };
+}
+
 /** Convert an RGBA source image into a MemoryImage targeting options.mode. */
 export function convertImage(src: Framebuffer, options: ConvertOptions = {}): MemoryImage {
   const mode = options.mode ?? 4;
@@ -1627,16 +1687,213 @@ export function convertImage(src: Framebuffer, options: ConvertOptions = {}): Me
     throw new Error(`convertImage: source must be ${BUFFER_WIDTH}x${BUFFER_HEIGHT}`);
   }
 
+  // A hybrid schedule names the memory layout for every scanline/segment.
+  // Convert once per scheduled submode, then merge those native layouts into
+  // one MemoryImage.  This is deliberately here rather than in preview.ts:
+  // convertImage() is also the public API and the Worker must not return base-
+  // mode bytes that a scheduled DGR/HGR/DHGR renderer would read in the wrong
+  // bank/layout.
+  if (options.schedule !== undefined) {
+    validateSchedule(options.schedule);
+    const modes = new Set<ConvertMode>();
+    if (options.schedule.kind === 'x1') {
+      for (const m of options.schedule.modeByScanline) modes.add(m);
+    } else {
+      for (const seg of options.schedule.segments) modes.add(seg.mode);
+    }
+
+    const subLine = options.schedule.kind === 'x1' ? options.schedule.subScreenByScanline : undefined;
+    type ComplementPair = {
+      family: 'text' | 'gr' | 'hi';
+      aId: number;
+      bId: number;
+      aMode: ConvertMode;
+      bMode: ConvertMode;
+      a: MemoryImage;
+      b: MemoryImage;
+    };
+    const complementPairs: ComplementPair[] = [];
+    if (options.schedule.kind === 'x1' && subLine !== undefined && subLine.length === NATIVE_LINES) {
+      const subModes = new Map<number, Set<ConvertMode>>();
+      for (let y = 0; y < NATIVE_LINES; y++) {
+        const id = subLine[y];
+        const m = options.schedule.modeByScanline[y];
+        let set = subModes.get(id);
+        if (set === undefined) {
+          set = new Set<ConvertMode>();
+          subModes.set(id, set);
+        }
+        set.add(m);
+      }
+      const familyOf = (m: ConvertMode): 'text' | 'gr' | 'hi' =>
+        m <= 1 ? 'text' : m <= 3 ? 'gr' : 'hi';
+      const families = new Map<'text' | 'gr' | 'hi', number[]>();
+      for (const [id, set] of subModes) {
+        const mode = [...set][0];
+        if (set.size !== 1) continue;
+        const family = familyOf(mode);
+        let ids = families.get(family);
+        if (ids === undefined) { ids = []; families.set(family, ids); }
+        ids.push(id);
+      }
+      for (const [family, ids] of families) {
+        for (let i = 0; i + 1 < ids.length; i += 2) {
+          const aId = ids[i];
+          const bId = ids[i + 1];
+          const aMode = [...subModes.get(aId)!][0];
+          const bMode = [...subModes.get(bId)!][0];
+          if (familyOf(aMode) !== family || familyOf(bMode) !== family) continue;
+          const pair = complementFeedbackPair(src, options, aMode, bMode);
+          complementPairs.push({ family, aId, bId, aMode, bMode, a: pair.a, b: pair.b });
+        }
+      }
+    } else if (options.schedule.kind === 'x2') {
+      const subModes = new Map<number, Set<ConvertMode>>();
+      let inferredSub = 0;
+      for (const seg of options.schedule.segments) {
+        const id = seg.subScreen ?? (inferredSub++);
+        let set = subModes.get(id);
+        if (set === undefined) {
+          set = new Set<ConvertMode>();
+          subModes.set(id, set);
+        }
+        set.add(seg.mode);
+      }
+      const familyOf = (m: ConvertMode): 'text' | 'gr' | 'hi' =>
+        m <= 1 ? 'text' : m <= 3 ? 'gr' : 'hi';
+      const families = new Map<'text' | 'gr' | 'hi', number[]>();
+      for (const [id, set] of subModes) {
+        const mode = [...set][0];
+        if (set.size !== 1) continue;
+        const family = familyOf(mode);
+        let ids = families.get(family);
+        if (ids === undefined) { ids = []; families.set(family, ids); }
+        ids.push(id);
+      }
+      for (const [family, ids] of families) {
+        for (let i = 0; i + 1 < ids.length; i += 2) {
+          const aId = ids[i];
+          const bId = ids[i + 1];
+          const aMode = [...subModes.get(aId)!][0];
+          const bMode = [...subModes.get(bId)!][0];
+          if (familyOf(aMode) !== family || familyOf(bMode) !== family) continue;
+          const pair = complementFeedbackPair(src, options, aMode, bMode);
+          complementPairs.push({ family, aId, bId, aMode, bMode, a: pair.a, b: pair.b });
+        }
+      }
+    }
+
+    const converted = new Map<ConvertMode, MemoryImage>();
+    for (const m of modes) {
+      if (complementPairs.some((pair) => pair.aMode === m || pair.bMode === m)) continue;
+      converted.set(m, convertImage(src, { ...options, mode: m, schedule: undefined, policyOut: undefined }));
+    }
+
+    const mem = new AppleIIMemory();
+    for (const pair of complementPairs) {
+      if (pair.family === 'text' || pair.family === 'gr') {
+        for (let r = 0; r < 24; r++) {
+          const offset = textOffset(r);
+          const raA = 0x0400 + offset;
+          const raB = 0x0800 + offset;
+          for (let x = 0; x < 40; x++) {
+            mem.main[raA + x] = pair.a.main[raA + x];
+            mem.main[raB + x] = pair.b.main[raA + x];
+            if (pair.aMode === 1 || pair.aMode === 3) {
+              mem.aux[raA + x] = pair.a.aux[raA + x];
+            }
+            if (pair.bMode === 1 || pair.bMode === 3) {
+              mem.aux[raB + x] = pair.b.aux[raA + x];
+            }
+          }
+        }
+      } else {
+        for (let y = 0; y < NATIVE_LINES; y++) {
+          const raA = 0x2000 + hiresOffset(y);
+          const raB = 0x4000 + hiresOffset(y);
+          const sourceRa = 0x2000 + hiresOffset(y);
+          for (let x = 0; x < 40; x++) {
+            mem.main[raA + x] = pair.a.main[sourceRa + x];
+            mem.main[raB + x] = pair.b.main[sourceRa + x];
+            if (pair.aMode === 5 || pair.aMode === 6) {
+              mem.aux[raA + x] = pair.a.aux[sourceRa + x];
+            }
+            if (pair.bMode === 5 || pair.bMode === 6) {
+              mem.aux[raB + x] = pair.b.aux[sourceRa + x];
+            }
+          }
+        }
+      }
+    }
+    const pairedIds = new Set<number>();
+    for (const pair of complementPairs) {
+      pairedIds.add(pair.aId);
+      pairedIds.add(pair.bId);
+    }
+    if (options.schedule.kind === 'x1') {
+      for (let y = 0; y < NATIVE_LINES; y++) {
+        const sub = subLine?.[y] ?? 0;
+        if (pairedIds.has(sub)) continue;
+        const m = options.schedule.modeByScanline[y];
+        const part = converted.get(m);
+        if (part === undefined) continue;
+        const explicitPage = schedulePageForScanline(options.schedule, y);
+        const page = explicitPage ?? (sub > 0 ? 2 : 1);
+        if (m <= 3) {
+          const ra = (page === 2 ? 0x0800 : 0x0400) + textOffset(y >> 3);
+          const sourceRa = 0x0400 + textOffset(y >> 3);
+          mem.main.set(part.main.subarray(sourceRa, sourceRa + 40), ra);
+          if (m === 1 || m === 3) {
+            mem.aux.set(part.aux.subarray(sourceRa, sourceRa + 40), ra);
+          }
+        } else {
+          const ra = (page === 2 ? 0x4000 : 0x2000) + hiresOffset(y);
+          const sourceRa = 0x2000 + hiresOffset(y);
+          mem.main.set(part.main.subarray(sourceRa, sourceRa + 40), ra);
+          if (m === 5 || m === 6) {
+            mem.aux.set(part.aux.subarray(sourceRa, sourceRa + 40), ra);
+          }
+        }
+      }
+    } else {
+      for (let y = 0; y < NATIVE_LINES; y++) {
+        for (let x = 0; x < 40; x++) {
+          const m = scheduleModeForByte(options.schedule, x);
+          if (m === undefined) continue;
+          const subScreen = scheduleSubScreenForByte(options.schedule, x);
+          if (subScreen !== undefined && pairedIds.has(subScreen)) continue;
+          const part = converted.get(m);
+          if (part === undefined) continue;
+          const explicitPage = schedulePageForByte(options.schedule, x);
+          const page = explicitPage ?? (subScreen !== undefined && subScreen > 0 ? 2 : 1);
+          if (m <= 3) {
+            const ra = (page === 2 ? 0x0800 : 0x0400) + textOffset(y >> 3);
+            const sourceRa = 0x0400 + textOffset(y >> 3);
+            mem.main[ra + x] = part.main[sourceRa + x];
+            if (m === 1 || m === 3) mem.aux[ra + x] = part.aux[sourceRa + x];
+          } else {
+            const ra = (page === 2 ? 0x4000 : 0x2000) + hiresOffset(y);
+            const sourceRa = 0x2000 + hiresOffset(y);
+            mem.main[ra + x] = part.main[sourceRa + x];
+            if (m === 5 || m === 6) mem.aux[ra + x] = part.aux[sourceRa + x];
+          }
+        }
+      }
+    }
+
+    mem.switches = switchesForMode(mode);
+    return { main: mem.main, aux: mem.aux, switches: mem.switches };
+  }
+
   const palette = options.palette ?? loadPaletteSource();
   const mem = new AppleIIMemory();
   // Optional source adjustment pre-pass: identity (same bytes) when absent.
+  // Text modes do not use dithering: glyph fitting/foreground quantization
+  // is always the nearest, glyph-matched text path.  Other algorithms are
+  // accepted here for public/API and mixed-X-schedule compatibility and are
+  // ignored only for text sub-screens; graphics sub-screens still apply them.
   const adjData = options.adjust ? adjustSource(src.data, options.adjust) : null;
   if (mode === 0 || mode === 1) {
-    if (algorithm !== 'nearest') {
-      throw new ConvertValidationError(
-        `convertImage: algorithm '${algorithm}' is not supported for text modes 0/1; use 'nearest'`,
-      );
-    }
     return convertText(
       adjData ? { width: src.width, height: src.height, data: adjData } : src,
       mode,
@@ -1965,7 +2222,7 @@ export function convertImage(src: Framebuffer, options: ConvertOptions = {}): Me
     est23 = new Int32Array(unitCount2);
     const est = est23;
     computeEst23 = (base: number): void => {
-      const yEnd = Math.min(base + 2, BUFFER_HEIGHT);
+      const yEnd = Math.min(base + 8, BUFFER_HEIGHT);
       const nPix = (yEnd - base) * unitCols;
       for (let u = 0; u < unitCount2; u++) {
         let r0 = 0, g0 = 0, b0 = 0;
@@ -2056,12 +2313,33 @@ export function convertImage(src: Framebuffer, options: ConvertOptions = {}): Me
       if (!constant) continue;
       if (exactFor(r0, g0, b0)) rowExactGate[gy] = 1;
     }
+    if (mode === 2 || mode === 3) {
+      // A lo-res nibble serves one 4-native-scanline band, not an isolated
+      // 2-row source window.  Only gate diffusion when the entire 8-buffer-row
+      // band (4 native scanlines) is one exact representable solid color.
+      for (let band = 0; band < BUFFER_HEIGHT; band += 8) {
+        let uniform = true;
+        let r0 = 0, g0 = 0, b0 = 0;
+        for (let yy = band; yy < Math.min(band + 8, BUFFER_HEIGHT) && uniform; yy++) {
+          for (let xx = 0; xx < BUFFER_WIDTH; xx++) {
+            const o = (yy * BUFFER_WIDTH + xx) * 4;
+            if (yy === band && xx === 0) {
+              r0 = srcData[o]; g0 = srcData[o + 1]; b0 = srcData[o + 2];
+            } else if (srcData[o] !== r0 || srcData[o + 1] !== g0 || srcData[o + 2] !== b0) {
+              uniform = false;
+              break;
+            }
+          }
+        }
+        rowExactGate[band] = uniform && exactFor(r0, g0, b0) ? 1 : 0;
+      }
+    }
   }
 
   for (let by = 0; by < BUFFER_HEIGHT; by++) {
     const y = mode === 7 ? by >> 2 : by >> 1;
     if (mode === 7 && (by & 3) !== 0) continue;
-    if ((mode === 2 || mode === 3) && (by & 3) !== 0) continue;
+    if ((mode === 2 || mode === 3) && (by & 7) !== 0) continue;
     if ((mode === 4 || mode === 5 || mode === 6) && (by & 1) !== 0) continue;
     if (mode !== 7 && (by & 1) === 0) depositLine(y);
     if (computeEstRep) computeEstRep(by);
@@ -2071,7 +2349,7 @@ export function convertImage(src: Framebuffer, options: ConvertOptions = {}): Me
     // Per-row target = source + ordered-dither bias (clamped to 0-255),
     // converted to OKLab once per pixel. For Mode 4 (2 buffer rows) and
     // Modes 2/3 (8 buffer rows), average the native row's source rows.
-    const rowSpan = mode === 4 || mode === 5 || mode === 6 ? 2 : mode === 2 || mode === 3 ? 4 : 1;
+    const rowSpan = mode === 4 || mode === 5 || mode === 6 ? 2 : mode === 2 || mode === 3 ? 8 : 1;
     for (let x = 0; x < BUFFER_WIDTH; x++) {
       const i = x * 3;
       const bx = mode === 4 ? x >> 2 : x;
@@ -2605,7 +2883,7 @@ export function convertImage(src: Framebuffer, options: ConvertOptions = {}): Me
     // decision rows so the four skipped buffer rows cannot discard it.
     if (
       (mode !== 7 || (by & 3) === 0) &&
-      ((mode !== 2 && mode !== 3) || (by & 3) === 0) &&
+      ((mode !== 2 && mode !== 3) || (by & 7) === 0) &&
       ((mode !== 4 && mode !== 5 && mode !== 6) || (by & 1) === 0)
     ) {
       errCur.set(errNext);
@@ -4063,13 +4341,20 @@ export function convertImage(src: Framebuffer, options: ConvertOptions = {}): Me
 export function convertErrorOf(
   src: Framebuffer,
   img: MemoryImage,
-  options: { mode?: ModeId; monitor?: MonitorType; glyphs?: GlyphSource; textError?: TextErrorOptions } = {},
+  options: {
+    mode?: ModeId;
+    monitor?: MonitorType;
+    glyphs?: GlyphSource;
+    textError?: TextErrorOptions;
+    schedule?: Schedule;
+  } = {},
 ): ConvertError {
   const fb = renderFrame(memoryFromImage(img), {
     mode: options.mode,
     monitor: options.monitor ?? 'ntsc',
     glyphs: options.glyphs,
     charMap: img.switches.altCharset ? 'altcharset' : 'normal',
+    schedule: options.schedule,
   });
   const data = fb.data;
   const perRow: number[] = new Array(BUFFER_HEIGHT);

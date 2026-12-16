@@ -5,6 +5,7 @@ import { x1Schedule, x2Schedule, validateSchedule, scheduleModeForByte, Schedule
 import { provisionalGlyphSource } from '../glyphs.ts';
 import type { ScanlineModeId, CharMapId, Schedule } from '../types.ts';
 import { textOffset } from '../tables.ts';
+import { switchesForScanlineMode } from '../modes.ts';
 
 function uniformModes(mode: ScanlineModeId): ScanlineModeId[] {
   return new Array(192).fill(mode) as ScanlineModeId[];
@@ -50,6 +51,272 @@ describe('X1 per-scanline schedules', () => {
       fbX1.data[off0 + 1] !== fbX1.data[off16 + 1] ||
       fbX1.data[off0 + 2] !== fbX1.data[off16 + 2];
     expect(bandDiff).toBe(true);
+  });
+
+  it('alternates lo-res and hi-res on native scanlines despite DHGR base switches', () => {
+    const sched = uniformModes(2);
+    for (let y = 0; y < 192; y++) sched[y] = y % 2 === 0 ? 2 : 4;
+
+    const mem = new AppleIIMemory();
+    mem.main.fill(0x33, 0x0400, 0x0800); // lo-res page 1
+    mem.main.fill(0x1c, 0x2000, 0x3000); // hi-res page 1
+    mem.switches.col80 = true;
+    mem.switches.dhires = true;
+    mem.switches.hires = true;
+
+    const fb = renderFrame(mem, { schedule: x1Schedule(sched), glyphs: provisionalGlyphSource() });
+    const lo = renderFrame(mem, { mode: 2, glyphs: provisionalGlyphSource() });
+    const hi = renderFrame(mem, { mode: 4, glyphs: provisionalGlyphSource() });
+
+    for (let y = 0; y < 192; y++) {
+      const ref = y % 2 === 0 ? lo : hi;
+      const y0 = y * 2;
+      for (let x = 0; x < 560; x += 7) {
+        const a = (y0 * 560 + x) * 4;
+        const b = (y0 * 560 + x) * 4;
+        expect(fb.data[a]).toBe(ref.data[b]);
+        expect(fb.data[a + 1]).toBe(ref.data[b + 1]);
+        expect(fb.data[a + 2]).toBe(ref.data[b + 2]);
+      }
+    }
+
+    expect(fb.width).toBe(560);
+    expect(fb.height).toBe(384);
+  });
+
+  it('DGR and DHGR assignments activate AN3, DHIRES, IOUDIS and 80COL', () => {
+    const base = new AppleIIMemory().switches;
+    const lo = switchesForScanlineMode(base, 2);
+    const dgr = switchesForScanlineMode(base, 3);
+    const dhgr = switchesForScanlineMode(base, 5);
+    expect(lo).toMatchObject({ col80: false, dhires: false, an3: false, ioudis: false, hires: false });
+    expect(dgr).toMatchObject({ col80: true, dhires: true, an3: true, ioudis: true, hires: false });
+    expect(dhgr).toMatchObject({ col80: true, dhires: true, an3: true, ioudis: true, hires: true });
+  });
+
+  it('two mode-3 sub-screens render visible 80x48 DGR with aux/main interleave', () => {
+    const mem = new AppleIIMemory();
+    mem.switches = {
+      ...mem.switches,
+      col80: true,
+      dhires: true,
+      an3: true,
+      ioudis: true,
+      hires: true,
+      store80: true,
+      page2: false,
+    };
+    for (let x = 0; x < 40; x++) {
+      mem.aux[0x0400 + x] = x & 0xf;
+      mem.aux[0x0400 + x + 40] = (x + 8) & 0xf;
+      mem.main[0x0400 + x] = (x & 1) === 0 ? 0x1 : 0x2;
+    }
+
+    const schedule = x1Schedule(uniformModes(3));
+    const fb = renderFrame(mem, { schedule, glyphs: provisionalGlyphSource() });
+    const plain = renderFrame(mem, { mode: 3, glyphs: provisionalGlyphSource() });
+
+    expect(fb.width).toBe(560);
+    expect(fb.height).toBe(384);
+
+    const colors = new Set<string>();
+    for (let unit = 0; unit < 80; unit++) {
+      const x = unit * 7 + 3;
+      const off = (3 * 560 + x) << 2;
+      colors.add(`${fb.data[off]},${fb.data[off + 1]},${fb.data[off + 2]}`);
+      expect(fb.data[off]).toBe(plain.data[off]);
+      expect(fb.data[off + 1]).toBe(plain.data[off + 1]);
+      expect(fb.data[off + 2]).toBe(plain.data[off + 2]);
+    }
+    expect(colors.size).toBeGreaterThan(1);
+
+    const memMainOnly = new AppleIIMemory(mem.main.slice(), mem.aux.slice(), mem.switches);
+    memMainOnly.aux.fill(0, 0x0400, 0x0800);
+    const auxChanged = renderFrame(memMainOnly, { schedule, glyphs: provisionalGlyphSource() });
+    let anyAuxChange = false;
+    for (let i = 0; i < auxChanged.data.length; i += 4) {
+      if (auxChanged.data[i] !== fb.data[i] || auxChanged.data[i + 1] !== fb.data[i + 1] || auxChanged.data[i + 2] !== fb.data[i + 2]) {
+        anyAuxChange = true;
+        break;
+      }
+    }
+    expect(anyAuxChange).toBe(true);
+
+    memMainOnly.main.fill(0, 0x0400, 0x0800);
+    const bankChanged = renderFrame(memMainOnly, { schedule, glyphs: provisionalGlyphSource() });
+    let bankDiff = false;
+    for (let i = 0; i < bankChanged.data.length; i += 4) {
+      if (bankChanged.data[i] !== auxChanged.data[i] || bankChanged.data[i + 1] !== auxChanged.data[i + 1] || bankChanged.data[i + 2] !== auxChanged.data[i + 2]) {
+        bankDiff = true;
+        break;
+      }
+    }
+    expect(bankDiff).toBe(true);
+  });
+
+  it('two mode-4 sub-screens render ordinary HGR and ignore DHGR aux/pins', () => {
+    const stale = new AppleIIMemory();
+    stale.main.fill(0x1c, 0x2000, 0x3000);
+    stale.main.fill(0x55, 0x4000, 0x5000);
+    stale.aux.fill(0xff, 0x2000, 0x6000);
+    stale.switches = {
+      ...stale.switches,
+      col80: true,
+      dhires: true,
+      an3: true,
+      ioudis: true,
+      hires: true,
+      store80: true,
+      page2: true,
+    };
+
+    const schedule = x1Schedule(uniformModes(4));
+    const fb = renderFrame(stale, { schedule, glyphs: provisionalGlyphSource() });
+
+    const clean = new AppleIIMemory();
+    clean.main.fill(0x55, 0x4000, 0x5000);
+    clean.switches = {
+      ...clean.switches,
+      hires: true,
+      page2: true,
+      dhires: false,
+      an3: false,
+      ioudis: false,
+      col80: false,
+      store80: false,
+    };
+    const plain = renderFrame(clean, { mode: 4, glyphs: provisionalGlyphSource() });
+
+    expect(fb.width).toBe(560);
+    expect(fb.height).toBe(384);
+    for (let y = 0; y < 384; y += 37) {
+      for (let x = 0; x < 560; x += 53) {
+        const off = (y * 560 + x) << 2;
+        expect(fb.data[off]).toBe(plain.data[off]);
+        expect(fb.data[off + 1]).toBe(plain.data[off + 1]);
+        expect(fb.data[off + 2]).toBe(plain.data[off + 2]);
+      }
+    }
+
+    const noAux = new AppleIIMemory(stale.main.slice(), new Uint8Array(0x10000), stale.switches);
+    const noAuxFb = renderFrame(noAux, { schedule, glyphs: provisionalGlyphSource() });
+    let auxDiff = false;
+    for (let i = 0; i < noAuxFb.data.length; i += 4) {
+      if (noAuxFb.data[i] !== fb.data[i] || noAuxFb.data[i + 1] !== fb.data[i + 1] || noAuxFb.data[i + 2] !== fb.data[i + 2]) {
+        auxDiff = true;
+        break;
+      }
+    }
+    expect(auxDiff).toBe(false);
+  });
+
+  it('plain mode 3 ignores stale DHGR/HIRES state and reads aux/main', () => {
+    const mem = new AppleIIMemory();
+    mem.aux.fill(0x33, 0x0400, 0x0800);
+    mem.main.fill(0x11, 0x0400, 0x0800);
+    mem.switches = {
+      ...mem.switches,
+      col80: true,
+      dhires: true,
+      an3: true,
+      ioudis: true,
+      hires: true,
+      store80: true,
+    };
+
+    const fb = renderFrame(mem, { mode: 3, glyphs: provisionalGlyphSource() });
+    const clean = new AppleIIMemory(mem.main.slice(), mem.aux.slice(), {
+      col80: true,
+      dhires: true,
+      an3: true,
+      ioudis: true,
+      hires: false,
+      store80: false,
+    });
+    const ref = renderFrame(clean, { mode: 3, glyphs: provisionalGlyphSource() });
+
+    expect(fb.width).toBe(560);
+    expect(fb.height).toBe(384);
+    expect(fb.data).toEqual(ref.data);
+  });
+
+  it('plain mode 4 ignores stale DHGR/DGR state and reads main only', () => {
+    const mem = new AppleIIMemory();
+    mem.main.fill(0x1c, 0x2000, 0x3000);
+    mem.aux.fill(0xff, 0x2000, 0x6000);
+    mem.switches = {
+      ...mem.switches,
+      col80: true,
+      dhires: true,
+      an3: true,
+      ioudis: true,
+      hires: true,
+      store80: true,
+    };
+
+    const fb = renderFrame(mem, { mode: 4, glyphs: provisionalGlyphSource() });
+    const clean = new AppleIIMemory(mem.main.slice(), mem.aux.slice(), {
+      col80: false,
+      dhires: false,
+      an3: false,
+      ioudis: false,
+      hires: true,
+      store80: false,
+    });
+    const ref = renderFrame(clean, { mode: 4, glyphs: provisionalGlyphSource() });
+
+    expect(fb.width).toBe(560);
+    expect(fb.height).toBe(384);
+    expect(fb.data).toEqual(ref.data);
+  });
+
+  it('alternating DGR/HGR assignments switch DHIRES and HIRES state every native line', () => {
+    const mem = new AppleIIMemory();
+    mem.aux.fill(0x33, 0x0400, 0x0800);
+    mem.main.fill(0x11, 0x0400, 0x0800);
+    mem.main.fill(0x1c, 0x2000, 0x3000);
+    mem.switches = {
+      ...mem.switches,
+      col80: true,
+      dhires: true,
+      an3: true,
+      ioudis: true,
+      hires: true,
+      store80: true,
+    };
+
+    const sched = uniformModes(2);
+    for (let y = 0; y < 192; y++) sched[y] = y % 2 === 0 ? 3 : 4;
+    const fb = renderFrame(mem, { schedule: x1Schedule(sched), glyphs: provisionalGlyphSource() });
+    const dgr = renderFrame(mem, { mode: 3, glyphs: provisionalGlyphSource() });
+    const hgr = renderFrame(mem, { mode: 4, glyphs: provisionalGlyphSource() });
+
+    for (let y = 0; y < 192; y++) {
+      const ref = y % 2 === 0 ? dgr : hgr;
+      const y0 = y * 2;
+      for (let x = 0; x < 560; x += 7) {
+        const off = (y0 * 560 + x) << 2;
+        expect(fb.data[off]).toBe(ref.data[off]);
+        expect(fb.data[off + 1]).toBe(ref.data[off + 1]);
+        expect(fb.data[off + 2]).toBe(ref.data[off + 2]);
+      }
+    }
+  });
+
+  it('solid lo-res plus DGR (mode 3) reads page-1 lo-res and aux/main banks', () => {
+    const sched = uniformModes(2);
+    for (let y = 0; y < 192; y++) sched[y] = y < 96 ? 2 : 3;
+
+    const mem = new AppleIIMemory();
+    mem.main.fill(0x33, 0x0400, 0x0800);
+    mem.aux.fill(0x44, 0x0400, 0x0800);
+
+    const fb = renderFrame(mem, { schedule: x1Schedule(sched), glyphs: provisionalGlyphSource() });
+
+    const firstLo = (0 * 560 + 280) * 4;
+    const firstDgr = (192 * 560 + 280) * 4;
+    expect([fb.data[firstLo], fb.data[firstLo + 1], fb.data[firstLo + 2]]).not.toEqual([0, 0, 0]);
+    expect([fb.data[firstDgr], fb.data[firstDgr + 1], fb.data[firstDgr + 2]]).not.toEqual([0, 0, 0]);
   });
 
   it('rejects wrong length and invalid modes', () => {

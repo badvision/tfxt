@@ -6,7 +6,35 @@
  */
 
 import type { AppleIIMemory } from './memory.ts';
-import type { ModeId, ScanlineModeId } from './types.ts';
+import type { CharMapId, ModeId, ScanlineModeId, SoftSwitchState } from './types.ts';
+
+/**
+ * Explicit hybrid mode assignments are separate from the machine's live
+ * soft-switch state.  Map a scheduled mode back to the Apple IIe video
+ * pins needed to decode it, including the DGR/DHGR aliases AN3/DHIRES and
+ * IOUDIS. PAGE2 and RAM-routing switches are preserved from the base state,
+ * except 80STORE: it is reset because it aliases PAGE2 and must not inherit
+ * stale CPU bank-routing state for video-line decoding.
+ */
+export function switchesForScanlineMode(
+  base: SoftSwitchState,
+  mode: ScanlineModeId,
+  charMap?: CharMapId,
+): SoftSwitchState {
+  const sw = { ...base };
+  sw.textOn = mode === 0 || mode === 1;
+  sw.mixed = false;
+  sw.hires = mode === 4 || mode === 5 || mode === 6;
+  sw.col80 = mode === 1 || mode === 3 || mode === 5 || mode === 6;
+  sw.dhires = mode === 3 || mode === 5 || mode === 6;
+  sw.an3 = mode === 3 || mode === 5 || mode === 6;
+  sw.ioudis = mode === 1 || mode === 3 || mode === 5 || mode === 6;
+  // 80STORE disables the PAGE2 video-page alias.  It is not a DGR/HGR/DHGR
+  // mode pin and must not be inherited by mode 3/4/5/6 line state.
+  sw.store80 = false;
+  if (charMap !== undefined) sw.altCharset = charMap === 'altcharset';
+  return sw;
+}
 
 export type DerivedMode = ModeId | 'mixed';
 

@@ -37,10 +37,16 @@ import type {
   CharMapId,
   Schedule,
 } from './types.ts';
-import { validateSchedule, scheduleModeForByte } from './schedule.ts';
+import {
+  validateSchedule,
+  scheduleModeForByte,
+  scheduleSubScreenForByte,
+  schedulePageForScanline,
+  schedulePageForByte,
+} from './schedule.ts';
 import { simulateYFetch } from './yfetch.ts';
 import type { YMode, YScanlineOutput } from './yfetch.ts';
-import { deriveMode, graphicsModeFor, textModeFor } from './modes.ts';
+import { deriveMode, graphicsModeFor, switchesForScanlineMode, textModeFor } from './modes.ts';
 
 // ---- mode 7 (SPEC-ONLY, no jace oracle) ----------------------------------------
 
@@ -174,22 +180,54 @@ export function renderFrame(mem: AppleIIMemory, options: RenderOptions = {}): Fr
     }
 
     if (yLines === undefined) {
+      let lineCharMap: CharMapId | undefined;
       if (schedule !== undefined && schedule.kind === 'x1' && schedule.charMapByScanline !== undefined) {
         const cm = schedule.charMapByScanline[y];
+        lineCharMap = cm;
         ctx.charMap = cm === 'flash' ? CHAR_MAP2 : cm === 'altcharset' ? CHAR_MAP3 : CHAR_MAP1;
       }
-      const rowAddress = rowAddressFor(mem, mode, y);
-      const writer = WRITERS[mode];
       if (schedule !== undefined && schedule.kind === 'x2') {
         // Per-byte writer selection; uncovered bytes stay black. Lo-res modes
         // (2/3) are per-byte writers; pair writers skip odd x internally.
         for (let x = 0; x < 40; x++) {
-          const segMode = scheduleModeForByte(schedule, x);
-          if (segMode !== undefined) {
-            WRITERS[segMode](ctx, st, rowAddressFor(mem, segMode, y), x, y);
-          }
+            const segMode = scheduleModeForByte(schedule, x);
+            if (segMode !== undefined) {
+              const segSwitches = switchesForScanlineMode(mem.switches, segMode);
+              const segSub = scheduleSubScreenForByte(schedule, x);
+              const explicitPage = schedulePageForByte(schedule, x);
+              const page = explicitPage ?? (segSub !== undefined
+                ? (segSub > 0 ? 2 : 1)
+                : undefined);
+              WRITERS[segMode](ctx, st, rowAddressFor(mem, segMode, y, segSwitches, page), x, y);
+            }
+        }
+      } else if (schedule !== undefined && schedule.kind === 'x1') {
+        const lineSwitches = switchesForScanlineMode(mem.switches, mode, lineCharMap);
+        const subScreen = schedule !== undefined && schedule.kind === 'x1'
+          ? schedule.subScreenByScanline?.[y]
+          : undefined;
+        const explicitPage = schedule !== undefined && schedule.kind === 'x1'
+          ? schedulePageForScanline(schedule, y)
+          : undefined;
+        const page = explicitPage ?? (subScreen !== undefined
+          ? (subScreen > 0 ? 2 : 1)
+          : undefined);
+        const rowAddress = rowAddressFor(mem, mode, y, lineSwitches, page);
+        const writer = WRITERS[mode];
+        // Modes 2/3 pack one byte per call (even AND odd offsets); every other
+        // mode consumes byte pairs and ignores odd x.
+        const step = mode === 2 || mode === 3 ? 1 : 2;
+        for (let x = 0; x < 40; x += step) {
+          writer(ctx, st, rowAddress, x, y);
         }
       } else {
+        // Plain/mixed rendering derives the pin state for the effective mode.
+        // This is required for explicit mode 3/4 rendering when the caller's
+        // live switches came from a stale DHGR/DGR setup; those switches must
+        // not leak into the selected line.
+        const lineSwitches = switchesForScanlineMode(mem.switches, mode);
+        const rowAddress = rowAddressFor(mem, mode, y, lineSwitches);
+        const writer = WRITERS[mode];
         // Modes 2/3 pack one byte per call (even AND odd offsets); every other
         // mode consumes byte pairs and ignores odd x.
         const step = mode === 2 || mode === 3 ? 1 : 2;

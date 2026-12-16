@@ -13,9 +13,9 @@
  */
 
 import { convertImage, convertErrorOf, memoryFromImage, renderFrame, Z_PLAYBACK_FPS } from '../core/index.ts';
-import type { ConvertAlgorithm, Framebuffer, MemoryImage, SourceAdjust } from '../core/index.ts';
+import type { ConvertAlgorithm, Framebuffer, MemoryImage, Schedule, SourceAdjust } from '../core/index.ts';
 import type { WorkerJob, WorkerResult } from './convert.worker.ts';
-import { state, notify, pushUndo } from './state.ts';
+import { state, notify, onChange, pushUndo, xRenderSchedule } from './state.ts';
 import { blit, timelineFrameBuffer } from './render.ts';
 import { errorChipColor } from './dom.ts';
 
@@ -24,6 +24,7 @@ export interface PreviewState {
   image: MemoryImage | null;
   err: { mean: number; max: number } | null;
   errMsg: string | null;
+  warnMsg: string | null;
   algoUsed: ConvertAlgorithm;
   fallback: boolean;
   convertMs: number;
@@ -35,6 +36,7 @@ export const preview: PreviewState = {
   image: null,
   err: null,
   errMsg: null,
+  warnMsg: null,
   algoUsed: 'nearest',
   fallback: false,
   convertMs: 0,
@@ -72,7 +74,7 @@ function ensureWorker(): Worker {
           preview.errMsg = res.message;
           renderErrline();
         }
-      } else {
+      } else if (!state.freezeRender) {
         const meta = activeJobMeta;
         preview.fb = res.fb;
         preview.image = res.image;
@@ -81,6 +83,7 @@ function ensureWorker(): Worker {
         preview.convertMs = res.ms;
         preview.err = res.err ?? null;
         preview.errMsg = null;
+        preview.warnMsg = ditherWarning(meta?.algo ?? state.convertAlgorithm);
         preview.statsNote = null;
         computedSig = meta?.sig ?? '';
         // Playback owns the result canvas while a temporal mode is running.
@@ -121,6 +124,26 @@ function dispatchWorkerJob(id: number, sig: string, algo: ConvertAlgorithm): voi
   postToWorker(id, sig, algo);
 }
 
+function ditherWarning(algo: ConvertAlgorithm): string | null {
+  if (algo === 'nearest') return null;
+  const sched = xRenderSchedule();
+  if (sched) {
+    const text = sched.kind === 'x1'
+      ? sched.modeByScanline.some((m) => m === 0 || m === 1)
+      : sched.segments.some((seg) => seg.mode === 0 || seg.mode === 1);
+    if (!text) return null;
+    const graphics = sched.kind === 'x1'
+      ? sched.modeByScanline.some((m) => m >= 2)
+      : sched.segments.some((seg) => seg.mode >= 2);
+    return graphics
+      ? `warning: dither '${algo}' is ignored for text sub-screens; text uses nearest/glyph-matched conversion. Graphics sub-screens use '${algo}'.`
+      : `warning: dither '${algo}' is ignored for text; text sub-screens use nearest/glyph-matched conversion.`;
+  }
+  return state.convertMode === 0 || state.convertMode === 1
+    ? `warning: dither '${algo}' is ignored for text mode ${state.convertMode}; conversion uses nearest/glyph-matched text.`
+    : null;
+}
+
 function src(): Framebuffer {
   // RGBImage uses number width/height; the engine's Framebuffer wants the
   // literal 560x384. The surface is always that size, so rewrap (no copy).
@@ -144,12 +167,14 @@ export function currentAdjust(): SourceAdjust | undefined {
 
 function opts(algo: ConvertAlgorithm): WorkerJob['opts'] {
   const adj = currentAdjust();
+  const sched = xRenderSchedule();
   return {
     mode: state.convertMode,
     algorithm: algo,
     monitor: state.convertMonitor,
     ...(adj ? { adjust: adj } : {}),
     ...(state.convertMode <= 1 && state.convertMousetext ? { mousetext: true } : {}),
+    ...(sched ? { schedule: sched } : {}),
   };
 }
 
@@ -160,9 +185,14 @@ export function initPreview(canvas: HTMLCanvasElement, errlineEl: HTMLElement): 
   // Initial kick: convert + render the current mode once at load. The first
   // runPreview() call always passes the knobs-signature guard (knobsSig starts
   // empty), so this is the only conversion that happens without a user edit.
-  dirty = true;
-  runPreview();
-}
+    dirty = true;
+    runPreview();
+  }
+  // Hybrid schedule edits (X strip paint/fill/clear, sub-screen mode changes,
+  // optimize commits) only call notify(); re-run the preview so the result
+  // canvas picks up the new per-scanline schedule. runPreview() no-ops when
+  // neither the knobs signature nor dirty changed.
+  onChange(() => runPreview());
 
 /** Bumped on every source edit; the auto-optimize loop uses it to skip
  *  re-runs when nothing changed. */
@@ -171,11 +201,12 @@ export function sourceVersionOf(): number {
 }
 
 /** Call on every source edit (stroke stamp, fill, clear, import, undo/redo).
- *  ALWAYS schedules the debounced conversion — autoOptimize is a separate
- *  concern (it additionally runs the X/Y/Z optimize loop). */
+ *  When freezeRender is off, schedules the debounced conversion; freezeRender
+ *  and the scanline optimizer are independent controls. */
 export function sourceEdited(): void {
   dirty = true;
   sourceVersion++;
+  if (state.freezeRender) return;
   const d = ++debEpoch;
   setTimeout(() => {
     if (d === debEpoch) runPreview();
@@ -187,6 +218,7 @@ export function sourceEdited(): void {
  *  edit so a burst of overlay edits coalesces into one conversion. */
 export function requestLiveConvert(): void {
   dirty = true;
+  if (state.freezeRender) return;
   const d = ++debEpoch;
   setTimeout(() => {
     if (d === debEpoch) runPreview();
@@ -195,11 +227,14 @@ export function requestLiveConvert(): void {
 
 /** Re-convert immediately (mode/monitor/algorithm select changes). */
 export function refreshPreview(): void {
+  if (state.freezeRender) return;
+  dirty = true;
   runPreview();
 }
 
 function currentKnobsSig(): string {
-  return `${state.convertMode}|${state.convertAlgorithm}|${state.convertMonitor}|${state.convertMousetext ? 1 : 0}|${JSON.stringify(state.convertAdjust)}`;
+  const sched = xRenderSchedule();
+  return `${state.mode}|${state.convertMode}|${state.convertAlgorithm}|${state.convertMonitor}|${state.convertMousetext ? 1 : 0}|${JSON.stringify(state.convertAdjust)}|${sched ? JSON.stringify(sched) : ''}`;
 }
 
 function fullSig(kSig: string): string {
@@ -207,6 +242,7 @@ function fullSig(kSig: string): string {
 }
 
 function runPreview(): void {
+  if (state.freezeRender) return;
   const kSig = currentKnobsSig();
   const knobsChanged = kSig !== knobsSig;
   knobsSig = kSig;
@@ -236,6 +272,7 @@ function runSyncPreview(sig: string, algo: ConvertAlgorithm): void {
       mode: state.convertMode,
       monitor: state.convertMonitor,
       charMap: o.mode <= 1 && o.mousetext ? 'altcharset' : 'normal',
+      schedule: o.schedule,
     });
     const e = convertErrorOf(src(), img, o);
     preview.fb = fb;
@@ -244,6 +281,7 @@ function runSyncPreview(sig: string, algo: ConvertAlgorithm): void {
     preview.fallback = false;
     preview.convertMs = ms;
     preview.errMsg = null;
+    preview.warnMsg = ditherWarning(algo);
     preview.err = { mean: e.mean, max: e.max };
     preview.statsNote = null;
     computedSig = sig;
@@ -259,6 +297,7 @@ function runSyncPreview(sig: string, algo: ConvertAlgorithm): void {
  *  change; the next successful preview clears it). */
 export function showPreviewError(message: string): void {
   preview.errMsg = message;
+  preview.warnMsg = null;
   renderErrline();
 }
 
@@ -274,6 +313,9 @@ function renderErrline(): void {
   if (!preview.fb) {
     errline.textContent = 'converting…';
     return;
+  }
+  if (preview.warnMsg) {
+    errline.append(document.createTextNode(`${preview.warnMsg} · `));
   }
   const chip = document.createElement('span');
   chip.textContent = preview.err

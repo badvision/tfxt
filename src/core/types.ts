@@ -57,6 +57,10 @@ export interface SoftSwitchState {
   hires: boolean;
   /** $C05E(on)/$C05F(off) — double hi-res */
   dhires: boolean;
+  /** $C05E(on)/$C05F(off) — AN3; aliases DHIRES at $C05E/$C05F */
+  an3: boolean;
+  /** $C07E(on)/$C07F(off) — I/O utility disable for the 80-column/AUX I/O state */
+  ioudis: boolean;
 }
 
 export type SoftSwitchKey = keyof SoftSwitchState;
@@ -86,6 +90,13 @@ export interface X1Schedule {
   kind: 'x1';
   /** One mode per native scanline, length exactly 192. */
   modeByScanline: readonly ScanlineModeId[];
+  /** Optional sub-screen identity per native scanline.  Used by X1 lo-res
+   *  A/B temporal pages to keep complementary main/aux conversions separate
+   *  instead of collapsing to one identical mode conversion. */
+  subScreenByScanline?: readonly number[];
+  /** Optional hardware page choice per native scanline (1 or 2).  Page 1 and
+   *  page 2 are shared by same-family subframe pairs (text/GR/HGR). */
+  pageByScanline?: readonly (1 | 2)[];
   /** Optional per-scanline char-map override (SPEC-ONLY): consecutive
    *  scanlines of one char cell may render from different char maps
    *  (normal/flash/altcharset), yielding composite "smashed" glyphs from the
@@ -103,6 +114,12 @@ export interface X2Segment {
   /** Region width in bytes; must be >= 4. */
   width: number;
   mode: ScanlineModeId;
+  /** Optional sub-screen identity for text/lo-res pages.  Sub-screen 0 maps
+   *  to $0400-$07FF (or aux/main page 1); sub-screen 1 maps to
+   *  $0800-$0BFF (or aux/main page 2). */
+  subScreen?: number;
+  /** Optional hardware page choice for this text/GR/HGR region. */
+  page?: 1 | 2;
 }
 
 export interface X2Schedule {

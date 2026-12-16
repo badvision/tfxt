@@ -43,8 +43,12 @@ export const SOFT_SWITCHES: readonly SwitchDef[] = [
   { off: 0xc052, on: 0xc053, key: 'mixed', trigger: 'any', status: 0xc01b },
   { off: 0xc054, on: 0xc055, key: 'page2', trigger: 'any', status: 0xc01c },
   { off: 0xc056, on: 0xc057, key: 'hires', trigger: 'any', status: 0xc01d },
-  // DHIRES: on-address $C05E, off-address $C05F (note the inversion).
+  // DHIRES and AN3 share the $C05E/$C05F alias on the Apple IIe hardware.
   { off: 0xc05f, on: 0xc05e, key: 'dhires', trigger: 'any', status: 0xc07f },
+  { off: 0xc05f, on: 0xc05e, key: 'an3', trigger: 'any' },
+  // IOUDIS: $C07E enables, $C07F disables. Reads have different status meanings:
+  // $C07E reports IOUDIS; $C07F reports DHIRES.
+  { off: 0xc07f, on: 0xc07e, key: 'ioudis', trigger: 'write', status: 0xc07e },
 ] as const;
 
 /** Default post-reset soft-switch state (jace Apple2e.java reset behavior:
@@ -64,6 +68,8 @@ export function defaultSwitches(): SoftSwitchState {
     page2: false,
     hires: false,
     dhires: false,
+    an3: false,
+    ioudis: false,
   };
 }
 
@@ -168,14 +174,19 @@ export class AppleIIMemory {
   /** Access a soft-switch address. Returns the value a read would produce
    *  (0x80 * state for defined switches, 0 for undefined I/O space). */
   accessSwitch(addr: number, isWrite: boolean): number {
+    let statusRead: number | undefined;
     for (const def of SOFT_SWITCHES) {
       if (addr === def.off || addr === def.on) {
         if (isWrite || def.trigger === 'any') {
           this.switches[def.key] = addr === def.on;
         }
-        return def.status !== undefined ? this.readStatus(def.status) : 0;
+        if (def.status !== undefined && def.status === addr) statusRead = this.readStatus(def.status);
       }
     }
+    if (statusRead !== undefined) return statusRead;
+    // $C07F is an IOUDIS off write and the DHIRES status read address.
+    if (addr === 0xc07f && !isWrite) return this.switches.dhires ? 0x80 : 0;
+    if (addr === 0xc07e && !isWrite) return this.switches.ioudis ? 0x80 : 0;
     return this.readStatus(addr);
   }
 

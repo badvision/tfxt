@@ -24,7 +24,12 @@ export class ScheduleError extends Error {
 
 /** Build a validated X1 schedule (per-scanline mode, 192 entries; optional
  *  per-scanline char-map override, same length). */
-export function x1Schedule(modeByScanline: readonly ScanlineModeId[], charMapByScanline?: readonly CharMapId[]): X1Schedule {
+export function x1Schedule(
+  modeByScanline: readonly ScanlineModeId[],
+  charMapByScanline?: readonly CharMapId[],
+  subScreenByScanline?: readonly number[],
+  pageByScanline?: readonly (1 | 2)[],
+): X1Schedule {
   if (modeByScanline.length !== NATIVE_LINES) {
     throw new ScheduleError(`X1 schedule must have exactly ${NATIVE_LINES} entries, got ${modeByScanline.length}`);
   }
@@ -35,6 +40,32 @@ export function x1Schedule(modeByScanline: readonly ScanlineModeId[], charMapByS
     }
   }
   const out: X1Schedule = { kind: 'x1', modeByScanline: [...modeByScanline] };
+  if (subScreenByScanline !== undefined) {
+    if (subScreenByScanline.length !== NATIVE_LINES) {
+      throw new ScheduleError(
+        `X1 subScreenByScanline must have exactly ${NATIVE_LINES} entries, got ${subScreenByScanline.length}`,
+      );
+    }
+    for (let y = 0; y < NATIVE_LINES; y++) {
+      if (!Number.isInteger(subScreenByScanline[y]) || subScreenByScanline[y] < 0) {
+        throw new ScheduleError(`X1 subScreenByScanline entry ${y} must be a non-negative integer`);
+      }
+    }
+    out.subScreenByScanline = [...subScreenByScanline];
+  }
+  if (pageByScanline !== undefined) {
+    if (pageByScanline.length !== NATIVE_LINES) {
+      throw new ScheduleError(
+        `X1 pageByScanline must have exactly ${NATIVE_LINES} entries, got ${pageByScanline.length}`,
+      );
+    }
+    for (let y = 0; y < NATIVE_LINES; y++) {
+      if (pageByScanline[y] !== 1 && pageByScanline[y] !== 2) {
+        throw new ScheduleError(`X1 pageByScanline entry ${y} must be 1 or 2`);
+      }
+    }
+    out.pageByScanline = [...pageByScanline];
+  }
   if (charMapByScanline !== undefined) {
     if (charMapByScanline.length !== NATIVE_LINES) {
       throw new ScheduleError(
@@ -66,6 +97,12 @@ export function x2Schedule(segments: readonly X2Segment[]): X2Schedule {
     if (!Number.isInteger(seg.mode) || seg.mode < 0 || seg.mode > 6) {
       throw new ScheduleError(`X2 segment mode out of range (0-6): ${seg.mode}`);
     }
+    if (seg.subScreen !== undefined && (!Number.isInteger(seg.subScreen) || seg.subScreen < 0)) {
+      throw new ScheduleError(`X2 segment subScreen must be a non-negative integer: ${seg.subScreen}`);
+    }
+    if (seg.page !== undefined && seg.page !== 1 && seg.page !== 2) {
+      throw new ScheduleError(`X2 segment page must be 1 or 2: ${seg.page}`);
+    }
   }
   return { kind: 'x2', segments: segments.map((s) => ({ ...s })) };
 }
@@ -73,7 +110,12 @@ export function x2Schedule(segments: readonly X2Segment[]): X2Schedule {
 /** Validate a schedule (throws ScheduleError). Called by renderFrame. */
 export function validateSchedule(schedule: Schedule): void {
   if (schedule.kind === 'x1') {
-    x1Schedule(schedule.modeByScanline, schedule.charMapByScanline);
+    x1Schedule(
+      schedule.modeByScanline,
+      schedule.charMapByScanline,
+      schedule.subScreenByScanline,
+      schedule.pageByScanline,
+    );
   } else if (schedule.kind === 'x2') {
     x2Schedule(schedule.segments);
   } else {
@@ -92,6 +134,41 @@ export function scheduleModeForScanline(schedule: Schedule, y: number): Scanline
  * first byte). Later overlapping segments win. Returns undefined when no
  * segment covers the byte (uncovered bytes render black).
  */
+/** X1 explicit page choice for a native scanline. */
+export function schedulePageForScanline(schedule: Schedule, y: number): 1 | 2 | undefined {
+  if (schedule.kind !== 'x1') return undefined;
+  return y >= 0 && y < NATIVE_LINES ? schedule.pageByScanline?.[y] : undefined;
+}
+
+/** X2 explicit page choice for a byte offset. */
+export function schedulePageForByte(schedule: Schedule, x: number): 1 | 2 | undefined {
+  if (schedule.kind !== 'x2') return undefined;
+  for (const seg of schedule.segments) {
+    if (x >= seg.startByte && x < seg.startByte + seg.width) return seg.page;
+  }
+  return undefined;
+}
+
+export function scheduleSubScreenForByte(schedule: Schedule, x: number): number | undefined {
+  if (schedule.kind !== 'x2') return undefined;
+  if (!Number.isInteger(x) || x < 0 || x >= 40) return undefined;
+  const family = (mode: ScanlineModeId): 'text' | 'gr' | 'hi' =>
+    mode <= 1 ? 'text' : mode <= 3 ? 'gr' : 'hi';
+  let segmentIndex = 0;
+  for (const seg of schedule.segments) {
+    if (x >= seg.startByte && x < seg.startByte + seg.width) {
+      if (seg.subScreen !== undefined) return seg.subScreen;
+      if (schedule.segments.length === 2) {
+        const other = schedule.segments[segmentIndex === 0 ? 1 : 0];
+        if (family(seg.mode) === family(other.mode)) return segmentIndex;
+      }
+      return undefined;
+    }
+    segmentIndex++;
+  }
+  return undefined;
+}
+
 export function scheduleModeForByte(schedule: Schedule, x: number): ScanlineModeId | undefined {
   if (schedule.kind !== 'x2') return undefined;
   let mode: ScanlineModeId | undefined;

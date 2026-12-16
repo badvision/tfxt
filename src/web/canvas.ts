@@ -47,12 +47,18 @@ type DragState =
   | { kind: 'move'; index: number; dx: number; dy: number }
   | { kind: 'resize'; index: number; handle: HandleKind; orig: HybridYBox }
   | { kind: 'create'; box: HybridYBox; anchorX: number; anchorY: number }
+  | { kind: 'xpaint' }
   | null;
 let drag: DragState = null;
 /** Index of the currently selected box (-1 = none). */
 let selected = -1;
 /** The tool that turns drag-to-create on; set by the hybrid UI panel. */
 let yBoxTool = false;
+/** The tool that turns drag-on-result into X scanline painting; set by the
+ *  hybrid UI panel (x1/x2 only). */
+let xPaintTool = false;
+/** Scanline painter installed by hybridui.ts: assigns the picked submode. */
+let xPainter: ((scan: number) => void) | null = null;
 
 /** Attach the overlay to a canvas stacked over the result canvas. The canvas
  *  is absolutely positioned to exactly cover it (width:100%/height:auto in
@@ -75,6 +81,21 @@ export function setYBoxTool(active: boolean): void {
 
 export function yBoxToolActive(): boolean {
   return yBoxTool;
+}
+
+/** Enable/disable the X paint tool (drag-on-result paints scanlines). */
+export function setXPaintTool(active: boolean): void {
+  xPaintTool = active;
+  if (overlayCanvas) overlayCanvas.style.cursor = active ? 'crosshair' : 'default';
+}
+
+export function xPaintToolActive(): boolean {
+  return xPaintTool;
+}
+
+/** Install the scanline painter used by X-paint drags (hybridui.ts). */
+export function setXPainter(fn: ((scan: number) => void) | null): void {
+  xPainter = fn;
 }
 
 /** True when a hybrid (beam-racing) mode is selected. */
@@ -254,7 +275,23 @@ function updateCursor(x: number, y: number): void {
  * Only active in Y hybrid modes with overlays on.
  */
 export function onRenderPointerDown(ev: PointerEvent): boolean {
-  if (!hybridModeActive() || !state.overlayBars) return false;
+  if (!hybridModeActive()) return false;
+  // X paint: consume the drag on the result canvas in x1/x2 when the tool is
+  // on. Deliberately ahead of the overlayBars gate: painting scanlines must
+  // work even with the bars hidden (the delegation is on the wrap, not the
+  // overlay canvas itself).
+  if ((state.mode === 'x1' || state.mode === 'x2') && xPaintTool) {
+    const [, y] = coords(ev);
+    try {
+      overlayCanvas?.setPointerCapture(ev.pointerId);
+    } catch {
+      // Capture can fail on synthetic events; pointer tracking still works.
+    }
+    drag = { kind: 'xpaint' };
+    xPainter?.(Math.floor(y / BUF_ROWS_PER_SCAN));
+    return true;
+  }
+  if (!state.overlayBars) return false;
   if (state.mode !== 'y' && state.mode !== 'z') return false;
   const [x, y] = coords(ev);
   try {
@@ -298,9 +335,19 @@ export function onRenderPointerDown(ev: PointerEvent): boolean {
 /** Pointermove: continue the drag, or update the hover cursor. Returns true
  *  when the event was consumed (caller should not paint). */
 export function onRenderPointerMove(ev: PointerEvent): boolean {
-  if (!hybridModeActive() || !state.overlayBars) return false;
+  if (!hybridModeActive()) return false;
+  if (drag?.kind === 'xpaint') {
+    const [, y] = coords(ev);
+    xPainter?.(Math.floor(y / BUF_ROWS_PER_SCAN));
+    return true;
+  }
+  if (!state.overlayBars) return false;
   const [x, y] = coords(ev);
   if (!drag) {
+    if (xPaintTool && (state.mode === 'x1' || state.mode === 'x2')) {
+      if (overlayCanvas) overlayCanvas.style.cursor = 'crosshair';
+      return false;
+    }
     if (state.mode === 'y' || state.mode === 'z') updateCursor(x, y);
     return false;
   }
