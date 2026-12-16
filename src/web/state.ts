@@ -62,7 +62,7 @@ const UNDO_MAX = 32;
 
 export const state = {
   mem: new AppleIIMemory(),
-  mode: 'auto' as ModeChoice,
+  mode: 5 as ModeChoice,
   monitor: 'ntsc' as MonitorType,
   charMap: 'normal' as CharMapId,
   textPalette: false,

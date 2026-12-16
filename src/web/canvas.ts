@@ -8,10 +8,11 @@
  *    fill, with 8px resize handles. Boxes are selectable and drag-resizable;
  *    with the Y box tool active, dragging empty space creates a new box.
  *
- * The overlay canvas is stacked exactly over the source canvas and is drawn
- * from the redraw loop via redrawOverlays(); pointer input is delegated from
- * workflow.ts via onSourcePointerDown/Move/Up, which return true when the
- * event was consumed (box drag/create) so the pencil/eraser does not run.
+ * The overlay canvas is stacked exactly over the RESULT canvas (the render
+ * side) and is drawn from the redraw loop via redrawOverlays(); pointer input
+ * is delegated from workflow.ts via onRenderPointerDown/Move/Up, which return
+ * true when the event was consumed (box drag/create/resize) so the source
+ * canvas keeps pure drawing.
  */
 
 import { NATIVE_LINES } from '../core/index.ts';
@@ -53,9 +54,9 @@ let selected = -1;
 /** The tool that turns drag-to-create on; set by the hybrid UI panel. */
 let yBoxTool = false;
 
-/** Attach the overlay to a canvas stacked over the source canvas. The canvas
- *  is absolutely positioned to exactly cover the source canvas (which is
- *  width:100%/height:auto in its wrapper). */
+/** Attach the overlay to a canvas stacked over the result canvas. The canvas
+ *  is absolutely positioned to exactly cover it (width:100%/height:auto in
+ *  its wrapper). */
 export function initOverlays(canvas: HTMLCanvasElement): void {
   overlayCanvas = canvas;
   ctx = canvas.getContext('2d');
@@ -252,7 +253,7 @@ function updateCursor(x: number, y: number): void {
  * (box select/resize/create); otherwise the caller runs normal painting.
  * Only active in Y hybrid modes with overlays on.
  */
-export function onSourcePointerDown(ev: PointerEvent): boolean {
+export function onRenderPointerDown(ev: PointerEvent): boolean {
   if (!hybridModeActive() || !state.overlayBars) return false;
   if (state.mode !== 'y' && state.mode !== 'z') return false;
   const [x, y] = coords(ev);
@@ -296,7 +297,7 @@ export function onSourcePointerDown(ev: PointerEvent): boolean {
 
 /** Pointermove: continue the drag, or update the hover cursor. Returns true
  *  when the event was consumed (caller should not paint). */
-export function onSourcePointerMove(ev: PointerEvent): boolean {
+export function onRenderPointerMove(ev: PointerEvent): boolean {
   if (!hybridModeActive() || !state.overlayBars) return false;
   const [x, y] = coords(ev);
   if (!drag) {
@@ -324,7 +325,7 @@ export function onSourcePointerMove(ev: PointerEvent): boolean {
 }
 
 /** Pointerup: finalize the drag. Returns true when consumed. */
-export function onSourcePointerUp(ev: PointerEvent): boolean {
+export function onRenderPointerUp(ev: PointerEvent): boolean {
   if (!drag) return false;
   if (drag.kind === 'create') {
     const box = drag.box;

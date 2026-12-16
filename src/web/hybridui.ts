@@ -46,8 +46,6 @@ let xSection: HTMLElement;
 let ySection: HTMLElement;
 let zSection: HTMLElement;
 let stripCanvas: HTMLCanvasElement;
-let yOverlay: HTMLElement;
-let yProps: HTMLElement;
 let zListEl: HTMLElement;
 let errEl: HTMLElement;
 
@@ -84,7 +82,7 @@ function rebuildSubmodes(): void {
     color.addEventListener('input', () => {
       sm.color = color.value;
       drawStrip();
-      rebuildYOverlay();
+      rebuildYList();
       notify();
     });
     const modeSel = el('select', { title: `Render mode for sub-screen ${sm.id}` });
@@ -117,7 +115,7 @@ function rebuildSubmodes(): void {
         for (let s = 0; s < state.hybridX.length; s++) state.hybridX[s] = clampSub(state.hybridX[s]);
         rebuildSubmodes();
         drawStrip();
-        rebuildYOverlay();
+        rebuildYList();
         regenerateZ();
         notify();
       },
@@ -173,69 +171,59 @@ function stripPaint(ev: PointerEvent): void {
 
 let stripDown = false;
 
-// ---- mode Y: region boxes -------------------------------------------------------------
+// ---- mode Y: region list (the vectors themselves live on the render canvas) ------------
 
-function rebuildYOverlay(): void {
-  yOverlay.textContent = '';
-  const scale = 100 / 560;
+const Y_NUMS: ('x' | 'y' | 'w' | 'h')[] = ['x', 'y', 'w', 'h'];
+
+/** One row per region: submode color chip, sub pick, x/y/w/h nudges, delete.
+ *  Dragging/resizing happens on the render canvas overlay. */
+function rebuildYList(): void {
+  yListEl.textContent = '';
   state.hybridY.forEach((box, i) => {
-    const d = el('div', { class: 'hyb-box' });
-    d.style.left = `${box.x * scale}%`;
-    d.style.top = `${(box.y / 384) * 100}%`;
-    d.style.width = `${box.w * scale}%`;
-    d.style.height = `${(box.h / 384) * 100}%`;
-    d.style.borderColor = subColor(box.sub);
-    d.style.background = `${subColor(box.sub)}33`;
-    if (i === selectedBox) d.classList.add('selected');
-    d.dataset.box = String(i);
-    d.addEventListener('pointerdown', (ev) => {
-      ev.stopPropagation();
-      selectedBox = i;
-      dragBox(i, ev);
-      rebuildYOverlay();
-      syncYProps();
+    const chip = el('span', { class: 'hyb-chip' });
+    chip.style.background = subColor(box.sub);
+    const subSel = el('select', { title: 'Sub-screen for this region' });
+    state.submodes.forEach((sm, s) => subSel.append(el('option', { text: sm.id, value: s })));
+    subSel.value = String(box.sub);
+    subSel.addEventListener('change', () => {
+      box.sub = Number(subSel.value);
+      notify();
     });
-    yOverlay.append(d);
+    const nums = Y_NUMS.map((k) => {
+      const inp = el('input', { type: 'number', title: `${k} in 560x384 screen coords` });
+      inp.value = String(box[k]);
+      inp.addEventListener('change', () => {
+        box[k] = Math.round(Number(inp.value) || 0);
+        notify();
+      });
+      return el('label', {}, k, inp);
+    });
+    const rowEl = el('div', { class: 'hyb-region' });
+    if (i === selectedBox) rowEl.classList.add('selected');
+    rowEl.addEventListener('click', () => {
+      selectedBox = i;
+      rebuildYList();
+    });
+    rowEl.append(
+      chip,
+      subSel,
+      ...nums,
+      el('button', {
+        text: '✕',
+        title: 'Delete region',
+        onclick: () => {
+          state.hybridY.splice(i, 1);
+          selectedBox = -1;
+          rebuildYList();
+          notify();
+        },
+      }),
+    );
+    yListEl.append(rowEl);
   });
 }
 
-function dragBox(i: number, ev: PointerEvent): void {
-  const box = state.hybridY[i];
-  if (!box) return;
-  const rect = yOverlay.getBoundingClientRect();
-  const startX = ev.clientX;
-  const startY = ev.clientY;
-  const ox = box.x;
-  const oy = box.y;
-  const move = (e: PointerEvent) => {
-    box.x = Math.max(0, Math.min(560 - box.w, Math.round(ox + ((e.clientX - startX) / rect.width) * 560)));
-    box.y = Math.max(0, Math.min(384 - box.h, Math.round(oy + ((e.clientY - startY) / rect.height) * 384)));
-    rebuildYOverlay();
-    syncYProps();
-    notify();
-  };
-  const up = () => {
-    window.removeEventListener('pointermove', move);
-    window.removeEventListener('pointerup', up);
-  };
-  window.addEventListener('pointermove', move);
-  window.addEventListener('pointerup', up);
-}
-
-const Y_NUMS: ('x' | 'y' | 'w' | 'h')[] = ['x', 'y', 'w', 'h'];
-const yNums = {} as Record<'x' | 'y' | 'w' | 'h', HTMLInputElement>;
-
-function syncYProps(): void {
-  const box = state.hybridY[selectedBox];
-  for (const k of Y_NUMS) {
-    yNums[k].value = String(box ? box[k] : 0);
-    yNums[k].disabled = !box;
-  }
-  ySubSel.disabled = !box;
-  if (box) ySubSel.value = String(box.sub);
-}
-
-let ySubSel: HTMLSelectElement;
+let yListEl: HTMLElement;
 
 // ---- mode Z: carousel ------------------------------------------------------------------
 
@@ -498,55 +486,18 @@ export function buildHybridPanel(): HTMLElement {
     ),
   );
 
-  // Y
-  yOverlay = el('div', { class: 'hyb-overlay' });
-  yOverlay.addEventListener('pointerdown', () => {
-    selectedBox = -1;
-    rebuildYOverlay();
-    syncYProps();
-  });
-  for (const k of Y_NUMS) {
-    const inp = el('input', { type: 'number', title: `${k} in 560x384 screen coords` });
-    inp.addEventListener('change', () => {
-      const box = state.hybridY[selectedBox];
-      if (!box) return;
-      box[k] = Math.round(Number(inp.value) || 0);
-      rebuildYOverlay();
-      notify();
-    });
-    yNums[k] = inp;
-  }
-  ySubSel = el('select', { title: 'Sub-screen this region belongs to' });
-  ySubSel.addEventListener('change', () => {
-    const box = state.hybridY[selectedBox];
-    if (box) box.sub = Number(ySubSel.value);
-    rebuildYOverlay();
-    notify();
-  });
-  yProps = row(
-    ...Y_NUMS.map((k) => el('label', {}, k, yNums[k])),
-    el('label', {}, 'sub ', ySubSel),
-    el('button', {
-      text: 'delete',
-      onclick: () => {
-        if (selectedBox < 0) return;
-        state.hybridY.splice(selectedBox, 1);
-        selectedBox = -1;
-        rebuildYOverlay();
-        syncYProps();
-        notify();
-      },
-    }),
-  );
+  // Y: palette/info list; the vectors themselves are drawn + dragged on the
+  // render canvas overlay.
+  yListEl = el('div', { class: 'hyb-regions' });
+  rebuildYList();
   ySection = el(
     'div',
     { class: 'hyb-sec' },
     el('h3', { text: 'Y — regions' }),
-    yOverlay,
-    yProps,
+    yListEl,
     row(
       (() => {
-        const boxTool = el('input', { type: 'checkbox', title: 'Drag on the source canvas to create a region' });
+        const boxTool = el('input', { type: 'checkbox', title: 'Drag on the render canvas to create a region' });
         boxTool.checked = yBoxToolActive();
         boxTool.addEventListener('change', () => setYBoxTool(boxTool.checked));
         return el('label', { title: boxTool.title }, boxTool, ' box tool');
@@ -557,14 +508,12 @@ export function buildHybridPanel(): HTMLElement {
         onclick: () => {
           state.hybridY.push({ x: 40, y: 40, w: 200, h: 120, sub: picked });
           selectedBox = state.hybridY.length - 1;
-          rebuildYOverlay();
-          syncYProps();
+          rebuildYList();
           notify();
         },
       }),
     ),
   );
-  syncYProps();
 
   // Z
   zListEl = el('div', { class: 'frame-list' });
@@ -622,9 +571,6 @@ export function syncHybridPanel(): void {
   ySection.style.display = kind === 'y' ? '' : 'none';
   zSection.style.display = kind === 'z' ? '' : 'none';
   if (kind === 'x1' || kind === 'x2') drawStrip();
-  if (kind === 'y') {
-    rebuildYOverlay();
-    syncYProps();
-  }
+  if (kind === 'y') rebuildYList();
   if (kind === 'z') rebuildZList();
 }

@@ -37,20 +37,31 @@ import { blit } from './render.ts';
 import {
   initOverlays,
   redrawOverlays,
-  onSourcePointerDown,
-  onSourcePointerMove,
-  onSourcePointerUp,
+  onRenderPointerDown,
+  onRenderPointerMove,
+  onRenderPointerUp,
 } from './canvas.ts';
 import { PATTERNS } from './patterns.ts';
 
 const MODES = [0, 1, 2, 3, 4, 5, 6, 7];
+/** Visible dropdown labels per numeric mode (option values unchanged). */
+const MODE_LABELS: Record<number, string> = {
+  0: '40-col text',
+  1: '80-col text',
+  2: 'GR (lo-res)',
+  3: 'DGR (double lo-res)',
+  4: 'HGR',
+  5: 'DHGR',
+  6: 'DHGR+BW',
+  7: 'chunky (mode 7)',
+};
 /** Dropdown-only entries: 'auto' derives from soft switches; x1/x2/y/z mount
  *  the hybrid right panel (hybridui.ts) and keep the base convert mode. */
 const HYBRID_ENTRIES: [string, string][] = [
-  ['x1', 'X1 — scanline schedule'],
-  ['x2', 'X2 — mid-scanline segments'],
-  ['y', 'Y — region events'],
-  ['z', 'Z — carousel'],
+  ['x1', 'X1 scanline hybrid'],
+  ['x2', 'X2 mid-scanline'],
+  ['y', 'Y beam-race'],
+  ['z', 'Z temporal carousel'],
 ];
 /** Text modes use the two-stage greedy glyph fit and honor 'nearest' only. */
 function isTextMode(m: number): boolean {
@@ -59,7 +70,7 @@ function isTextMode(m: number): boolean {
 const ALGORITHMS = ['nearest', 'floydsteinberg', 'atkinson', 'bayer4', 'bayer8'] as const;
 
 let sourceCanvas: HTMLCanvasElement;
-let overlayCanvas: HTMLCanvasElement;
+const overlayCanvas = el('canvas', { class: 'overlay res' });
 let resultCanvas: HTMLCanvasElement;
 let errlineEl: HTMLElement;
 let sourceStatus: HTMLElement;
@@ -157,26 +168,20 @@ function srcHover(ev: PointerEvent): void {
   sourceStatus.textContent = c ? `rgb(${c[0]},${c[1]},${c[2]}) @${x},${y}` : '';
 }
 
+// Source canvas: pure drawing, no overlay.
 sourceCanvas = el('canvas', { class: 'screen src' });
-// Hybrid overlay canvas: same box as the source canvas, stacked on top;
-// pointer-events are toggled by canvas.ts (only active in hybrid modes).
-overlayCanvas = el('canvas', { class: 'overlay src' });
-const sourceWrap = el('div', { class: 'canvas-wrap src-wrap' }, sourceCanvas, overlayCanvas);
-initOverlays(overlayCanvas);
+const sourceWrap = el('div', { class: 'canvas-wrap src-wrap' }, sourceCanvas);
 sourceWrap.addEventListener('pointerdown', (ev) => {
   if (ev.button !== 0) return;
-  if (onSourcePointerDown(ev)) return;
   painting = true;
   sourceCanvas.setPointerCapture(ev.pointerId);
   srcPaint(ev, true);
 });
 sourceWrap.addEventListener('pointermove', (ev) => {
-  if (onSourcePointerMove(ev)) return;
   srcHover(ev);
   if (painting) srcPaint(ev, false);
 });
-sourceWrap.addEventListener('pointerup', (ev) => {
-  if (onSourcePointerUp(ev)) return;
+sourceWrap.addEventListener('pointerup', () => {
   painting = false;
   rgbLast = null;
 });
@@ -309,9 +314,9 @@ export function buildWorkflow(): HTMLElement {
 
   modeSel = el('select', { title: 'Target mode for the preview conversion (0/1 = ASCII-art text); X/Y/Z open the hybrid panel' });
   for (const m of MODES) {
-    modeSel.append(el('option', { text: isTextMode(m) ? `mode ${m} (${m === 0 ? 'text40' : 'text80'})` : `mode ${m}`, value: m }));
+    modeSel.append(el('option', { text: MODE_LABELS[m], value: m }));
   }
-  modeSel.append(el('option', { text: 'auto (from soft switches)', value: 'auto' }));
+  modeSel.append(el('option', { text: 'auto', value: 'auto' }));
   for (const [value, label] of HYBRID_ENTRIES) modeSel.append(el('option', { text: label, value }));
   modeSel.value = String(state.mode);
   modeSel.addEventListener('change', () => {
@@ -319,6 +324,8 @@ export function buildWorkflow(): HTMLElement {
     if (v === 'auto' || v === 'x1' || v === 'x2' || v === 'y' || v === 'z') {
       // Hybrid kinds keep the numeric base mode for the conversion.
       state.mode = v;
+      // Z benefits from auto-optimization by default; user can still toggle.
+      if (v === 'z') state.autoOptimize = true;
     } else {
       state.convertMode = Number(v) as typeof state.convertMode;
       state.mode = state.convertMode;
@@ -458,18 +465,39 @@ export function buildWorkflow(): HTMLElement {
   });
   playRow = el('div', { class: 'playrow' }, playBtn);
 
+  // Render side: result canvas + the hybrid overlay stacked on top of it.
+  const resultWrap = el('div', { class: 'canvas-wrap' }, resultCanvas, overlayCanvas);
+
   const resultCard = el(
     'div',
     { class: 'wf-card' },
     el('h2', { text: 'RESULT (mode render)' }),
     el('div', { class: 'selects' }, el('label', {}, 'mode'), modeSel, el('label', {}, 'monitor'), monitorSel, el('label', {}, 'algo'), algoSel, mousetextLabel, dskBtn),
     adjRow,
-    el('div', { class: 'canvas-wrap' }, resultCanvas),
+    // Hybrid overlays (X bars + Y boxes) live on the RENDER side: this
+    // overlay canvas is stacked exactly over resultCanvas.
+    resultWrap,
     errlineEl,
     playRow,
   );
 
   const hybridPanel = buildHybridPanel();
+  initOverlays(overlayCanvas);
+  // Pointer delegation on the render side: the overlay consumes box
+  // drag/create/resize; everything else is inert (the source does the drawing).
+  resultWrap.addEventListener('pointerdown', (ev) => {
+    if (ev.button !== 0) return;
+    onRenderPointerDown(ev);
+  });
+  resultWrap.addEventListener('pointermove', (ev) => {
+    onRenderPointerMove(ev);
+  });
+  resultWrap.addEventListener('pointerup', (ev) => {
+    onRenderPointerUp(ev);
+  });
+  resultWrap.addEventListener('pointercancel', () => {
+    onRenderPointerUp(new PointerEvent('pointerup'));
+  });
 
   initPreview(resultCanvas, errlineEl);
   return el('div', { class: 'workflow-grid' }, sourceCard, resultCard, hybridPanel, imageInput);
